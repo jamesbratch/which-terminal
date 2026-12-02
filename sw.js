@@ -26,7 +26,7 @@ const PRECACHE_URLS = [
   '/connection-config.js',
   '/connection-calculator.js',
   '/scripts/pwa-status.js',
-  '/manifest.json',
+  '/site.webmanifest',
 
   '/hubs/mnl/mnl-database.js',
   '/hubs/bkk/bkk-database.js',
