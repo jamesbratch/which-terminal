@@ -196,48 +196,50 @@ function evaluateConnectionRisk() {
   if (!resultCard) return;
   resultCard.style.display = 'block';
 
-  const transitLabel = (ruleKey === 'CROSS_AIRPORT') 
-    ? `${inAirport}↔${outAirport} Ground Travel` 
-    : 'Transit & Terminal Transfer';
+  const transitLabel = (ruleKey === 'CROSS_AIRPORT')
+    ? `${inAirport}↔${outAirport} ground travel`
+    : 'Transit & terminal transfer';
 
-  if (safetyMargin < -15) {
-    resultCard.style.background = 'rgba(239, 68, 68, 0.1)';
-    resultCard.style.borderColor = '#ef4444';
-    badge.style.background = '#ef4444';
-    badge.style.color = '#fff';
-    badge.innerText = '☠️ VERY HIGH RISK';
-    title.innerText = 'Connection Unlikely to Succeed';
-    desc.innerText = `Your ${totalLayoverMins} min layover is far less than the required ${requiredMins} mins for this transfer. You will almost certainly miss this flight.`;
+  // Only the steps that were actually added to requiredMins are listed.
+  const steps = [`${transitLabel}: ${transitBuffer}m`];
+  if (isIntl) steps.push(`Immigration: ${immigrationMins}m`);
+  if (hasBags) steps.push(`Baggage: ${baggageBuffer}m`);
+  steps.push(`Check-in cutoff: ${checkInCutoff}m`);
+
+  function setResultStyle(color, textColor) {
+    resultCard.style.background = `${color}1a`; // ~10% alpha tint
+    resultCard.style.borderColor = color;
+    badge.style.background = color;
+    badge.style.color = textColor;
+  }
+
+  if (safetyMargin < 0) {
+    setResultStyle('#ef4444', '#fff');
+    badge.innerText = '⛔ Not feasible';
+    title.innerText = 'Connection not feasible';
+    desc.innerText = `Your ${totalLayoverMins} min layover is ${Math.abs(safetyMargin)} min shorter than the estimated ${requiredMins} min this transfer needs.`;
   } else if (safetyMargin < 20) {
-    resultCard.style.background = 'rgba(249, 115, 22, 0.1)';
-    resultCard.style.borderColor = '#f97316';
-    badge.style.background = '#f97316';
-    badge.style.color = '#fff';
-    badge.innerText = '🔴 HIGH RISK';
-    title.innerText = 'Critical Window — High Traffic Risk';
-    desc.innerText = `Very tight layover between ${incomingAirline.name} [${incomingAirline.terminal}] and ${outgoingAirline.name} [${outgoingAirline.terminal}]. Traffic or passport queues will break this connection.`;
+    setResultStyle('#f97316', '#fff');
+    badge.innerText = '🔴 Estimated risk: High';
+    title.innerText = 'Very tight connection';
+    desc.innerText = `Only ${safetyMargin} min of slack between ${incomingAirline.name} [${incomingAirline.terminal}] and ${outgoingAirline.name} [${outgoingAirline.terminal}]. A late arrival, traffic or passport queues could break this connection.`;
   } else if (safetyMargin < 50) {
-    resultCard.style.background = 'rgba(234, 179, 8, 0.1)';
-    resultCard.style.borderColor = '#eab308';
-    badge.style.background = '#eab308';
-    badge.style.color = '#000';
-    badge.innerText = '🟠 MODERATE RISK';
-    title.innerText = 'Feasible, But Proceed Quickly';
-    desc.innerText = `Manageable window with a ${safetyMargin} min safety buffer between ${incomingAirline.terminal} and ${outgoingAirline.terminal}.`;
+    setResultStyle('#eab308', '#000');
+    badge.innerText = '🟠 Estimated risk: Moderate';
+    title.innerText = 'Feasible, but move quickly';
+    desc.innerText = `About ${safetyMargin} min of slack between ${incomingAirline.terminal} and ${outgoingAirline.terminal}.`;
   } else {
-    resultCard.style.background = 'rgba(16, 185, 129, 0.1)';
-    resultCard.style.borderColor = '#10b981';
-    badge.style.background = '#10b981';
-    badge.style.color = '#000';
-    badge.innerText = '🟢 LOW RISK';
-    title.innerText = 'Safe Connection Window';
-    desc.innerText = `Comfortable layover window with a ${safetyMargin} min safety buffer.`;
+    setResultStyle('#10b981', '#000');
+    badge.innerText = '🟢 Estimated risk: Low';
+    title.innerText = 'Comfortable connection window';
+    desc.innerText = `About ${safetyMargin} min of slack.`;
   }
 
   breakdown.innerHTML = `
     <strong>Transfer Type:</strong> ${transferName}<br>
     <strong>Route:</strong> [${inAirport}] ${incomingAirline.name} (${incomingAirline.terminal}) ➔ [${outAirport}] ${outgoingAirline.name} (${outgoingAirline.terminal})<br>
-    <strong>Required Minimum Window:</strong> ${requiredMins} mins total (${transitLabel}: ${transitBuffer}m | Immigration: ${hubConfig.immigrationMins}m | Baggage: ${hubConfig.baggageMins}m | Check-in Cutoff: ${checkInCutoff}m)
+    <strong>Estimated Minimum Window:</strong> ${requiredMins} mins total (${steps.join(' | ')})<br>
+    <em>This is an estimate based on typical times. Always check your airlines' check-in deadlines.</em>
   `;
 }
 
