@@ -2,17 +2,13 @@ const CACHE_NAME = 'whichterminal-v16';
 
 const ASSETS_TO_CACHE = [
   '/',
-  '/home',
   '/index.html',
   '/style.css',
   '/connection-calculator.js',
   '/manifest.json',
   'scripts/pwa-status.js',
 
-  // Clean Hub & Static Routes
-  '/mnl',
-  '/bkk',
-  '/dmk',
+  // Clean Static Routes
   '/about',
   '/privacy',
   '/contact',
