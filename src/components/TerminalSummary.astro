@@ -1,0 +1,28 @@
+---
+import type { Airport } from '../lib/schema.ts';
+import { transferById, type SiteData } from '../lib/data.ts';
+interface Props { airport: Airport; data: SiteData }
+const { airport, data } = Astro.props;
+---
+<section class="hub-section">
+  <div class="section-header">
+    <h2>Terminal Quick Summary</h2>
+  </div>
+  <div class="terminal-summary-grid">
+    {airport.terminals.map((t) => {
+      const s = t.summary;
+      const transit = s.transitTransfer ? transferById(data, s.transitTransfer)?.summary : s.transitText;
+      return (
+        <div class="terminal-card">
+          <div class="card-header">
+            <h3>{t.name}</h3>
+            <span class={`card-tag ${s.tagTone}`}>{s.tag}</span>
+          </div>
+          <p class="card-role"><strong>Primary Role:</strong> {s.role}</p>
+          <p class="card-transit"><strong>{s.transitLabel}:</strong> {transit}</p>
+          <p class="card-highlight">{s.highlight}</p>
+        </div>
+      );
+    })}
+  </div>
+</section>

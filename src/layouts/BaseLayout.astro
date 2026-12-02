@@ -1,0 +1,79 @@
+---
+// Shared page shell: <head> SEO (title, description, canonical, robots, Open Graph, Twitter,
+// JSON-LD incl. BreadcrumbList), header, footer and the PWA status script.
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { absolute } from '../lib/data.ts';
+
+export interface Crumb { name: string; path: string }
+interface Props {
+  /** Page name; rendered as "{title} — WhichTerminal". */
+  title: string;
+  description: string;
+  /** Site-relative path without trailing slash ("/" for home). */
+  path: string;
+  noindex?: boolean;
+  /** Breadcrumb trail AFTER "Home". Omit on the home page and 404. */
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  footerNote?: string;
+  ogType?: 'website' | 'article';
+  /** Breadcrumb JSON-LD is skipped on the 404 page. */
+  isErrorPage?: boolean;
+}
+const { title, description, path, noindex = false, breadcrumbs = [], jsonLd = [], footerNote, ogType = 'website', isErrorPage = false } = Astro.props;
+const fullTitle = `${title} — WhichTerminal`;
+const canonical = absolute(path);
+
+const breadcrumbLd = isErrorPage
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...breadcrumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: absolute(c.path),
+      })),
+    };
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {!isErrorPage && <link rel="canonical" href={canonical}>}
+  {noindex && <meta name="robots" content="noindex,follow">}
+
+  <meta property="og:type" content={ogType}>
+  <meta property="og:site_name" content="WhichTerminal">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  {!isErrorPage && <meta property="og:url" content={canonical}>}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={fullTitle}>
+  <meta name="twitter:description" content={description}>
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+
+  {breadcrumbLd && <JsonLd data={breadcrumbLd} />}
+  {jsonLd.map((d) => <JsonLd data={d} />)}
+</head>
+<body>
+  <SiteHeader />
+  <div class="page-wrapper">
+    <slot />
+    <SiteFooter note={footerNote} />
+  </div>
+  <script>
+    import '../scripts/pwa-status.ts';
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+---
+// "Last checked {date} · Source" — rendered ONLY when the source has both a URL and a date.
+import type { Source } from '../lib/schema.ts';
+import { formatDate, isShownSource } from '../lib/data.ts';
+interface Props { source: Source }
+const { source } = Astro.props;
+---
+{isShownSource(source) && (
+  <p class="airline-source">
+    Last checked {formatDate(source.checkedOn!)} · <a href={source.url} rel="noopener nofollow" target="_blank">Source</a>
+  </p>
+)}
