@@ -69,7 +69,9 @@ const breadcrumbLd = isErrorPage
 <body>
   <SiteHeader />
   <div class="page-wrapper">
-    <slot />
+    <main>
+      <slot />
+    </main>
     <SiteFooter note={footerNote} />
   </div>
   <script>

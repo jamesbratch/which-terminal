@@ -681,7 +681,7 @@ body.is-offline .offline-board-placeholder {
 .airline-name a { color: inherit; text-decoration: none; }
 .airline-name a:hover, .airline-name a:focus-visible { text-decoration: underline; }
 .airline-source { font-size: 0.78rem; color: var(--text-muted); }
-.airline-source a, .transfer-sources a { color: var(--accent-blue); text-decoration: none; }
+.airline-source a, .transfer-sources a { color: var(--accent-blue); text-decoration: underline; } /* underline: links in text must not rely on colour alone */
 .airline-disputed { font-size: 0.8rem; color: #fbbf24; line-height: 1.4; }
 .airline-card[hidden] { display: none; }
 .airline-card-meta { font-size: 0.8rem; color: var(--text-muted); }
