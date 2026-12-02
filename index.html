@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0f172a">
   <link rel="stylesheet" href="style.css">
   
   <title>WhichTerminal.com — Southeast Asia Airport Terminal Guide</title>
-  <meta name="description" content="Verified airline terminal listings, transfer logistics, and self-transfer connection risk calculator for Manila NAIA, Bangkok BKK/DMK, and Kuala Lumpur KUL.">
-  <meta name="keywords" content="airport terminals, self transfer risk, manila naia terminals, bangkok suvarnabhumi, don mueang, klia1 klia2">
+  <meta name="description" content="Airline terminal listings, transfer logistics, and a self-transfer connection risk calculator for Manila NAIA and Bangkok Suvarnabhumi (BKK) / Don Mueang (DMK).">
+  <meta name="keywords" content="airport terminals, self transfer risk, manila naia terminals, bangkok suvarnabhumi, don mueang">
   <link rel="canonical" href="https://whichterminal.com/">
 </head>
 <body>
@@ -21,7 +23,7 @@
       </a>
     </div>
     <!-- PWA Offline Badge -->
-    <div id="pwa-status-badge" class="offline-badge online">
+    <div id="pwa-status-badge" class="offline-badge online" hidden>
       <span class="status-dot"></span>
       <span class="status-text">✓ Works Offline</span>
     </div>
@@ -31,7 +33,7 @@
     <!-- Hero Header Banner with Embedded Search -->
     <header class="hero-header" style="margin-bottom: 32px;">
       <h1>Southeast Asia Airport Terminal Finder</h1>
-      <p class="hero-subtext">Verified airline terminal mappings, transfer logistics, and travel warnings for complex regional transit hubs.</p>
+      <p class="hero-subtext">Airline terminal mappings, transfer logistics, and travel warnings for complex regional transit hubs.</p>
       
       <!-- Integrated Hero Search Bar -->
       <section class="toolbar" style="margin: 20px 0 12px 0;">
@@ -43,10 +45,6 @@
 
       <!-- Global Quick Search Hero Results Card -->
       <div id="instantCard" class="instant-result-card" style="margin-top: 12px; text-align: left;"></div>
-
-      <div class="verified-meta" style="margin-top: 16px;">
-        <span>✓</span> Data Updated: October 2026
-      </div>
     </header>
 
     <!-- Connection Risk Calculator Widget -->
@@ -137,9 +135,9 @@
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
             <span class="terminal-tag t1">3 Terminals Active</span>
-            <span class="terminal-tag" style="background: #0f172a; color: #38bdf8; border: 1px solid #334155;">Live Board Included</span>
+            <span class="terminal-tag" style="background: #0f172a; color: #38bdf8; border: 1px solid #334155;">Departures board (via Avionio)</span>
           </div>
-          <p class="airline-notes">Real-time departures & arrivals tracking, verified terminal directory, and inter-terminal transfer logistics across physically separated runway zones.</p>
+          <p class="airline-notes">Departures board (via Avionio), airline terminal directory, and inter-terminal transfer logistics across physically separated runway zones.</p>
           
           <div style="margin-top: 12px;">
             <a href="hubs/mnl/mnl.html" class="card-btn">MNL Directory →</a>
@@ -154,9 +152,9 @@
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
             <span class="terminal-tag t3">2 Airports Split</span>
-            <span class="terminal-tag" style="background: #0f172a; color: #38bdf8; border: 1px solid #334155;">Live Boards Included</span>
+            <span class="terminal-tag" style="background: #0f172a; color: #38bdf8; border: 1px solid #334155;">Departures boards (via Avionio)</span>
           </div>
-          <p class="airline-notes">Live flight tracking for Suvarnabhumi & Don Mueang, full-service vs. LCC carrier splits, SAT-1 guides, and airport shuttle transfer timings.</p>
+          <p class="airline-notes">Departures boards (via Avionio) for Suvarnabhumi & Don Mueang, full-service vs. LCC carrier splits, SAT-1 guides, and airport shuttle transfer timings.</p>
           
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
             <a href="hubs/bkk/bkk.html" class="card-btn">BKK Guide →</a>
@@ -164,7 +162,7 @@
           </div>
         </div>
 
-        <!-- Kuala Lumpur Card (Upcoming) -->
+        <!-- Kuala Lumpur Card (Upcoming): hidden until KUL has verified data and a hub page.
         <div class="airline-card" style="opacity: 0.65;">
           <div class="airline-card-top">
             <span class="airline-name">🇲🇾 Kuala Lumpur (KLIA 1 & 2)</span>
@@ -177,6 +175,7 @@
             <span style="color: var(--text-dim);">Coming Soon</span>
           </div>
         </div>
+        -->
       </div>
     </section>
 
@@ -192,7 +191,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <p>&copy; 2026 TransitHub SEA. All rights reserved.</p>
+      <p>&copy; 2026 WhichTerminal.com. All rights reserved.</p>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
@@ -299,7 +298,6 @@
     });
   </script>
 
-  <link rel="manifest" href="/manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

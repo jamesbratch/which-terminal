@@ -114,6 +114,12 @@ body {
   transition: all 0.3s ease;
 }
 
+/* Hidden until a service worker controls the page (see scripts/pwa-status.js).
+   Needed because .offline-badge sets display, which would override [hidden]. */
+.offline-badge[hidden] {
+  display: none;
+}
+
 .offline-badge .status-dot {
   width: 6px;
   height: 6px;
