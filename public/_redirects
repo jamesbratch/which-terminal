@@ -1,0 +1,22 @@
+# Cloudflare Pages redirects (all 301). Pages already 308-redirects "/x.html" to "/x" for
+# files that exist; these rules cover URLs whose files no longer exist.
+# Old hub pages (Phase 1 canonicals and pre-Phase-1 URLs)
+/hubs/mnl/mnl          /manila-naia-airport            301
+/hubs/mnl/mnl.html     /manila-naia-airport            301
+/mnl                   /manila-naia-airport            301
+/hubs/bkk/bkk          /bangkok-suvarnabhumi-airport   301
+/hubs/bkk/bkk.html     /bangkok-suvarnabhumi-airport   301
+/bkk                   /bangkok-suvarnabhumi-airport   301
+/bkk.html              /bangkok-suvarnabhumi-airport   301
+/hubs/dmk/dmk          /bangkok-don-mueang-airport     301
+/hubs/dmk/dmk.html     /bangkok-don-mueang-airport     301
+/dmk                   /bangkok-don-mueang-airport     301
+/dmk.html              /bangkok-don-mueang-airport     301
+# Home and content pages
+/home                  /                               301
+/index.html            /                               301
+/about.html            /about                          301
+/contact.html          /contact                        301
+/privacy.html          /privacy                        301
+# @astrojs/sitemap writes sitemap-index.xml; keep the old sitemap URL working
+/sitemap.xml           /sitemap-index.xml              301
