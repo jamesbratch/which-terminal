@@ -1,0 +1,67 @@
+---
+// /airline/[slug] — one page per passenger airline, listing every airport/terminal it uses.
+// noindex (and excluded from the sitemap) unless data/airlines.json sets "indexable": true.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirlineCard from '../../components/AirlineCard.astro';
+import { airlinePath, airlinesWithPages, loadData, passengerAssignments, terminalById, flightTypeLabel } from '../../lib/data.ts';
+import type { Airline } from '../../lib/schema.ts';
+
+export async function getStaticPaths() {
+  const data = await loadData();
+  return airlinesWithPages(data).map((airline) => ({ params: { slug: airline.id }, props: { airlineId: airline.id } }));
+}
+
+const data = await loadData();
+const airline = data.airlineById.get(Astro.props.airlineId as string) as Airline;
+const path = airlinePath(airline);
+
+const byAirport = data.airports
+  .map((airport) => ({
+    airport,
+    rows: passengerAssignments(data, airport).filter((r) => r.airline.id === airline.id).map((r) => r.assignment),
+  }))
+  .filter((g) => g.rows.length);
+
+const iataLabel = airline.iata ? ` (${airline.iata})` : '';
+const summary = byAirport
+  .map(({ airport, rows }) =>
+    rows
+      .map((a) => `${airport.shortName} ${terminalById(airport, a.terminal)?.name}${a.flightType !== 'any' ? ` (${flightTypeLabel(a.flightType).toLowerCase()})` : ''}`)
+      .join(', '))
+  .join('; ');
+const description = `${airline.name}${iataLabel} terminals: ${summary}.`;
+---
+<BaseLayout
+  title={`${airline.name} Terminals`}
+  description={description}
+  path={path}
+  noindex={!airline.indexable}
+  breadcrumbs={[{ name: airline.name, path }]}
+>
+  <header class="hero-header">
+    <h1>{airline.name} Terminals</h1>
+    <p class="hero-subtext">
+      Which terminal {airline.name}{iataLabel} uses at the Southeast Asian airports covered by WhichTerminal.
+    </p>
+  </header>
+
+  <section class="directory-section">
+    <div class="section-title">
+      <h2>Airports</h2>
+      <span class="match-badge">{byAirport.reduce((n, g) => n + g.rows.length, 0)}</span>
+    </div>
+    <div class="airline-list">
+      {byAirport.flatMap(({ airport, rows }) =>
+        rows.map((assignment) => <AirlineCard airline={airline} airport={airport} assignment={assignment} variant="airline" />))}
+    </div>
+  </section>
+
+  <section class="guide-box">
+    <h2>Before you travel</h2>
+    <p>
+      Terminal assignments can change with schedule updates. If you are on separate tickets, check the
+      terminal on your booking or the airline's website, and use the
+      <a href="/tools/self-transfer-calculator">self-transfer calculator</a> to estimate how much time you need between flights.
+    </p>
+  </section>
+</BaseLayout>
