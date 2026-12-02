@@ -6,19 +6,17 @@
   <title>WhichTerminal.com — Bangkok Suvarnabhumi Airport (BKK) Terminal Finder</title>
   
   <!-- SEO & Canonical -->
-  <meta name="description" content="Verified terminal and concourse guide for Bangkok Suvarnabhumi Airport (BKK). Check Main Terminal vs SAT-1 Satellite Terminal gate mappings instantly.">
-  <link rel="canonical" href="https://whichterminal.com/bkk.html">
+  <meta name="description" content="Terminal and concourse guide for Bangkok Suvarnabhumi Airport (BKK). Check Main Terminal vs SAT-1 Satellite Terminal gate mappings instantly.">
+  <link rel="canonical" href="https://whichterminal.com/hubs/bkk/bkk">
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://whichterminal.com/bkk.html">
+  <meta property="og:url" content="https://whichterminal.com/hubs/bkk/bkk">
   <meta property="og:title" content="Suvarnabhumi Airport (BKK) Terminal Directory — WhichTerminal.com">
   <meta property="og:description" content="Instant terminal & SAT-1 satellite concourse finder for Bangkok Suvarnabhumi Airport (BKK).">
-  <meta property="og:image" content="https://whichterminal.com/assets/og-preview.png">
 
   <!-- PWA & Favicon Icons -->
-  <link rel="icon" type="image/x-icon" href="../../assets/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0f172a">
 
@@ -33,7 +31,7 @@
         <img src="../../assets/logo.png" alt="WhichTerminal Logo" class="logo-img" width="180" height="40">
       </a>
     </div>
-    <div id="pwa-status-badge" class="offline-badge online">
+    <div id="pwa-status-badge" class="offline-badge online" hidden>
       <span class="status-dot"></span>
       <span class="status-text">✓ Works Offline</span>
     </div>
@@ -43,17 +41,13 @@
     <!-- Header -->
     <header class="hero-header">
   <h1>Bangkok Suvarnabhumi Terminal Guide</h1>
-  <p class="hero-subtext">Verified terminal directory, live flight tracking, and APM satellite connection tools for Suvarnabhumi Airport (BKK).</p>
+  <p class="hero-subtext">Terminal directory, departures board (via Avionio), and APM satellite connection tools for Suvarnabhumi Airport (BKK).</p>
 
   <div class="hero-feature-tags" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px 0;">
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">🔍 Airline Lookup</span>
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">⚡ Self-Transfer Calculator</span>
-    <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">📡 Live Departures</span>
+    <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">📡 Departures board (via Avionio)</span>
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">🚆 APM Train Transit</span>
-  </div>
-  
-  <div class="verified-meta">
-    <span>✓</span> Schedule Verified • October 2026
   </div>
 </header>
 
@@ -85,10 +79,11 @@
     <div class="terminal-card">
       <div class="card-header">
         <h3>SAT-1 Concourse</h3>
-        <span class="card-tag warning">🚆 20-Min APM Train Ride</span>
+        <!-- Source (APM ride ~2 min, 24/7 every ~3 min; station Level B2; allow ~20 min to S101–S128): https://suvarnabhumi.airportthai.co.th/ and AOT guidance (allow 20 min) -->
+        <span class="card-tag warning">🚆 Allow ~20 min to SAT-1</span>
       </div>
       <p class="card-role"><strong>Primary Role:</strong> Remote Satellite Gates (S101–S128)</p>
-      <p class="card-transit"><strong>Transit Note:</strong> Automated People Mover (APM) train access after security.</p>
+      <p class="card-transit"><strong>Transit Note:</strong> About 2 minutes on the APM train (runs 24/7, every ~3 min) from the APM station on Level B2, after security. Allow about 20 minutes from the Main Terminal to SAT-1 gates (S101–S128).</p>
       <p class="card-highlight">Used by select international carriers (e.g., Thai AirAsia X, Vietjet).</p>
     </div>
   </div>
@@ -153,22 +148,22 @@
       </div>
     </section>
 
-    <!-- 2. Live Operations Board -->
+    <!-- 2. Departures board (Avionio widget) -->
     <section class="live-board-section">
       <div class="section-header">
-        <h2>Live Airport Operations</h2>
-        <p>Real-time arrivals and departures tracking for Bangkok Suvarnabhumi</p>
+        <h2>Departures board (via Avionio)</h2>
+        <p>Departures at Bangkok Suvarnabhumi, provided by Avionio.</p>
       </div>
 
       <div class="avionio-widget-wrapper">
-        <iframe src="https://www.avionio.com/widget/en/bkk/departures?style=1" height="600px" frameborder="0"></iframe>
+        <iframe src="https://www.avionio.com/widget/en/bkk/departures?style=1" title="BKK departures board (via Avionio)" loading="lazy" height="600px" frameborder="0"></iframe>
         <div class="offline-board-placeholder">
     <span style="font-size: 2rem; margin-bottom: 8px;">📡</span>
-    <h3 style="color: #f8fafc; margin: 0 0 6px 0; font-size: 1.1rem;">Live Board Offline</h3>
-    <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; max-width: 280px;">Real-time updates require an internet connection. Terminal directory below is available offline.</p>
+    <h3 style="color: #f8fafc; margin: 0 0 6px 0; font-size: 1.1rem;">Departures board offline</h3>
+    <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; max-width: 280px;">The departures board needs an internet connection. Terminal directory below is available offline.</p>
   </div>
         <div class="avionio-widget-footer">
-          <a href="https://www.avionio.com/en/airport/bkk/departures" target="_blank">BKK • Live Departures Board</a>
+          <a href="https://www.avionio.com/en/airport/bkk/departures" target="_blank">BKK • Departures board on Avionio</a>
           <span style="color: #334155;"> • </span>
           <a href="https://www.avionio.com/en" target="_blank">Powered by Avionio.com</a>
         </div>
@@ -203,27 +198,33 @@
       <p>All check-in counters, baggage drops, and security checkpoints are located in the <strong>Main Terminal Building</strong>. Selected international long-haul and regional flights depart from the <strong>SAT-1 Satellite Concourse</strong>.</p>
 
       <h3>Connecting to SAT-1</h3>
-      <p>If your boarding pass indicates a <strong>S101–S128 gate</strong>, you must take the automated underground APM train from the Main Terminal (between Concourses D and E):</p>
+      <p>If your boarding pass indicates a <strong>S101–S128 gate</strong>, you must take the automated underground APM train from the Main Terminal (APM station on Level B2):</p>
       <ul>
-        <li><strong>APM Train Transit Time:</strong> ~3 minutes ride time.</li>
-        <li><strong>Total Transfer Buffer:</strong> Allow an additional 15–20 minutes after security to reach SAT-1 gates.</li>
+        <!-- Source (APM ride ~2 min, 24/7 every ~3 min; station Level B2; allow ~20 min to S101–S128): https://suvarnabhumi.airportthai.co.th/ and AOT guidance (allow 20 min) -->
+        <li><strong>APM Train:</strong> About 2 minutes on the APM train (runs 24/7, every ~3 min).</li>
+        <li><strong>Transfer Buffer:</strong> Allow about 20 minutes from the Main Terminal to SAT-1 gates (S101–S128).</li>
       </ul>
 
       <h3>Inter-Airport Transfer to Don Mueang (BKK ↔ DMK)</h3>
       <p>If you need to connect to a low-cost or domestic flight operating out of Don Mueang Airport (DMK):</p>
       <ul>
-        <li><strong>Free Airport Shuttle Bus:</strong> Airports of Thailand (AOT) operates a free shuttle bus for passengers holding a valid onward boarding pass or ticket for DMK.</li>
-        <li><strong>BKK Boarding Location:</strong> Main Terminal, Level 2, Gate 3.</li>
-        <li><strong>Transit Time:</strong> 50 to 90+ minutes depending on Bangkok highway traffic (allow at least 3.5 to 4 hours total connection time).</li>
+        <!-- Source (BKK↔DMK shuttle: free, 05:00–24:00, ~every 30 min, 45–60+ min, onward ticket within 24 h; BKK L2 Gate 3; DMK T1 L1 Gate 6): https://www.thailand.go.th/issue-focus-detail/001_01_090 and https://donmueang.airportthai.co.th/service/way-to-airport/detail/95 -->
+        <li><strong>Free AOT Shuttle Bus:</strong> Runs 05:00–24:00, about every 30 minutes.</li>
+        <li><strong>Who Can Ride:</strong> You must show a boarding pass or ticket for an onward flight from the other airport (within 24 hours).</li>
+        <li><strong>BKK → DMK Pick-up:</strong> Suvarnabhumi Main Terminal, Level 2, Gate 3.</li>
+        <li><strong>DMK → BKK Pick-up:</strong> Don Mueang Terminal 1 (International), Level 1, Gate 6.</li>
+        <li><strong>Journey Time:</strong> About 45–60+ minutes depending on traffic.</li>
+        <!-- Source: Editorial estimate: deplane + immigration + bags + shuttle wait (up to 30 min) + 45–60+ min trip + check-in close. -->
+        <li><strong>Our recommendation for BKK↔DMK with checked bags:</strong> allow at least 3.5–4 hours.</li>
       </ul>
     </section>
 
     <footer class="site-footer">
-      <p>&copy; 2026 WhichTerminal.com. Data verified with Airports of Thailand (AOT).</p>
+      <p>&copy; 2026 WhichTerminal.com.</p>
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/bkk.html">Suvarnabhumi (BKK)</a>
-        <a href="/dmk.html">Don Mueang (DMK)</a>
+        <a href="/hubs/bkk/bkk">Suvarnabhumi (BKK)</a>
+        <a href="/hubs/dmk/dmk">Don Mueang (DMK)</a>
         <a href="/about.html">About</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/contact.html">Contact</a>

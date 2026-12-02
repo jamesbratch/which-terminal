@@ -1,7 +1,7 @@
 {
   "name": "WhichTerminal.com",
   "short_name": "WhichTerminal",
-  "description": "Verified airport terminal directory utility.",
+  "description": "Airport terminal directory for Southeast Asian hubs.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

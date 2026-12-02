@@ -70,6 +70,11 @@ function loadLocalDatabase(filePath) {
   }
 }
 
+// Freighter-only operators must never be auto-added to the passenger directory.
+// Name-based only: a cargo carrier whose name has none of these words still needs a human check.
+const CARGO_RE = /cargo|\bfreight|\blogistics\b/i; // "cargo" unanchored to catch e.g. "SkyCargo", "Cargolux"
+const isCargoCarrier = (name) => CARGO_RE.test(name || '');
+
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const tagOf = (terminal) => {
@@ -253,6 +258,7 @@ async function runAudit() {
             code: a.code,
             officialWebsiteTerminal: a.terminal,
             possibleExisting: near ? `${near.name} (${near.code || 'no code'})` : '',
+            cargo: isCargoCarrier(a.name) ? 'yes (never auto-added)' : '',
           });
         }
       }
@@ -307,6 +313,10 @@ async function runAudit() {
   // ---- append missing airlines (opt-in), using the real IATA code
   if (ADD_MISSING && missing.length) {
     for (const item of missing) {
+      if (isCargoCarrier(item.airline)) {
+        console.log(`⏭️  Skipped "${item.airline}" (${item.code}): looks like a cargo/freighter operator.`);
+        continue;
+      }
       const filePath = getFilePath(item.file);
       let content = fs.readFileSync(filePath, 'utf8');
       const tag = tagOf(item.officialWebsiteTerminal) || 't1';

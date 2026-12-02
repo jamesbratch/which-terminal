@@ -25,7 +25,10 @@ const puppeteer = require('puppeteer');
 const URL = process.env.NAIA_URL || 'https://newnaia.com.ph/flights/airline-information';
 const OUT = process.env.OUT || path.join('hubs', 'mnl', 'mnl-terminals.generated.json');
 const DEBUG_DIR = process.env.DEBUG_DIR || 'scrape-debug';
-const EXPECTED_TERMINALS = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
+// NAIA Terminal 4 has closed. The patterns below still *recognise* "Terminal 4"/"T4" on
+// purpose: if a stale T4 label appears, its airlines are dropped (not in this list)
+// instead of being mis-attributed to the preceding terminal heading.
+const EXPECTED_TERMINALS = ['Terminal 1', 'Terminal 2', 'Terminal 3'];
 const MIN_AIRLINES = Number(process.env.MIN_AIRLINES || 15);
 const MAX_SHARE = 0.9; // no single terminal may hold more than 90% of airlines
 
@@ -315,7 +318,7 @@ function buildAndValidate(rows) {
 
   const problems = [];
   if (total < MIN_AIRLINES) problems.push(`Only ${total} airlines parsed (min ${MIN_AIRLINES}).`);
-  // Some terminals may legitimately be empty/absent (the site currently has no T4 chip),
+  // Some terminals may legitimately be empty/absent,
   // but at least two must be populated, and no two populated terminals may be identical
   // (identical lists mean the filter never applied and everything bled together).
   const populated = Object.entries(counts).filter(([, n]) => n > 0).map(([t]) => t);

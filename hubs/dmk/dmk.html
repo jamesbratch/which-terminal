@@ -6,19 +6,17 @@
   <title>WhichTerminal.com — Don Mueang Airport (DMK) Terminal Finder</title>
   
   <!-- SEO & Canonical -->
-  <meta name="description" content="Verified terminal directory for Bangkok Don Mueang Airport (DMK). Find AirAsia, Nok Air, Thai Lion Air, and regional budget carrier terminals instantly.">
-  <link rel="canonical" href="https://whichterminal.com/dmk.html">
+  <meta name="description" content="Terminal directory for Bangkok Don Mueang Airport (DMK). Find AirAsia, Nok Air, Thai Lion Air, and regional budget carrier terminals instantly.">
+  <link rel="canonical" href="https://whichterminal.com/hubs/dmk/dmk">
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://whichterminal.com/dmk.html">
+  <meta property="og:url" content="https://whichterminal.com/hubs/dmk/dmk">
   <meta property="og:title" content="Don Mueang Airport (DMK) Terminal Directory — WhichTerminal.com">
   <meta property="og:description" content="Instant, offline-capable terminal finder for Don Mueang Airport (DMK). Domestic T2 vs International T1 mappings.">
-  <meta property="og:image" content="https://whichterminal.com/assets/og-preview.png">
 
   <!-- PWA & Favicon Icons -->
-  <link rel="icon" type="image/x-icon" href="../../assets/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0f172a">
 
@@ -33,7 +31,7 @@
         <img src="../../assets/logo.png" alt="WhichTerminal Logo" class="logo-img" width="180" height="40">
       </a>
     </div>
-    <div id="pwa-status-badge" class="offline-badge online">
+    <div id="pwa-status-badge" class="offline-badge online" hidden>
       <span class="status-dot"></span>
       <span class="status-text">✓ Works Offline</span>
     </div>
@@ -43,17 +41,13 @@
     <!-- Hero Header -->
     <header class="hero-header">
   <h1>Bangkok Don Mueang Terminal Guide</h1>
-  <p class="hero-subtext">Verified terminal directory, live flight tracking, and inter-terminal connection tools for Don Mueang Airport (DMK).</p>
+  <p class="hero-subtext">Terminal directory, departures board (via Avionio), and inter-terminal connection tools for Don Mueang Airport (DMK).</p>
 
   <div class="hero-feature-tags" style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px 0;">
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">🔍 Airline Lookup</span>
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">⚡ Self-Transfer Calculator</span>
-    <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">📡 Live Departures</span>
+    <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">📡 Departures board (via Avionio)</span>
     <span style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;">🚶 T1 ↔ T2 Walkway</span>
-  </div>
-  
-  <div class="verified-meta">
-    <span>✓</span> Schedule Verified • October 2026
   </div>
 </header>
 
@@ -154,22 +148,22 @@
   </div>
 </section>
 
-    <!-- 2. Live Operations Board -->
+    <!-- 2. Departures board (Avionio widget) -->
     <section class="live-board-section">
       <div class="section-header">
-        <h2>Live Airport Operations</h2>
-        <p>Real-time arrivals and departures tracking for Bangkok Don Mueang</p>
+        <h2>Departures board (via Avionio)</h2>
+        <p>Departures at Bangkok Don Mueang, provided by Avionio.</p>
       </div>
 
       <div class="avionio-widget-wrapper">
-        <iframe src="https://www.avionio.com/widget/en/dmk/departures?style=1" height="600px" frameborder="0"></iframe>
+        <iframe src="https://www.avionio.com/widget/en/dmk/departures?style=1" title="DMK departures board (via Avionio)" loading="lazy" height="600px" frameborder="0"></iframe>
         <div class="offline-board-placeholder">
     <span style="font-size: 2rem; margin-bottom: 8px;">📡</span>
-    <h3 style="color: #f8fafc; margin: 0 0 6px 0; font-size: 1.1rem;">Live Board Offline</h3>
-    <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; max-width: 280px;">Real-time updates require an internet connection. Terminal directory below is available offline.</p>
+    <h3 style="color: #f8fafc; margin: 0 0 6px 0; font-size: 1.1rem;">Departures board offline</h3>
+    <p style="color: #94a3b8; font-size: 0.85rem; margin: 0; max-width: 280px;">The departures board needs an internet connection. Terminal directory below is available offline.</p>
   </div>
         <div class="avionio-widget-footer">
-          <a href="https://www.avionio.com/en/airport/dmk/departures" target="_blank">DMK • Live Departures Board</a>
+          <a href="https://www.avionio.com/en/airport/dmk/departures" target="_blank">DMK • Departures board on Avionio</a>
           <span style="color: #334155;"> • </span>
           <a href="https://www.avionio.com/en" target="_blank">Powered by Avionio.com</a>
         </div>
@@ -208,19 +202,25 @@
       </ul>
 
       <h3>Free Shuttle Bus to Suvarnabhumi (BKK)</h3>
-      <p>Airports of Thailand (AOT) runs a <strong>free shuttle bus</strong> for passengers connecting between DMK and BKK with a valid flight ticket:</p>
+      <p>Airports of Thailand (AOT) runs a <strong>free shuttle bus</strong> for passengers connecting between DMK and BKK:</p>
       <ul>
-        <li><strong>DMK Pick-up Location:</strong> Terminal 1, Level 1, Gate 6.</li>
-        <li><strong>Transit Time:</strong> 50–90+ minutes depending on Bangkok expressway traffic.</li>
+        <!-- Source (BKK↔DMK shuttle: free, 05:00–24:00, ~every 30 min, 45–60+ min, onward ticket within 24 h; BKK L2 Gate 3; DMK T1 L1 Gate 6): https://www.thailand.go.th/issue-focus-detail/001_01_090 and https://donmueang.airportthai.co.th/service/way-to-airport/detail/95 -->
+        <li><strong>Free AOT Shuttle Bus:</strong> Runs 05:00–24:00, about every 30 minutes.</li>
+        <li><strong>Who Can Ride:</strong> You must show a boarding pass or ticket for an onward flight from the other airport (within 24 hours).</li>
+        <li><strong>BKK → DMK Pick-up:</strong> Suvarnabhumi Main Terminal, Level 2, Gate 3.</li>
+        <li><strong>DMK → BKK Pick-up:</strong> Don Mueang Terminal 1 (International), Level 1, Gate 6.</li>
+        <li><strong>Journey Time:</strong> About 45–60+ minutes depending on traffic.</li>
+        <!-- Source: Editorial estimate: deplane + immigration + bags + shuttle wait (up to 30 min) + 45–60+ min trip + check-in close. -->
+        <li><strong>Our recommendation for BKK↔DMK with checked bags:</strong> allow at least 3.5–4 hours.</li>
       </ul>
     </section>
 
     <footer class="site-footer">
-      <p>&copy; 2026 WhichTerminal.com. Data verified with Airports of Thailand (AOT).</p>
+      <p>&copy; 2026 WhichTerminal.com.</p>
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/bkk.html">Suvarnabhumi (BKK)</a>
-        <a href="/dmk.html">Don Mueang (DMK)</a>
+        <a href="/hubs/bkk/bkk">Suvarnabhumi (BKK)</a>
+        <a href="/hubs/dmk/dmk">Don Mueang (DMK)</a>
         <a href="/about.html">About</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/contact.html">Contact</a>
