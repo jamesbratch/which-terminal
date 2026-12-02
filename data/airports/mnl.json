@@ -1,0 +1,1060 @@
+{
+  "id": "mnl",
+  "iata": "MNL",
+  "name": "Ninoy Aquino International Airport",
+  "shortName": "Manila NAIA",
+  "slug": "manila-naia-airport",
+  "city": "Manila",
+  "country": "PH",
+  "operator": "New NAIA Infra Corp (NNIC)",
+  "timezone": "Asia/Manila",
+  "avionioCode": "mnl",
+  "terminals": [
+    {
+      "id": "T1",
+      "name": "Terminal 1",
+      "checkIn": true,
+      "tone": "t1",
+      "summary": {
+        "tag": "⚠️ Landside Transfer Only",
+        "tagTone": "warning",
+        "role": "Legacy Foreign & Int'l Hub",
+        "transitLabel": "Transit Note",
+        "transitText": "Requires shuttle or taxi via public roads (no airside walkway).",
+        "highlight": "Mainly PAL Int'l, AirAsia Int'l & major foreign carriers."
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Terminal 2",
+      "checkIn": true,
+      "tone": "t2",
+      "summary": {
+        "tag": "💡 Strictly Domestic",
+        "tagTone": "info",
+        "role": "Domestic Terminal",
+        "transitLabel": "Transit Note (from T1)",
+        "transitTransfer": "mnl-t1-t2",
+        "highlight": "Domestic flights, including PAL and AirAsia domestic. See the Airlines Index below for every airline at T2."
+      }
+    },
+    {
+      "id": "T3",
+      "name": "Terminal 3",
+      "checkIn": true,
+      "tone": "t3",
+      "summary": {
+        "tag": "✓ Major Hub / Walkway",
+        "tagTone": "success",
+        "role": "Cebu Pacific Hub & Major Int'l",
+        "transitLabel": "Transit Note",
+        "transitText": "Direct access via Runway Manila footbridge to Newport World.",
+        "highlight": "Main hub for Cebu Pacific (Int'l/Dom) & key international airlines."
+      }
+    }
+  ],
+  "transfers": [
+    {
+      "id": "mnl-t1-t2",
+      "between": [
+        [
+          "MNL:T1",
+          "MNL:T2"
+        ]
+      ],
+      "mode": "shuttle",
+      "label": "Terminal 1 ↔ Terminal 2",
+      "summary": "A short shuttle ride (T1 and T2 are about 1 km apart) on the free NNIC inter-terminal shuttle, which runs 24/7 every 15–30 min. Allow 15–30 minutes including waiting.",
+      "minMins": 15,
+      "maxMins": 30,
+      "planMins": 30,
+      "facts": [],
+      "sources": [
+        {
+          "url": "https://newsroom.airasia.com/stories/2026/3/28/airasia-philippines-is-all-set-for-its-international-operations-transfer-to-naia-t1-in-time-for-the-holy-week-travel-peak",
+          "title": "AirAsia Newsroom",
+          "kind": "news",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "24/7 free NNIC shuttle linking T1/T2/T3."
+        },
+        {
+          "url": "https://insiderph.com/airasia-completes-naia-terminal-1-shift-for-global-flights",
+          "title": "InsiderPH",
+          "kind": "news",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "Shuttle every 15–30 min."
+        },
+        {
+          "url": "",
+          "kind": "user-report",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "T1 and T2 about 1 km apart; allow 15–30 min including waiting."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "mnl-t1-t2-to-t3",
+      "between": [
+        [
+          "MNL:T1",
+          "MNL:T3"
+        ],
+        [
+          "MNL:T2",
+          "MNL:T3"
+        ]
+      ],
+      "mode": "road",
+      "label": "Terminal 1/2 ↔ Terminal 3",
+      "summary": "about 30–60 minutes by Grab or taxi (estimate, depends on traffic)",
+      "minMins": 30,
+      "maxMins": 60,
+      "planMins": 60,
+      "facts": [],
+      "sources": [
+        {
+          "url": "",
+          "kind": "editorial",
+          "checkedOn": null,
+          "checkedBy": null,
+          "note": "Editorial estimate, no official figure found."
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "processDefaults": {
+    "deplaneMins": 15,
+    "deplaneNote": "About 10 minutes with an air bridge, 20+ minutes from a remote stand.",
+    "arrivalImmigrationMins": 45,
+    "baggageMins": 30,
+    "sameTerminalTransferMins": 10,
+    "checkInClose": {
+      "domestic": 45,
+      "international": 60
+    },
+    "source": {
+      "url": "",
+      "kind": "editorial",
+      "checkedOn": null,
+      "checkedBy": null,
+      "note": "Editorial defaults. Deplane 15 min and check-in close 45 min domestic / 60 min international approved by the site owner on 2026-12-02. Arrival immigration 45 min, baggage 30 min and same-terminal transfer 10 min carried over from the previous calculator config (connection-config.js)."
+    }
+  },
+  "assignments": [
+    {
+      "airline": "philippine-airlines",
+      "flightType": "international",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Mainline international flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "philippine-airlines",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic mainline routes.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "pal-express",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "PAL domestic feeder flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-philippines",
+      "flightType": "international",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "International flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-philippines",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-malaysia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cebu-pacific",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Mainline domestic and international.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cebgo",
+      "flightType": "any",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Regional domestic turboprop flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airswift",
+      "flightType": "any",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "El Nido resort connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "sunlight-air",
+      "flightType": "any",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Boutique island flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-china",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Beijing flights (Moved to T3).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "all-nippon-airways",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tokyo Haneda & Narita.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cathay-pacific",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hong Kong flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-eastern-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shanghai flights (Moved to T3).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-southern-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Guangzhou flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "emirates",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Dubai long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "ethiopian-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Addis Ababa flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "etihad-airways",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Abu Dhabi flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "gulf-air",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Bahrain direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "hk-express",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hong Kong budget regional.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "japan-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tokyo Narita & Haneda.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jeju-air",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon & Busan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "klm-royal-dutch-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Amsterdam long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "qantas",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Sydney direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "qatar-airways",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Doha long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "royal-brunei-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Bandar Seri Begawan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "scoot",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Singapore low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "shenzhen-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shenzhen direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "singapore-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Singapore hub flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "starlux-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei premium service.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-airways",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Bangkok Suvarnabhumi.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "turkish-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Istanbul long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "united-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Guam, Palau & San Francisco.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "vietnam-airlines",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hanoi & Ho Chi Minh City.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-niugini",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Port Moresby flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "asiana-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei Taoyuan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "eva-air",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei Taoyuan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "korean-air",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "kuwait-airways",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuwait City flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "malaysia-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "oman-air",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Muscat long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "saudia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Jeddah & Riyadh.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "xiamenair",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Xiamen & Fuzhou.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-canada",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-changan",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-france",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-india",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-macau",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "bamboo-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-central-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "greater-bay-airline",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jetstar-airways",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jetstar-japan",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "riyadh-air",
+      "flightType": "any",
+      "terminal": "T3",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "vietjet-air",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": null,
+        "checkedBy": "auto-scrape"
+      },
+      "status": "unverified"
+    }
+  ],
+  "faqs": [],
+  "updatedAt": null
+}
