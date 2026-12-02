@@ -58,7 +58,6 @@ const naiaDatabase = [
   { name: "Bamboo Airlines", code: "QH", terminal: "Terminal 1", tag: "t1", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
   { name: "China Central Airlines", code: "I9", terminal: "Terminal 1", tag: "t1", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
   { name: "Greater Bay Airline", code: "HB", terminal: "Terminal 3", tag: "t3", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
-  { name: "Hong Kong Air Cargo", code: "RH", terminal: "Terminal 1", tag: "t1", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
   { name: "Jetstar", code: "JQ", terminal: "Terminal 3", tag: "t3", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
   { name: "Jetstar Japan", code: "GK", terminal: "Terminal 3", tag: "t3", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
   { name: "Riyadh Air", code: "RX", terminal: "Terminal 3", tag: "t3", hubName: "Manila (NAIA)", hubCode: "mnl", link: "hubs/mnl/mnl.html", notes: "Auto-appended from live official source." },
