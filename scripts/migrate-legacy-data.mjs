@@ -31,7 +31,7 @@ const NAME_OVERRIDES = {
   JQ: { name: 'Jetstar Airways', aliases: ['Jetstar'] },
   JX: { name: 'STARLUX Airlines', aliases: ['Starlux Airlines'] },
 };
-const TERMINAL_IDS = {
+export const TERMINAL_IDS = {
   mnl: { 'Terminal 1': 'T1', 'Terminal 2': 'T2', 'Terminal 3': 'T3' },
   bkk: { 'Main Terminal': 'MAIN', 'SAT-1 Concourse': 'SAT1' },
   dmk: { 'Terminal 1': 'T1', 'Terminal 2': 'T2' },
