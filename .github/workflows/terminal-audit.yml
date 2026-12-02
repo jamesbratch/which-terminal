@@ -23,18 +23,30 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
 
       # --no-save: install puppeteer for this run only, without touching package.json / lock file
+      # (keeping it out of package.json stops every Cloudflare build downloading Chromium).
       - name: Install Puppeteer
         run: npm install --no-save puppeteer
 
-      # Fixes drifted terminals AND appends airlines that are on the official list but missing
-      # from the DB. It never deletes anything. The scrape exits 1 (and writes nothing) if the
-      # terminal split looks wrong.
+      # Patches drifted MNL terminals in data/airports/mnl.json, stamps rows the live list confirms
+      # (checkedOn = run date), and adds passenger airlines that are on the official list but
+      # missing (cargo operators are skipped). It never deletes anything. The scrape exits 1
+      # (and writes nothing) if the terminal split looks wrong.
       - name: Run Terminal Audit Script
         shell: bash
-        run: node scripts/audit-db.js --write --add-missing | tee drift-report.txt
+        run: |
+          set -o pipefail
+          node scripts/audit-db.mjs --write --add-missing | tee drift-report.txt
+
+      # Fail before opening a PR if the audit wrote anything invalid.
+      - name: Validate data
+        run: npm run validate
 
       # Airlines in the DB that are no longer on the live list are never removed automatically.
       # They don't change any file, so no PR would mention them: raise one issue instead.
@@ -54,7 +66,7 @@ jobs:
               echo "$STALE database airline(s) are not on the official newnaia.com.ph list."
               echo
               echo "Nothing was removed automatically. Cross-check each one against the airline's own site,"
-              echo "then delete the entry by hand in hubs/mnl/mnl-database.js."
+              echo "then delete the assignment by hand in data/airports/mnl.json."
               echo "This issue updates itself each run and closes once the list is empty."
               echo
               echo '```'
@@ -76,8 +88,8 @@ jobs:
           {
             echo '### ✈️ Airport Terminal Alignment Sync'
             echo
-            echo 'The automated weekly audit compared the database with the official airport portal and updated the database files below.'
-            echo 'New airlines are appended with basic fields only (add logos/links/notes by hand). Nothing is ever removed automatically.'
+            echo 'The automated weekly audit compared data/airports/mnl.json with the official NNIC airline list.'
+            echo 'Drifted terminals were patched and confirmed rows re-stamped with today as checkedOn. New passenger airlines are added with basic fields only (add notes by hand). Cargo operators are never added, and nothing is ever removed automatically.'
             echo
             echo 'Please review the modified files and click **Merge pull request** to publish the changes.'
             echo
@@ -98,7 +110,8 @@ jobs:
           delete-branch: true
           # Only these files can ever be committed, whatever else the job created.
           add-paths: |
-            hubs/*/*-database.js
+            data/airports/mnl.json
+            data/airlines.json
           commit-message: "chore(auto-sync): update terminal assignments from airport portals"
           title: "🚨 Automated Terminal Update PR"
           body-path: pr-body.md

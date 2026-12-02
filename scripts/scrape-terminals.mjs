@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Scrapes https://newnaia.com.ph/flights/airline-information and writes
- * hubs/mnl/mnl-terminals.generated.json  ({ airlineName -> terminalName }).
+ * scrape-debug/mnl-terminals.generated.json  ({ airlineName -> terminalName }) when run on its own.
+ * Imported by scripts/audit-db.mjs, which updates data/airports/mnl.json.
  *
  * Design (why the earlier attempts failed and how this avoids it):
  *  - No body.innerText splitting, no rolling cursor. We walk the real DOM.
@@ -18,12 +19,14 @@
  *  - Strict validation: name + (CODE) regex, junk/analytics/footer filter,
  *    sanity checks that fail the run rather than write bad data.
  */
-const fs = require('fs');
-const path = require('path');
-const puppeteer = require('puppeteer');
+import fs from 'node:fs';
+import path from 'node:path';
+// Puppeteer is NOT a package.json dependency (it would download Chromium on every Cloudflare
+// build). The weekly workflow installs it with `npm install --no-save puppeteer`.
+const { default: puppeteer } = await import('puppeteer');
 
 const URL = process.env.NAIA_URL || 'https://newnaia.com.ph/flights/airline-information';
-const OUT = process.env.OUT || path.join('hubs', 'mnl', 'mnl-terminals.generated.json');
+const OUT = process.env.OUT || path.join('scrape-debug', 'mnl-terminals.generated.json');
 const DEBUG_DIR = process.env.DEBUG_DIR || 'scrape-debug';
 // NAIA Terminal 4 has closed. The patterns below still *recognise* "Terminal 4"/"T4" on
 // purpose: if a stale T4 label appears, its airlines are dropped (not in this list)
@@ -402,5 +405,5 @@ async function main() {
   console.log(result.counts);
 }
 
-module.exports = { scrape };
-if (require.main === module) main();
+export { scrape };
+if (import.meta.url === `file://${process.argv[1]}`) main();
