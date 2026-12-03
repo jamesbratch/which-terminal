@@ -1,0 +1,115 @@
+---
+title: "Manila NAIA terminal transfers: getting between Terminals 1, 2 and 3"
+description: "How to change terminals at Manila NAIA on a self-transfer: which airlines use T1, T2 and T3, the free NNIC shuttle, Grab or taxi to T3 and how long to allow."
+slug: naia-terminal-transfers
+airports: [mnl]
+published: "2026-12-03"
+updated: "2026-12-03"
+draft: true
+sources:
+  - title: "AirAsia Newsroom: AirAsia Philippines international operations move to NAIA Terminal 1 (28 Mar 2026)"
+    url: "https://newsroom.airasia.com/stories/2026/3/28/airasia-philippines-is-all-set-for-its-international-operations-transfer-to-naia-t1-in-time-for-the-holy-week-travel-peak"
+  - title: "InsiderPH: AirAsia completes NAIA Terminal 1 shift for global flights (29 Mar 2026)"
+    url: "https://insiderph.com/airasia-completes-naia-terminal-1-shift-for-global-flights"
+  - title: "New NAIA (NNIC): airline information"
+    url: "https://newnaia.com.ph/flights/airline-information"
+  - title: "eTravel (Philippines): frequently asked questions"
+    url: "https://etravel.gov.ph/frequently-asked-questions"
+  - title: "GOV.UK: Philippines entry requirements (FCDO travel advice)"
+    url: "https://www.gov.uk/foreign-travel-advice/philippines/entry-requirements"
+  - title: "Daily Tribune: Cebu Pacific holiday travel reminders (15 Dec 2024)"
+    url: "https://tribune.net.ph/2024/12/14/ceb-issues-peak-holiday-travel-reminders"
+faqs:
+  - q: "Is there a free shuttle between NAIA terminals?"
+    a: "Yes. New NAIA Infra Corp (NNIC) runs a free inter-terminal shuttle bus 24 hours a day, about every 15–30 minutes, linking Terminals 1, 2 and 3. You need to show a valid boarding pass or flight itinerary."
+  - q: "How long does it take to get from Terminal 1 to Terminal 3?"
+    a: "Our estimate is about 30–60 minutes by Grab or taxi, depending on traffic. No official journey time is published, so allow extra time at busy periods."
+  - q: "Which terminal does Cebu Pacific use?"
+    a: "Cebu Pacific uses Terminal 3 at NAIA in our directory. CebGo, which flies regional domestic turboprop routes, is listed at Terminal 2."
+  - q: "Do Philippine Airlines domestic and international flights use the same terminal?"
+    a: "No. In our directory, Philippine Airlines international flights use Terminal 1 and domestic flights use Terminal 2. AirAsia Philippines is split the same way."
+---
+import Callout from '../../components/content/Callout.astro';
+import StepList from '../../components/content/StepList.astro';
+import TransferTimeline from '../../components/content/TransferTimeline.astro';
+import AirlineGroups from '../../components/content/AirlineGroups.astro';
+import Placeholder from '../../components/content/Placeholder.astro';
+import ImageSlot from '../../components/content/ImageSlot.astro';
+
+## Why terminal changes at NAIA catch people out
+
+Manila's Ninoy Aquino International Airport (NAIA) has three passenger terminals, and they aren't joined airside. Terminals 1, 2 and 3 sit around the runways, so every transfer between them is by road. If your two flights are on separate tickets and use different terminals, you'll leave one terminal, travel to the other and check in again.
+
+The two biggest Philippine airlines also split their flights. Philippine Airlines and AirAsia Philippines run international flights from one terminal and domestic flights from another, so a connection on the same airline can still mean changing terminal.
+
+## Which airlines use which terminal
+
+This list comes from our [Manila NAIA directory](/manila-naia-airport), which a weekly automated check compares against New NAIA Infra Corp's published airline list. Always confirm the terminal on your booking or the airline's website, because assignments change.
+
+<AirlineGroups airport="mnl" />
+
+<Callout type="tip" title="Split airlines">
+Philippine Airlines and AirAsia Philippines use **Terminal 1 for international** and **Terminal 2 for domestic** flights in our directory. AirAsia moved its international flights to Terminal 1 from 29 March 2026, according to AirAsia and InsiderPH, while its domestic flights stayed at Terminal 2.
+</Callout>
+
+## The free NNIC inter-terminal shuttle
+
+New NAIA Infra Corp (NNIC), which now operates the airport, runs a free shuttle bus between the terminals.
+
+<TransferTimeline transfer="mnl-t1-t2" />
+
+AirAsia's March 2026 announcement says the shuttle runs 24 hours and that passengers need to present "a valid boarding pass or flight itinerary". Have your onward booking ready on your phone or printed.
+
+<ImageSlot alt="NNIC inter-terminal shuttle stop at NAIA Terminal 1" shot="The inter-terminal shuttle stop sign at T1, showing where to wait" />
+
+<Placeholder note="JAMES: add where you caught the shuttle at T1 (and T3), how long you waited and how long the ride took." />
+
+## Getting to and from Terminal 3
+
+Terminal 3, home of Cebu Pacific and several international airlines, is further from Terminals 1 and 2. The NNIC shuttle links all three terminals. Many travellers also use Grab or a taxi.
+
+<TransferTimeline transfer="mnl-t1-t2-to-t3" />
+
+That 30–60 minute range is our estimate. No official journey time is published, and Manila traffic varies a lot by time of day.
+
+<ImageSlot alt="Grab pickup area at NAIA Terminal 3 arrivals" shot="The marked Grab pickup point outside T3 arrivals" />
+
+<Placeholder note="JAMES: add your experience getting a Grab at T3 (where the pickup point is, how long it took to get a car)." />
+
+## Domestic to international (and the other way)
+
+### Philippine Airlines: international arrival, onward Cebu Pacific flight
+
+A common self-transfer is an international arrival at Terminal 1, then a domestic Cebu Pacific flight from Terminal 3 on a separate ticket.
+
+<TransferTimeline showFacts={false} example={{ label: "International Philippine Airlines arrival at T1 with checked bags, then a domestic Cebu Pacific flight from T3", inbound: { airport: "mnl", airline: "philippine-airlines", type: "international" }, outbound: { airport: "mnl", airline: "cebu-pacific", type: "domestic" }, checkedBags: true, layoverMins: 240 }} />
+
+Cebu Pacific's own holiday advisory, reported in December 2024, said its counters close 45 minutes before domestic departures and one hour before international ones. That's the check-in deadline used above.
+
+### AirAsia Philippines: international arrival, onward domestic flight
+
+With AirAsia Philippines, an international arrival lands at Terminal 1 and the domestic flight leaves from Terminal 2.
+
+<TransferTimeline showFacts={false} example={{ label: "International AirAsia Philippines arrival at T1 with checked bags, then a domestic AirAsia Philippines flight from T2", inbound: { airport: "mnl", airline: "airasia-philippines", type: "international" }, outbound: { airport: "mnl", airline: "airasia-philippines", type: "domestic" }, checkedBags: true, layoverMins: 180 }} />
+
+## Step by step: changing terminal
+
+<StepList label="Changing terminal at NAIA" steps={[
+  "Check both bookings for the terminal. If they differ, plan the transfer before you fly.",
+  "On arrival, go through immigration (if arriving internationally) and collect your bags.",
+  "Leave the arrivals hall and find the NNIC inter-terminal shuttle, or a Grab or taxi if you're short of time.",
+  "Show your onward boarding pass or itinerary to board the shuttle.",
+  "At the next terminal, check in before your airline's deadline and go through security."
+]} />
+
+## Arrival formalities
+
+If you arrive in the Philippines from abroad, you need to register on eTravel. The official eTravel FAQ says arriving passengers can register within 72 hours before arrival and that registration is free. The UK government's travel advice adds that some airlines won't let you board without the eTravel QR code. It also says British visitors can stay up to 30 days without a visa, and need a passport valid for at least 6 months from arrival and proof of onward or return travel. Other nationalities should check their own government's advice.
+
+<Callout type="warning" title="Use the official eTravel site">
+Registration is free on the official site, etravel.gov.ph. Be wary of sites that charge a fee to "process" it.
+</Callout>
+
+## How much time to allow
+
+The worked examples use the [calculator's](/tools/self-transfer-calculator) default times plus the upper end of each transfer range. They don't include a delay to your first flight, so build in your own margin. Changes to or from Terminal 3 need the most time because they depend on Manila traffic. If you can, avoid tight evening connections.

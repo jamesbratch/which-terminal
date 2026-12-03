@@ -1,0 +1,57 @@
+---
+// Airline lists for guides, generated from data/airports/*.json (stay in sync with the site).
+//   <AirlineGroups airport="mnl" />                 → airlines grouped by terminal
+//   <AirlineGroups compare={['bkk', 'dmk']} />      → airlines at both airports, with terminals
+import { airlinePath, flightTypeLabel, loadData, passengerAssignments, terminalById } from '../../lib/data.ts';
+
+interface Props { airport?: 'mnl' | 'bkk' | 'dmk'; compare?: ['bkk', 'dmk'] | ['mnl', 'bkk'] | [string, string] }
+const { airport, compare } = Astro.props;
+const data = await loadData();
+const label = (ft: string) => (ft === 'any' ? '' : ` (${flightTypeLabel(ft as 'domestic' | 'international').toLowerCase()})`);
+
+const groups = airport
+  ? (() => {
+      const ap = data.airportById.get(airport)!;
+      const rows = passengerAssignments(data, ap);
+      return ap.terminals.map((t) => ({
+        title: t.name,
+        items: rows
+          .filter((r) => r.assignment.terminal === t.id)
+          .map((r) => ({ name: `${r.airline.name}${label(r.assignment.flightType)}`, href: airlinePath(r.airline) }))
+          .sort((a, b) => a.name.localeCompare(b.name, 'en')),
+      }));
+    })()
+  : [];
+
+const both = compare
+  ? (() => {
+      const [a, b] = compare.map((id) => data.airportById.get(id)!);
+      const where = (ap: typeof a, id: string) =>
+        passengerAssignments(data, ap)
+          .filter((r) => r.airline.id === id)
+          .map((r) => `${terminalById(ap, r.assignment.terminal)!.name}${label(r.assignment.flightType)}`)
+          .join(', ');
+      const ids = new Set(passengerAssignments(data, a).map((r) => r.airline.id));
+      return passengerAssignments(data, b)
+        .map((r) => r.airline)
+        .filter((al, i, arr) => ids.has(al.id) && arr.findIndex((x) => x.id === al.id) === i)
+        .sort((x, y) => x.name.localeCompare(y.name, 'en'))
+        .map((al) => ({ airline: al, a: where(a, al.id), b: where(b, al.id) }));
+    })()
+  : [];
+const [ca, cb] = compare ? compare.map((id) => data.airportById.get(id)!) : [];
+---
+{groups.map((g) => (
+  <div class="airline-groups">
+    <h3>{g.title} <span class="airline-card-meta">({g.items.length})</span></h3>
+    <p>{g.items.map((it, i) => <>{i > 0 && ', '}<a href={it.href}>{it.name}</a></>)}</p>
+  </div>
+))}
+{compare && (
+  <table>
+    <thead><tr><th>Airline</th><th>{ca!.shortName} ({ca!.iata})</th><th>{cb!.shortName} ({cb!.iata})</th></tr></thead>
+    <tbody>
+      {both.map((r) => <tr><td><a href={airlinePath(r.airline)}>{r.airline.name}</a></td><td>{r.a}</td><td>{r.b}</td></tr>)}
+    </tbody>
+  </table>
+)}
