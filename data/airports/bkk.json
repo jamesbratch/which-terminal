@@ -51,16 +51,12 @@
       ],
       "mode": "apm",
       "label": "Main Terminal ↔ SAT-1",
-      "summary": "About 2 minutes on the APM train (runs 24/7, every ~3 min) from the APM station on Level B2, after security. Allow about 20 minutes from the Main Terminal to SAT-1 gates (S101–S128).",
+      "summary": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128).",
       "planMins": 20,
       "facts": [
         {
           "label": "APM Train",
-          "text": "About 2 minutes on the APM train (runs 24/7, every ~3 min)."
-        },
-        {
-          "label": "Transfer Buffer",
-          "text": "Allow about 20 minutes from the Main Terminal to SAT-1 gates (S101–S128)."
+          "text": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128)."
         }
       ],
       "sources": [
