@@ -684,7 +684,8 @@ body.is-offline .offline-board-placeholder {
 .airline-source a, .transfer-sources a { color: var(--accent-blue); text-decoration: underline; } /* underline: links in text must not rely on colour alone */
 .airline-disputed { font-size: 0.8rem; color: #fbbf24; line-height: 1.4; }
 .airline-card[hidden] { display: none; }
-.airline-card-meta { font-size: 0.8rem; color: var(--text-muted); }
+.airline-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.flight-type-tag { display: inline-block; font-weight: 700; font-size: 0.8rem; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.18); }
 .transfer-sources { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
 
 /* Self-transfer calculator (was inline on every page) */

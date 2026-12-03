@@ -59,11 +59,16 @@ for (const hub of ['mnl', 'bkk', 'dmk']) {
     const card = cards.find((c) => c.name === expectedName && c.terminal === terminal && c.iata === r.code);
     if (!card) { mismatches++; fail(`${hub}: no pre-rendered card for "${expectedName}" at ${terminal} in dist/${ap.slug}.html`); continue; }
     // The visible name must be in the HTML text too (not only in attributes).
-    if (!visibleText.includes(`>${expectedName}</a>`)) { mismatches++; fail(`${hub}: visible name "${expectedName}" missing`); continue; }
+    if (!visibleText.includes(`>${airline.name}</a>`)) { mismatches++; fail(`${hub}: visible name "${airline.name}" missing`); continue; }
+    if (flightType !== 'any' && card['flight-type'] !== flightType) { mismatches++; fail(`${hub}: "${expectedName}" card lacks data-flight-type=${flightType}`); continue; }
     rendered++;
   }
   table.push({ airport: ap.iata, 'legacy rows': legacy.length, excluded, 'new assignments': ap.assignments.length, mapped, 'cards in HTML (no JS)': cards.length, 'legacy rows rendered': rendered, mismatches });
   if (cards.length !== ap.assignments.length) fail(`${hub}: ${cards.length} cards rendered but ${ap.assignments.length} assignments`);
+  // Every split row must show a visible Domestic/International badge.
+  const split = ap.assignments.filter((a) => a.flightType !== 'any').length;
+  const badges = (visibleText.match(/<span class="flight-type-tag">(Domestic|International)<\/span>/g) || []).length;
+  if (badges !== split) fail(`${hub}: ${badges} flight-type badges for ${split} split rows`);
 }
 console.log('\nPer-airport migration check');
 console.table(table);
