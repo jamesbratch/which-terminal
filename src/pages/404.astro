@@ -1,0 +1,27 @@
+---
+// Emitted as dist/404.html; Cloudflare Pages serves it (HTTP 404) for any unmatched URL.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page not found"
+  description="We couldn't find that page on WhichTerminal.com."
+  path="/404"
+  noindex
+  isErrorPage
+>
+  <header class="hero-header">
+    <h1>Page not found</h1>
+    <p class="hero-subtext">We couldn't find that page. It may have moved, or the link may be mistyped.</p>
+  </header>
+
+  <section class="guide-box">
+    <h2>Find your terminal</h2>
+    <ul>
+      <li><a href="/manila-naia-airport">Manila Ninoy Aquino (NAIA)</a></li>
+      <li><a href="/bangkok-suvarnabhumi-airport">Bangkok Suvarnabhumi (BKK)</a></li>
+      <li><a href="/bangkok-don-mueang-airport">Bangkok Don Mueang (DMK)</a></li>
+      <li><a href="/tools/self-transfer-calculator">Self-Transfer Risk Calculator</a></li>
+    </ul>
+    <p><a href="/">Back to the homepage →</a></p>
+  </section>
+</BaseLayout>

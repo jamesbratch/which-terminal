@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.astro';
+import { loadData, transferById } from '../../lib/data.ts';
+
+const data = await loadData();
+const d = data.airportById.get('mnl')!.processDefaults; // same defaults at all three airports today
+const t = (id: string) => transferById(data, id)!;
+const path = '/tools/self-transfer-calculator';
+---
+<BaseLayout
+  title="Self-Transfer Risk Calculator for Manila and Bangkok"
+  description="Estimate whether a self-transfer connection works at Manila NAIA, Bangkok Suvarnabhumi or Don Mueang, including BKK↔DMK, with a step-by-step timeline."
+  path={path}
+  breadcrumbs={[{ name: 'Self-Transfer Risk Calculator', path }]}
+>
+  <header class="hero-header">
+    <h1>Self-Transfer Risk Calculator</h1>
+    <p class="hero-subtext">On separate tickets you must collect your bags, change terminal (or airport) and check in again. Estimate whether your layover is long enough.</p>
+  </header>
+
+  <Calculator
+    data={data}
+    variant="home"
+    intro="Choose the airport hub, your two airlines and flight types, and your layover window."
+    scopes={[
+      { id: 'mnl', label: '🇵🇭 Manila Ninoy Aquino (NAIA)', airports: ['mnl'] },
+      { id: 'bangkok', label: '🇹🇭 Bangkok Suvarnabhumi (BKK) and Bangkok Don Mueang (DMK)', airports: ['bkk', 'dmk'] },
+    ]}
+  />
+
+  <section class="guide-box">
+    <h2>How the estimate works</h2>
+    <p>The calculator adds up the time between landing and your second airline's check-in deadline, then compares it with your layover:</p>
+    <ul>
+      <li><strong>Deplane:</strong> {d.deplaneMins} minutes ({d.deplaneNote?.replace(/\.$/, '').toLowerCase()}).</li>
+      <li><strong>Arrival immigration:</strong> {d.arrivalImmigrationMins} minutes, only if your incoming flight is international.</li>
+      <li><strong>Baggage reclaim:</strong> {d.baggageMins} minutes, only if you have checked bags.</li>
+      <li><strong>Transfer:</strong> {d.sameTerminalTransferMins} minutes within one terminal; otherwise the upper end of each route's range, e.g. {t('mnl-t1-t2').planMins} min for NAIA T1↔T2, {t('mnl-t1-t2-to-t3').planMins} min for T1/T2↔T3, {t('bkk-main-sat1').planMins} min for Suvarnabhumi's SAT-1 and {t('bkk-dmk-shuttle').planMins} min for the BKK↔DMK shuttle (trip plus waiting).</li>
+      <li><strong>Check-in close:</strong> {d.checkInClose.domestic} minutes before domestic and {d.checkInClose.international} minutes before international departures, unless we have a published deadline for that airline.</li>
+    </ul>
+    <p>What's left is your buffer. Under 20 minutes is high risk, 20–49 minutes moderate, 50+ minutes low; if the buffer is negative the connection is not feasible. Security and emigration happen after check-in, so they're covered by the check-in deadline.</p>
+    <p>These are estimates based on typical times, not guarantees. Delays, queues and traffic vary, so always check your airlines' own check-in deadlines and allow extra time where you can.</p>
+  </section>
+</BaseLayout>

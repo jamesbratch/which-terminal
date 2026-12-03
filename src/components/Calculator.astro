@@ -1,0 +1,115 @@
+---
+// Self-transfer risk calculator. Options use stable ids ("bkk:thai-airways"), never array
+// indices. The compact dataset is inlined as JSON; src/scripts/calculator-ui.ts runs
+// src/lib/calculator.ts in the browser. Labels use for=, the result region is aria-live.
+import type { Airport } from '../lib/schema.ts';
+import { buildCalcData } from '../lib/calculator.ts';
+import { passengerAssignments, type SiteData } from '../lib/data.ts';
+
+export interface CalcScope { id: string; label: string; airports: string[] }
+interface Props {
+  data: SiteData;
+  /** Airports whose airlines can be chosen (ignored when `scopes` is given). */
+  airports?: Airport[];
+  /** Tool page / home: a hub selector switching between airport groups. */
+  scopes?: CalcScope[];
+  intro: string;
+  variant?: 'home' | 'default';
+}
+const { data, scopes, intro, variant = 'default' } = Astro.props;
+const scopeAirportIds = scopes ? [...new Set(scopes.flatMap((s) => s.airports))] : (Astro.props.airports ?? []).map((a) => a.id);
+const airports = data.airports.filter((a) => scopeAirportIds.includes(a.id));
+const calcData = buildCalcData(data.airlines, airports);
+const initialAirports = scopes ? scopes[0].airports : scopeAirportIds;
+
+// Options per airport: each airline once (split domestic/international rows collapse),
+// sorted by display name, except that an airline family (e.g. the AirAsia group) sorts
+// together under the family name. The terminal is resolved from the chosen flight type.
+const groups = airports.map((ap) => {
+  const seen = new Set<string>();
+  const options = passengerAssignments(data, ap)
+    .filter(({ airline }) => (seen.has(airline.id) ? false : (seen.add(airline.id), true)))
+    .map(({ airline }) => ({
+      value: `${ap.id}:${airline.id}`,
+      label: airline.iata ? `${airline.name} (${airline.iata})` : airline.name,
+      sortKey: airline.family ? `${airline.family} \u0000${airline.name}` : airline.name,
+    }))
+    .sort((a, b) => a.sortKey.localeCompare(b.sortKey, 'en', { sensitivity: 'base' }))
+    .map(({ value, label }) => ({ value, label }));
+  return { id: ap.id, label: `✈️ ${ap.shortName} (${ap.iata})`, options };
+});
+const uid = `calc-${Math.random().toString(36).slice(2, 8)}`;
+const visibleGroups = groups.filter((g) => initialAirports.includes(g.id));
+---
+<section class:list={['calculator-container', { 'calculator-container--home': variant === 'home' }]} aria-labelledby={`${uid}-h`}>
+  <div class="calc-intro">
+    <h2 id={`${uid}-h`}>⚡ Self-Transfer Risk Calculator</h2>
+    <p>{intro}</p>
+  </div>
+
+  <form class="calc-form" data-calculator data-calc-json={`${uid}-data`} data-scopes={scopes ? JSON.stringify(scopes) : undefined} novalidate>
+    {scopes && (
+      <div>
+        <label class="calc-label" for={`${uid}-scope`}>AIRPORT HUB</label>
+        <select class="calc-input" id={`${uid}-scope`} data-role="scope">
+          {scopes.map((s) => <option value={s.id}>{s.label}</option>)}
+        </select>
+      </div>
+    )}
+
+    {(['in', 'out'] as const).map((dir) => (
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for={`${uid}-${dir}-airline`}>{dir === 'in' ? 'INCOMING AIRLINE' : 'OUTGOING AIRLINE'}</label>
+          <select class="calc-input" id={`${uid}-${dir}-airline`} data-role={`${dir}-airline`} required>
+            <option value="">-- Select airline --</option>
+            {visibleGroups.length > 1
+              ? visibleGroups.map((g) => <optgroup label={g.label}>{g.options.map((o) => <option value={o.value}>{o.label}</option>)}</optgroup>)
+              : visibleGroups[0]?.options.map((o) => <option value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="calc-label" for={`${uid}-${dir}-type`}>{dir === 'in' ? 'INCOMING FLIGHT' : 'OUTGOING FLIGHT'}</label>
+          <select class="calc-input" id={`${uid}-${dir}-type`} data-role={`${dir}-type`}>
+            <option value="international">International</option>
+            <option value="domestic">Domestic</option>
+          </select>
+        </div>
+      </div>
+    ))}
+
+    <div class="calc-grid-2">
+      <div>
+        <label class="calc-label" for={`${uid}-hours`}>LAYOVER HOURS</label>
+        <input class="calc-input" type="number" id={`${uid}-hours`} data-role="hours" min="0" max="48" value="2" inputmode="numeric">
+      </div>
+      <div>
+        <label class="calc-label" for={`${uid}-mins`}>MINUTES</label>
+        <input class="calc-input" type="number" id={`${uid}-mins`} data-role="mins" min="0" max="59" value="30" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="calc-grid-2 calc-grid-2--toggles">
+      <label class="calc-check">
+        <input type="checkbox" data-role="bags" checked>
+        Checked Baggage
+      </label>
+    </div>
+
+    <button type="submit" class="card-btn calc-submit">Estimate Connection Risk →</button>
+  </form>
+
+  <div aria-live="polite">
+    <div class="calc-result" data-role="result" hidden>
+      <div class="calc-badge" data-role="badge"></div>
+      <div class="calc-title" data-role="title"></div>
+      <p class="calc-desc" data-role="desc"></p>
+      <div class="calc-breakdown" data-role="breakdown"></div>
+    </div>
+  </div>
+
+  <script type="application/json" id={`${uid}-data`} set:html={JSON.stringify({ calc: calcData, groups }).replace(/</g, '\\u003c')} />
+</section>
+<script>
+  import '../scripts/calculator-ui.ts';
+</script>

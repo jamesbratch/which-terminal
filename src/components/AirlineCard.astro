@@ -1,0 +1,48 @@
+---
+// One airline row at one airport. Used by the airport directory and the airline pages.
+import type { Airline, Airport, Assignment } from '../lib/schema.ts';
+import { airlinePath, airportPath, displayName, flightTypeLabel, searchText, terminalById } from '../lib/data.ts';
+import SourceLine from './SourceLine.astro';
+
+interface Props {
+  airline: Airline;
+  airport: Airport;
+  assignment: Assignment;
+  /** Airport directory: name links to the airline page. Airline page: show the airport instead. */
+  variant: 'directory' | 'airline';
+}
+const { airline, airport, assignment, variant } = Astro.props;
+const terminal = terminalById(airport, assignment.terminal)!;
+const name = displayName(airline, assignment.flightType);
+---
+<div
+  class="airline-card"
+  data-terminal={terminal.id}
+  data-terminal-name={terminal.name}
+  data-name={name}
+  data-flight-type={assignment.flightType}
+  data-iata={airline.iata ?? ''}
+  data-search={searchText(airline, assignment.flightType)}
+>
+  <div class="airline-card-top">
+    {variant === 'directory' ? (
+      <span class="airline-name"><a href={airlinePath(airline)}>{airline.name}<span class="link-cue" aria-hidden="true">›</span></a></span>
+    ) : (
+      <span class="airline-name"><a href={airportPath(airport)}>{airport.shortName} ({airport.iata})<span class="link-cue" aria-hidden="true">›</span></a></span>
+    )}
+    {airline.iata && <span class="iata-code">{variant === 'directory' ? airline.iata : airport.iata}</span>}
+  </div>
+  <div class="airline-tags">
+    <span class={`terminal-tag ${terminal.tone}`}>{terminal.name}</span>
+    {/* Split rows (e.g. Thai VietJet domestic vs international) get a visible label so they
+        don't look like duplicates. */}
+    {assignment.flightType !== 'any' && (
+      <span class="flight-type-tag">{flightTypeLabel(assignment.flightType)}</span>
+    )}
+  </div>
+  {assignment.notes && <p class="airline-notes">{assignment.notes}</p>}
+  {assignment.status === 'disputed' && (
+    <p class="airline-disputed">Terminal for this airline may vary — confirm with the airline before travel.</p>
+  )}
+  <SourceLine source={assignment.source} />
+</div>

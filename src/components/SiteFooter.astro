@@ -1,0 +1,20 @@
+---
+interface Props { note?: string }
+const { note } = Astro.props;
+---
+<footer class="site-footer">
+  <p>&copy; 2026 WhichTerminal.com.{note && ` ${note}`}</p>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/manila-naia-airport">Manila (MNL)</a>
+    <a href="/bangkok-suvarnabhumi-airport">Suvarnabhumi (BKK)</a>
+    <a href="/bangkok-don-mueang-airport">Don Mueang (DMK)</a>
+  </div>
+  <div class="footer-links">
+    <a href="/airlines">Airlines</a>
+    <a href="/tools/self-transfer-calculator">Calculator</a>
+    <a href="/about">About</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/contact">Contact</a>
+  </div>
+</footer>

@@ -1,0 +1,418 @@
+{
+  "id": "dmk",
+  "iata": "DMK",
+  "name": "Don Mueang International Airport",
+  "shortName": "Bangkok Don Mueang",
+  "slug": "bangkok-don-mueang-airport",
+  "city": "Bangkok",
+  "country": "TH",
+  "operator": "Airports of Thailand (AOT)",
+  "timezone": "Asia/Bangkok",
+  "avionioCode": "dmk",
+  "terminals": [
+    {
+      "id": "T1",
+      "name": "Terminal 1",
+      "checkIn": true,
+      "tone": "t1",
+      "summary": {
+        "tag": "✈️ International",
+        "tagTone": "info",
+        "role": "International Departures & Arrivals",
+        "transitLabel": "Transit Note",
+        "transitText": "Directly connected to T2 via an internal covered walkway.",
+        "highlight": "Main hub for AirAsia Int'l, Thai Lion Air Int'l & regional LCCs."
+      }
+    },
+    {
+      "id": "T2",
+      "name": "Terminal 2",
+      "checkIn": true,
+      "tone": "t2",
+      "summary": {
+        "tag": "🇹🇭 Domestic",
+        "tagTone": "success",
+        "role": "Domestic Flights",
+        "transitLabel": "Transit Note",
+        "transitTransfer": "dmk-t1-t2",
+        "highlight": "Handles domestic AirAsia, Nok Air, and Thai Lion Air."
+      }
+    }
+  ],
+  "transfers": [
+    {
+      "id": "dmk-t1-t2",
+      "between": [
+        [
+          "DMK:T1",
+          "DMK:T2"
+        ]
+      ],
+      "mode": "walk",
+      "label": "Terminal 1 ↔ Terminal 2",
+      "summary": "3–5 min indoor walk from T1.",
+      "minMins": 3,
+      "maxMins": 5,
+      "planMins": 5,
+      "facts": [],
+      "sources": [
+        {
+          "url": "",
+          "kind": "editorial",
+          "checkedOn": null,
+          "checkedBy": null,
+          "note": "Editorial estimate (kept as-is by the site owner, 2026-12-02); no source recorded."
+        }
+      ],
+      "status": "unverified"
+    }
+  ],
+  "processDefaults": {
+    "deplaneMins": 15,
+    "deplaneNote": "About 10 minutes with an air bridge, 20+ minutes from a remote stand.",
+    "arrivalImmigrationMins": 45,
+    "baggageMins": 30,
+    "sameTerminalTransferMins": 10,
+    "checkInClose": {
+      "domestic": 45,
+      "international": 60
+    },
+    "source": {
+      "url": "",
+      "kind": "editorial",
+      "checkedOn": null,
+      "checkedBy": null,
+      "note": "Editorial defaults. Deplane 15 min and check-in close 45 min domestic / 60 min international approved by the site owner on 2026-12-02. Arrival immigration 45 min, baggage 30 min and same-terminal transfer 10 min carried over from the previous calculator config (connection-config.js)."
+    }
+  },
+  "assignments": [
+    {
+      "airline": "thai-airasia",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Main domestic low-cost hub across Thailand.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "nok-air",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic routes across Thailand.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-lion-air",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic mainline routes.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "bangkok-airways",
+      "flightType": "domestic",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Boutique service to Koh Samui (USM).",
+      "source": {
+        "url": "https://www.bangkokair.com/flightdeals/view/samui-don-mueang",
+        "title": "Bangkok Airways",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-02",
+        "checkedBy": "site owner",
+        "note": "Samui–Don Mueang service."
+      },
+      "status": "confirmed"
+    },
+    {
+      "airline": "thai-airasia",
+      "flightType": "international",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Regional international routes.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-airasia-x",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Medium/long-haul budget (Japan, Korea, Australia).",
+      "source": {
+        "url": "https://newsroom.airasia.com/news/thai-airasia-x-to-move-all-flight-operations-back-to-don-mueang-airport-from-1-october-2024",
+        "title": "AirAsia Newsroom",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-02",
+        "checkedBy": "site owner",
+        "note": "Thai AirAsia X moved all flight operations back to Don Mueang from 1 October 2024."
+      },
+      "status": "confirmed"
+    },
+    {
+      "airline": "nok-air",
+      "flightType": "international",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Regional international flights (China, India).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-lion-air",
+      "flightType": "international",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "International Asian destinations.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-malaysia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur & Penang.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-philippines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Manila flights.",
+      "source": {
+        "url": "https://business.inquirer.net/?p=246772",
+        "title": "Inquirer Business",
+        "kind": "news",
+        "checkedOn": "2026-12-03",
+        "checkedBy": "site owner",
+        "note": "AirAsia Philippines Manila–Don Mueang (Z2 285–288) and Cebu–Don Mueang flights use DMK Terminal 1."
+      },
+      "status": "confirmed"
+    },
+    {
+      "airline": "indonesia-airasia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Jakarta Soekarno-Hatta & Bali.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "batik-air-malaysia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur hub.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "batik-air-indonesia",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Jakarta Soekarno-Hatta.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cebu-pacific",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Manila, Cebu, and Davao connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "flydubai",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Dubai international connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "citilink",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Indonesia low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "myanmar-airways-international",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Yangon & Mandalay.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "spring-airlines",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shanghai, Xiamen & Xi'an.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "9-air",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Guangzhou low-cost routes.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-macau",
+      "flightType": "any",
+      "terminal": "T1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Macau direct flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    }
+  ],
+  "faqs": [],
+  "updatedAt": null
+}

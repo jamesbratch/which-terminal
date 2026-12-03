@@ -1,0 +1,33 @@
+---
+// Airlines Index: the full list is PRE-RENDERED here (crawlable without JS).
+// src/scripts/directory-filter.ts only hides/shows cards for search + filter pills.
+import type { Airport } from '../lib/schema.ts';
+import { passengerAssignments, type SiteData } from '../lib/data.ts';
+import AirlineCard from './AirlineCard.astro';
+
+interface Props { airport: Airport; data: SiteData; pillLabels?: Record<string, string> }
+const { airport, data, pillLabels = {} } = Astro.props;
+const rows = passengerAssignments(data, airport);
+---
+<section class="directory-section">
+  <div class="directory-header">
+    <div class="section-title">
+      <h2>Airlines Index</h2>
+      <span id="matchCount" class="match-badge" aria-live="polite">{rows.length}</span>
+    </div>
+    <div class="filter-scroll" role="group" aria-label="Filter by terminal">
+      <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true">All Terminals</button>
+      {airport.terminals.map((t) => (
+        <button type="button" class="filter-pill" data-filter={t.id} data-filter-name={t.name} aria-pressed="false">{pillLabels[t.id] ?? t.name}</button>
+      ))}
+    </div>
+  </div>
+  <div id="airlineList" class="airline-list">
+    {rows.map(({ assignment, airline }) => (
+      <AirlineCard airline={airline} airport={airport} assignment={assignment} variant="directory" />
+    ))}
+  </div>
+</section>
+<script>
+  import '../scripts/directory-filter.ts';
+</script>

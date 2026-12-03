@@ -1,0 +1,6 @@
+---
+// Serialises structured data safely (escapes "<" so a value can never close the script tag).
+interface Props { data: Record<string, unknown> }
+const json = JSON.stringify(Astro.props.data).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

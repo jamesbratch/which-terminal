@@ -1,0 +1,59 @@
+---
+// /manila-naia-airport, /bangkok-suvarnabhumi-airport, /bangkok-don-mueang-airport
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AirportSearch from '../components/AirportSearch.astro';
+import TerminalSummary from '../components/TerminalSummary.astro';
+import Calculator from '../components/Calculator.astro';
+import DeparturesBoard from '../components/DeparturesBoard.astro';
+import AirlineDirectory from '../components/AirlineDirectory.astro';
+import MnlGuide from '../components/guides/MnlGuide.astro';
+import BkkGuide from '../components/guides/BkkGuide.astro';
+import DmkGuide from '../components/guides/DmkGuide.astro';
+import { AIRPORT_COPY } from '../lib/airport-copy.ts';
+import { absolute, airportPath, loadData } from '../lib/data.ts';
+import type { Airport } from '../lib/schema.ts';
+
+export async function getStaticPaths() {
+  const data = await loadData();
+  return data.airports.map((airport) => ({ params: { airport: airport.slug }, props: { airportId: airport.id } }));
+}
+
+const data = await loadData();
+const airport = data.airportById.get(Astro.props.airportId as string) as Airport;
+const copy = AIRPORT_COPY[airport.id];
+const path = airportPath(airport);
+const calcAirports = copy.calcAirports.map((id) => data.airportById.get(id)!).filter(Boolean);
+const Guide = { mnl: MnlGuide, bkk: BkkGuide, dmk: DmkGuide }[airport.id];
+
+const airportLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Airport',
+  name: airport.name,
+  iataCode: airport.iata,
+  url: absolute(path),
+  address: { '@type': 'PostalAddress', addressLocality: airport.city, addressCountry: airport.country },
+};
+---
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  breadcrumbs={[{ name: airport.shortName, path }]}
+  jsonLd={[airportLd]}
+  footerNote={copy.footerNote}
+>
+  <header class="hero-header">
+    <h1>{copy.h1}</h1>
+    <p class="hero-subtext">{copy.subtext}</p>
+    <div class="hero-feature-tags">
+      {copy.featureTags.map((t) => <span>{t}</span>)}
+    </div>
+  </header>
+
+  <AirportSearch placeholder={copy.searchPlaceholder} />
+  <TerminalSummary airport={airport} data={data} />
+  <Calculator data={data} airports={calcAirports} intro={copy.calcIntro} />
+  <DeparturesBoard airport={airport} boardName={copy.boardName} />
+  <AirlineDirectory airport={airport} data={data} pillLabels={copy.pillLabels} />
+  <Guide data={data} />
+</BaseLayout>

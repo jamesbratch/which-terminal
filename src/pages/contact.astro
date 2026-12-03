@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contact & Terminal Updates"
+  description="Report a terminal change or get in touch with the WhichTerminal.com team."
+  path="/contact"
+  breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
+>
+  <header class="hero-header">
+    <h1>Contact &amp; Data Submissions</h1>
+    <p class="hero-subtext">Spotted a schedule change or terminal reassignment? Let us know.</p>
+  </header>
+
+  <section class="guide-box">
+    <h2>Get in Touch</h2>
+    <p>We aim to keep terminal mappings accurate. If an airline has shifted terminals or if you notice an update before we do, please reach out so we can update the directory.</p>
+
+    <h3>Email Support</h3>
+    <p>For data updates, corrections, or general inquiries, email us directly at:</p>
+    <p><a href="mailto:contact@whichterminal.com" class="contact-email">contact@whichterminal.com</a></p>
+
+    <h3>Response Time</h3>
+    <p>We aim to reply within a few days.</p>
+  </section>
+</BaseLayout>

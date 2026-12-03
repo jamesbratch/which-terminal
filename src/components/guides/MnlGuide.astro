@@ -1,0 +1,20 @@
+---
+// NAIA guide prose (copied from the pre-Astro page). Transfer numbers come from data/airports/mnl.json.
+import { transferById, type SiteData } from '../../lib/data.ts';
+import TransferFacts from '../TransferFacts.astro';
+interface Props { data: SiteData }
+const { data } = Astro.props;
+const t12 = transferById(data, 'mnl-t1-t2')!;
+const t3 = transferById(data, 'mnl-t1-t2-to-t3')!;
+---
+<section class="guide-box">
+  <h2>NAIA Transfer Logistics</h2>
+
+  <h3>PAL &amp; AirAsia Terminal Split</h3>
+  <p>International flights for both Philippine Airlines and AirAsia depart from <strong>Terminal 1</strong>. All domestic flights for both carriers depart from <strong>Terminal 2</strong>.</p>
+
+  <h3>Inter-Terminal Transit Times</h3>
+  <p>Terminals 1, 2, and 3 are separated by active runway grounds, so every transfer between them is by road:</p>
+  <TransferFacts transfer={t12} asSummary />
+  <TransferFacts transfer={t3} asSummary />
+</section>

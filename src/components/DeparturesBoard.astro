@@ -1,0 +1,30 @@
+---
+import type { Airport } from '../lib/schema.ts';
+interface Props { airport: Airport; boardName: string }
+const { airport, boardName } = Astro.props;
+const code = airport.avionioCode;
+---
+<section class="live-board-section">
+  <div class="section-header">
+    <h2>Departures board (via Avionio)</h2>
+    <p>Departures at {boardName}, provided by Avionio.</p>
+  </div>
+  <div class="avionio-widget-wrapper">
+    <iframe
+      src={`https://www.avionio.com/widget/en/${code}/departures?style=1`}
+      title={`${airport.iata} departures board (via Avionio)`}
+      loading="lazy"
+      height="600"
+    ></iframe>
+    <div class="offline-board-placeholder">
+      <span class="offline-board-icon" aria-hidden="true">📡</span>
+      <h3>Departures board offline</h3>
+      <p>The departures board needs an internet connection. Terminal directory below is available offline.</p>
+    </div>
+    <div class="avionio-widget-footer">
+      <a href={`https://www.avionio.com/en/airport/${code}/departures`} target="_blank" rel="noopener">{airport.iata} • Departures board on Avionio</a>
+      <span class="avionio-sep"> • </span>
+      <a href="https://www.avionio.com/en" target="_blank" rel="noopener">Powered by Avionio.com</a>
+    </div>
+  </div>
+</section>
