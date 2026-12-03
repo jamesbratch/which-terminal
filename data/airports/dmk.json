@@ -243,12 +243,14 @@
       "exceptions": [],
       "notes": "Manila flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://business.inquirer.net/?p=246772",
+        "title": "Inquirer Business",
+        "kind": "news",
+        "checkedOn": "2026-12-03",
+        "checkedBy": "site owner",
+        "note": "AirAsia Philippines Manila–Don Mueang (Z2 285–288) and Cebu–Don Mueang flights use DMK Terminal 1."
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "indonesia-airasia",

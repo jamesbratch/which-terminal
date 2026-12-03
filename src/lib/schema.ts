@@ -55,6 +55,8 @@ export const airlineSchema = z
       .strict()
       .nullable(),
     aliases: z.array(z.string()),
+    // Optional airline group (e.g. "AirAsia"): calculator dropdowns keep a family together.
+    family: z.string().optional(),
     // Airline pages are noindex (and out of the sitemap) unless this is true.
     // Switch on once the page has ~150+ words of human-written content.
     indexable: z.boolean(),

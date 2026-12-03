@@ -23,13 +23,19 @@ const calcData = buildCalcData(data.airlines, airports);
 const initialAirports = scopes ? scopes[0].airports : scopeAirportIds;
 
 // Options per airport: each airline once (split domestic/international rows collapse),
-// sorted by name; the terminal is resolved from the chosen flight type.
+// sorted by display name, except that an airline family (e.g. the AirAsia group) sorts
+// together under the family name. The terminal is resolved from the chosen flight type.
 const groups = airports.map((ap) => {
   const seen = new Set<string>();
   const options = passengerAssignments(data, ap)
     .filter(({ airline }) => (seen.has(airline.id) ? false : (seen.add(airline.id), true)))
-    .map(({ airline }) => ({ value: `${ap.id}:${airline.id}`, label: airline.iata ? `${airline.name} (${airline.iata})` : airline.name }))
-    .sort((a, b) => a.label.localeCompare(b.label, 'en'));
+    .map(({ airline }) => ({
+      value: `${ap.id}:${airline.id}`,
+      label: airline.iata ? `${airline.name} (${airline.iata})` : airline.name,
+      sortKey: airline.family ? `${airline.family} \u0000${airline.name}` : airline.name,
+    }))
+    .sort((a, b) => a.sortKey.localeCompare(b.sortKey, 'en', { sensitivity: 'base' }))
+    .map(({ value, label }) => ({ value, label }));
   return { id: ap.id, label: `✈️ ${ap.shortName} (${ap.iata})`, options };
 });
 const uid = `calc-${Math.random().toString(36).slice(2, 8)}`;

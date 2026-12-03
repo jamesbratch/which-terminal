@@ -128,7 +128,10 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": [
+      "AirAsia"
+    ],
+    "family": "AirAsia",
     "indexable": false
   },
   {
@@ -139,7 +142,10 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": [
+      "AirAsia"
+    ],
+    "family": "AirAsia",
     "indexable": false
   },
   {
@@ -524,7 +530,10 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": [
+      "AirAsia"
+    ],
+    "family": "AirAsia",
     "indexable": false
   },
   {
@@ -885,13 +894,18 @@
   },
   {
     "id": "thai-airasia",
-    "name": "Thai AirAsia",
+    "name": "Thai AirAsia (AirAsia Thailand)",
     "iata": "FD",
     "icao": null,
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": [
+      "Thai AirAsia",
+      "AirAsia Thailand",
+      "AirAsia"
+    ],
+    "family": "AirAsia",
     "indexable": false
   },
   {
@@ -902,7 +916,10 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": [
+      "AirAsia"
+    ],
+    "family": "AirAsia",
     "indexable": false
   },
   {
