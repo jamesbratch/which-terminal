@@ -11,14 +11,15 @@ const hasGuides = (await getPublishedGuides()).length > 0;
     </a>
   </div>
   <div class="header-actions">
-    <nav class="header-nav" aria-label="Main">
-      <a href="/airlines">Airlines</a>
-      {hasGuides && <a href="/guides">Guides</a>}
-    </nav>
-    <!-- Hidden until a service worker controls the page (src/scripts/pwa-status.ts) -->
+    <!-- Hidden until a service worker controls the page (src/scripts/pwa-status.ts). It sits
+         BEFORE the nav so the nav buttons don't move when it appears (no layout shift). -->
     <div id="pwa-status-badge" class="offline-badge online" hidden>
       <span class="status-dot"></span>
       <span class="status-text">✓ Works Offline</span>
     </div>
+    <nav class="header-nav" aria-label="Main">
+      <a href="/airlines">Airlines</a>
+      {hasGuides && <a href="/guides">Guides</a>}
+    </nav>
   </div>
 </header>

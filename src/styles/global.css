@@ -742,11 +742,17 @@ body.is-offline .offline-board-placeholder {
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Header nav + A–Z index (new) */
-.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; position: relative; }
+/* The offline badge is taken out of the flow (it appears after first paint, once a service
+   worker controls the page), so showing it never moves the nav: CLS stays 0. */
+.header-actions .offline-badge { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; margin-right: 8px; }
 /* Narrow phones: logo + Airlines + the offline badge don't fit on one row, so let the
    right-hand group wrap instead of overflowing. */
 @media (max-width: 480px) {
   .site-header { gap: 8px; }
+  /* Narrow phones: badge shrinks to its status dot (text kept for screen readers). */
+  .header-actions .offline-badge { padding: 6px; }
+  .header-actions .offline-badge .status-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .brand-logo { min-width: 0; flex-shrink: 1; }
   .logo-img { max-width: 100%; }
 }
