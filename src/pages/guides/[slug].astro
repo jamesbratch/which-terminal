@@ -1,0 +1,16 @@
+---
+// /guides/[slug]. Draft guides are only generated in dev/preview builds (src/lib/drafts.mjs).
+import { render } from 'astro:content';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { getGuides, type GuideEntry } from '../../lib/guides.ts';
+
+export async function getStaticPaths() {
+  return (await getGuides()).map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: GuideEntry };
+const { Content, headings } = await render(entry);
+---
+<GuideLayout guide={entry.data} headings={headings}>
+  <Content />
+</GuideLayout>

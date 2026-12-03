@@ -1,0 +1,91 @@
+---
+// Guide page shell: visible breadcrumb, "Updated" date, table of contents, MDX body,
+// visible FAQ (+ FAQPage JSON-LD only when faqs exist), sources, related airports and a
+// "Something wrong? Tell us" link. Article JSON-LD (author James Bratch).
+import BaseLayout from './BaseLayout.astro';
+import FAQ from '../components/content/FAQ.astro';
+import { SITE, absolute, formatDate, loadData, airportPath } from '../lib/data.ts';
+import type { Guide } from '../lib/schema.ts';
+
+interface Heading { depth: number; slug: string; text: string }
+interface Props { guide: Guide; headings: Heading[] }
+const { guide, headings } = Astro.props;
+const path = `/guides/${guide.slug}`;
+const data = await loadData();
+const airports = guide.airports.map((id) => data.airportById.get(id)!).filter(Boolean);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.description,
+  datePublished: guide.published,
+  dateModified: guide.updated,
+  mainEntityOfPage: absolute(path),
+  author: { '@type': 'Person', name: 'James Bratch', url: `${SITE}/about` },
+  publisher: { '@type': 'Organization', name: 'WhichTerminal', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo.png` } },
+};
+const faqLd = guide.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: guide.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null;
+---
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  path={path}
+  noindex={guide.draft}
+  ogType="article"
+  breadcrumbs={[{ name: 'Guides', path: '/guides' }, { name: guide.title, path }]}
+  jsonLd={faqLd ? [articleLd, faqLd] : [articleLd]}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/guides">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">{guide.title}</span>
+  </nav>
+
+  {guide.draft && <p class="draft-banner">Draft: not published. This page is only built in dev/preview and is set to noindex.</p>}
+
+  <header class="hero-header">
+    <h1>{guide.title}</h1>
+    <p class="hero-subtext">{guide.description}</p>
+    <p class="guide-meta">
+      Updated <time datetime={guide.updated}>{formatDate(guide.updated)}</time> · By <a href="/about">James Bratch</a> ·
+      {airports.map((a, i) => <>{i > 0 && ', '}<a href={airportPath(a)}>{a.shortName}</a></>)}
+    </p>
+  </header>
+
+  {toc.length > 2 && (
+    <nav class="guide-toc" aria-labelledby="toc-h">
+      <p id="toc-h" class="guide-toc-title">On this page</p>
+      <ol>
+        {toc.map((h) => <li class={h.depth === 3 ? 'toc-sub' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+
+  <article class="guide-body guide-box">
+    <slot />
+  </article>
+
+  <FAQ items={guide.faqs} />
+
+  <section class="guide-box guide-sources" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <ol>
+      {guide.sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.title}</a></li>)}
+    </ol>
+    <p>Terminal and transfer figures shown in the boxes above come from our airport data, which lists its own sources and check dates on each airport page.</p>
+  </section>
+
+  <section class="guide-box guide-related" aria-labelledby="related-h">
+    <h2 id="related-h">Related airport pages</h2>
+    <ul>
+      {airports.map((a) => <li><a href={airportPath(a)}>{a.shortName} ({a.iata}) terminal guide</a></li>)}
+    </ul>
+    <p class="guide-report"><strong>Something wrong?</strong> <a href="/contact#report-a-mistake">Tell us</a> and we'll check it against an official source.</p>
+  </section>
+</BaseLayout>

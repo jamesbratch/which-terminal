@@ -5,12 +5,19 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
+import { guideFrontMatter } from './src/lib/drafts.mjs';
 
 const SITE = 'https://whichterminal.com';
 
 // Airline pages are only listed in the sitemap when the airline is explicitly marked
 // "indexable" in data/airlines.json (default false: they carry noindex for now).
 const airlines = JSON.parse(readFileSync(new URL('./data/airlines.json', import.meta.url), 'utf8'));
+// Draft guides are never in the sitemap (they're noindex and only built in dev/preview), and
+// /guides itself stays out while no guide is published (it's noindex then).
+const guides = guideFrontMatter(new URL('./src/content/guides/', import.meta.url));
+const draftGuidePaths = new Set(guides.filter((g) => g.draft).map((g) => `/guides/${g.slug}`));
+const hasPublishedGuides = guides.some((g) => !g.draft);
 const indexableAirlinePaths = new Set(
   airlines.filter((a) => a.indexable && a.type === 'passenger').map((a) => `/airline/${a.id}`)
 );
@@ -50,12 +57,15 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   integrations: [
+    mdx(),
     serviceWorker(),
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '') || '/';
         if (path === '/404') return false;
         if (path.startsWith('/airline/')) return indexableAirlinePaths.has(path);
+        if (path === '/guides') return hasPublishedGuides;
+        if (draftGuidePaths.has(path)) return false;
         return true;
       },
     }),
