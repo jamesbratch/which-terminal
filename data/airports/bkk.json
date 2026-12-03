@@ -1,0 +1,1311 @@
+{
+  "id": "bkk",
+  "iata": "BKK",
+  "name": "Suvarnabhumi Airport",
+  "shortName": "Bangkok Suvarnabhumi",
+  "slug": "bangkok-suvarnabhumi-airport",
+  "city": "Bangkok",
+  "country": "TH",
+  "operator": "Airports of Thailand (AOT)",
+  "timezone": "Asia/Bangkok",
+  "avionioCode": "bkk",
+  "terminals": [
+    {
+      "id": "MAIN",
+      "name": "Main Terminal",
+      "checkIn": true,
+      "tone": "t1",
+      "summary": {
+        "tag": "💡 Central Hub",
+        "tagTone": "info",
+        "role": "Check-in, Arrivals & Full-Service",
+        "transitLabel": "Transit Note",
+        "transitText": "All bag drops, customs, and immigration take place here.",
+        "highlight": "Check-in hall for all departures regardless of final gate assignment."
+      }
+    },
+    {
+      "id": "SAT1",
+      "name": "SAT-1 Concourse",
+      "checkIn": false,
+      "checkInAt": "MAIN",
+      "tone": "t3",
+      "summary": {
+        "tag": "🚆 Allow ~20 min to SAT-1",
+        "tagTone": "warning",
+        "role": "Remote Satellite Gates (S101–S128)",
+        "transitLabel": "Transit Note",
+        "transitTransfer": "bkk-main-sat1",
+        "highlight": "Used by select international carriers (e.g., Emirates, Thai VietJet)."
+      }
+    }
+  ],
+  "transfers": [
+    {
+      "id": "bkk-main-sat1",
+      "between": [
+        [
+          "BKK:MAIN",
+          "BKK:SAT1"
+        ]
+      ],
+      "mode": "apm",
+      "label": "Main Terminal ↔ SAT-1",
+      "summary": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128).",
+      "planMins": 20,
+      "facts": [
+        {
+          "label": "APM Train",
+          "text": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://suvarnabhumi.airportthai.co.th/",
+          "title": "Suvarnabhumi Airport (AOT)",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "APM ride about 2 min, 24/7, every ~3 min; APM station on Level B2."
+        },
+        {
+          "url": "",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "AOT guidance: allow about 20 min from the Main Terminal to SAT-1 gates."
+        }
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "bkk-dmk-shuttle",
+      "between": [
+        [
+          "BKK:MAIN",
+          "DMK:T1"
+        ]
+      ],
+      "mode": "aot-shuttle",
+      "label": "Suvarnabhumi (BKK) ↔ Don Mueang (DMK)",
+      "summary": "Free AOT shuttle bus, 05:00–24:00, about every 30 minutes; about 45–60+ minutes depending on traffic.",
+      "minMins": 45,
+      "maxMins": 90,
+      "planMins": 90,
+      "facts": [
+        {
+          "label": "Free AOT Shuttle Bus",
+          "text": "Runs 05:00–24:00, about every 30 minutes."
+        },
+        {
+          "label": "Who Can Ride",
+          "text": "You must show a boarding pass or ticket for an onward flight from the other airport (within 24 hours)."
+        },
+        {
+          "label": "BKK → DMK Pick-up",
+          "text": "Suvarnabhumi Main Terminal, Level 2, Gate 3."
+        },
+        {
+          "label": "DMK → BKK Pick-up",
+          "text": "Don Mueang Terminal 1 (International), Level 1, Gate 6."
+        },
+        {
+          "label": "Journey Time",
+          "text": "About 45–60+ minutes depending on traffic."
+        }
+      ],
+      "advice": {
+        "label": "Our recommendation for BKK↔DMK with checked bags",
+        "text": "allow at least 3.5–4 hours.",
+        "source": {
+          "url": "",
+          "kind": "editorial",
+          "checkedOn": null,
+          "checkedBy": null,
+          "note": "Editorial estimate: deplane + immigration + bags + shuttle wait (up to 30 min) + 45–60+ min trip + check-in close."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.thailand.go.th/issue-focus-detail/001_01_090",
+          "title": "Thailand.go.th",
+          "kind": "government",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "Free BKK↔DMK shuttle: hours, frequency, eligibility, pick-up points, journey time."
+        },
+        {
+          "url": "https://donmueang.airportthai.co.th/service/way-to-airport/detail/95",
+          "title": "Don Mueang Airport (AOT)",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-02",
+          "checkedBy": "site owner",
+          "note": "Free BKK↔DMK shuttle details."
+        }
+      ],
+      "status": "confirmed"
+    }
+  ],
+  "processDefaults": {
+    "deplaneMins": 15,
+    "deplaneNote": "About 10 minutes with an air bridge, 20+ minutes from a remote stand.",
+    "arrivalImmigrationMins": 45,
+    "baggageMins": 30,
+    "sameTerminalTransferMins": 10,
+    "checkInClose": {
+      "domestic": 45,
+      "international": 60
+    },
+    "source": {
+      "url": "",
+      "kind": "editorial",
+      "checkedOn": null,
+      "checkedBy": null,
+      "note": "Editorial defaults. Deplane 15 min and check-in close 45 min domestic / 60 min international approved by the site owner on 2026-12-02. Arrival immigration 45 min, baggage 30 min and same-terminal transfer 10 min carried over from the previous calculator config (connection-config.js)."
+    }
+  },
+  "assignments": [
+    {
+      "airline": "thai-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Flag carrier; check-in Rows H/J.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "bangkok-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Boutique domestic & regional; check-in Row F.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-vietjet-air",
+      "flightType": "domestic",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic flights depart from Main Terminal.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-vietjet-air",
+      "flightType": "international",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "International departures at SAT-1 concourse.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "emirates",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Dubai A380/777 services (Check-in Main Terminal Row T).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "asiana-airlines",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon (Check-in Main Terminal).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "british-airways",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "London Gatwick (Check-in Main Terminal).",
+      "source": {
+        "url": "https://mediacentre.britishairways.com/news/21082025/british-airways-2026-summer-schedule-takes-off-boosting-flights-to-destinations-including-bangkok-miami-and-jamaica",
+        "title": "British Airways Media Centre",
+        "kind": "airline-official",
+        "checkedOn": null,
+        "checkedBy": "site owner",
+        "note": "Confirms the London Gatwick–Bangkok route (year-round from summer 2026). Route source only: the SAT-1 terminal is unsourced, so checkedOn stays null and no \"Last checked\" line is shown."
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "austrian-airlines",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Vienna long-haul (Check-in Main Terminal).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-canada",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Vancouver long-haul (Check-in Main Terminal).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "ethiopian-airlines",
+      "flightType": "any",
+      "terminal": "SAT1",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Addis Ababa flights (Check-in Main Terminal).",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "all-nippon-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tokyo Haneda & Narita.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "japan-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tokyo Haneda & Narita.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "zipair-tokyo",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tokyo Narita low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "peach-aviation",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Osaka Kansai budget service.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "korean-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jeju-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon & Busan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jin-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-busan",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Busan direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-premia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon hybrid.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "tway-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Seoul Incheon & Daegu.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cathay-pacific",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hong Kong flights; Concourse G.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "hk-express",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hong Kong budget regional.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "hong-kong-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hong Kong direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-macau",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Macau direct flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "eva-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei Taoyuan & European connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei & Kaohsiung.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "starlux-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Taipei premium service.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-china",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Beijing & Chengdu.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-eastern-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shanghai Pudong & Kunming.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "china-southern-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Guangzhou & Shenzhen.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "spring-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shanghai Pudong low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "hainan-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Beijing & Haikou.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "sichuan-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Chengdu Tianfu.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "xiamenair",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Xiamen & Fuzhou.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "shenzhen-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Shenzhen direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "9-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Guangzhou low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "singapore-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Singapore hub flights; Concourse D.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "scoot",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Singapore low-cost.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "malaysia-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur hub.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "airasia-malaysia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "batik-air-malaysia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuala Lumpur connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "philippine-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Manila mainline.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "cebu-pacific",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Manila & Clark.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "garuda-indonesia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Jakarta Soekarno-Hatta.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "vietnam-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Hanoi & Ho Chi Minh City.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "vietjet-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Vietnam low-cost routes.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "royal-brunei-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Bandar Seri Begawan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "lao-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Vientiane & Luang Prabang.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "myanmar-airways-international",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Yangon & Mandalay.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "qatar-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Doha long-haul; Concourses E/F/G.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "etihad-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Abu Dhabi flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "gulf-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Bahrain direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "oman-air",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Muscat long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "saudia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Jeddah & Riyadh.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "kuwait-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Kuwait City.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-arabia",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Sharjah hub.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "el-al",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Tel Aviv direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-india",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Delhi & Mumbai.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "indigo",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "India budget connections.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "srilankan-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Colombo hub.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "biman-bangladesh-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Dhaka direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "drukair",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Paro, Bhutan.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "lufthansa",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Frankfurt & Munich.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "swiss-international-air-lines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Zurich long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "air-france",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Paris CDG flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "klm-royal-dutch-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Amsterdam flights.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "finnair",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Helsinki long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "turkish-airlines",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Istanbul long-haul.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "qantas",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Sydney direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "jetstar-airways",
+      "flightType": "any",
+      "terminal": "MAIN",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Melbourne & Perth direct.",
+      "source": {
+        "url": "",
+        "kind": "",
+        "checkedOn": null,
+        "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-airasia",
+      "flightType": "domestic",
+      "terminal": "MAIN",
+      "effectiveFrom": "2026-10-01",
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic flights to Chiang Mai, Phuket and Krabi (from 1 October 2026).",
+      "source": {
+        "url": "https://newsroom.airasia.com/news/airasia-ramps-up-domestic-flights-to-full-capacity-ahead-of-year-end-high-season",
+        "title": "AirAsia Newsroom",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-03",
+        "checkedBy": "editor",
+        "note": "Article dated 27 Aug 2026: Thai AirAsia flies BKK to Chiang Mai, Phuket and Krabi from 1 Oct 2026; Don Mueang stays its main base. The article does not name a terminal: Main Terminal is inferred (SAT-1 handles international flights only)."
+      },
+      "status": "unverified"
+    }
+  ],
+  "faqs": [],
+  "updatedAt": null
+}

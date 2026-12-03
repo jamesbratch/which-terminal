@@ -1,0 +1,26 @@
+---
+// Renders a transfer's facts as list items (from data, so numbers have one source of truth),
+// its advice line, and a "Sources" line listing only sources with BOTH a URL and a date.
+import type { Transfer } from '../lib/schema.ts';
+import { formatDate, isShownSource } from '../lib/data.ts';
+interface Props { transfer: Transfer; /** use the one-line summary as a single labelled item */ asSummary?: boolean }
+const { transfer, asSummary = false } = Astro.props;
+const shown = transfer.sources.filter(isShownSource);
+const latest = shown.map((s) => s.checkedOn!).sort().at(-1);
+---
+<ul>
+  {asSummary || !transfer.facts.length ? (
+    <li><strong>{transfer.label}:</strong> {transfer.summary}</li>
+  ) : (
+    transfer.facts.map((f) => <li><strong>{f.label}:</strong> {f.text}</li>)
+  )}
+  {transfer.advice && <li><strong>{transfer.advice.label}:</strong> {transfer.advice.text}</li>}
+</ul>
+{shown.length > 0 && (
+  <p class="transfer-sources">
+    Last checked {formatDate(latest!)} · Sources:{' '}
+    {shown.map((s, i) => (
+      <>{i > 0 && ', '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.title ?? new URL(s.url).hostname}</a></>
+    ))}
+  </p>
+)}

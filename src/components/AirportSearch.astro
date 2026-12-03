@@ -1,0 +1,12 @@
+---
+interface Props { placeholder: string }
+const { placeholder } = Astro.props;
+---
+<section class="search-section">
+  <div class="search-field">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <label for="airlineSearch" class="visually-hidden">Search airline or flight code</label>
+    <input type="text" id="airlineSearch" placeholder={placeholder} autocomplete="off">
+  </div>
+  <div id="instantCard" class="instant-result-card" aria-live="polite"></div>
+</section>

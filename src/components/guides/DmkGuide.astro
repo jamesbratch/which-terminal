@@ -1,0 +1,23 @@
+---
+// Don Mueang guide prose (copied from the pre-Astro page). The shuttle facts are shared with
+// the BKK page (transfer "bkk-dmk-shuttle" in data/airports/bkk.json).
+import { transferById, type SiteData } from '../../lib/data.ts';
+import TransferFacts from '../TransferFacts.astro';
+interface Props { data: SiteData }
+const { data } = Astro.props;
+const shuttle = transferById(data, 'bkk-dmk-shuttle')!;
+---
+<section class="guide-box">
+  <h2>DMK Airport &amp; Transfer Logistics</h2>
+
+  <h3>Terminal Structure</h3>
+  <p>Don Mueang uses two physically connected passenger terminals within walking distance inside the same building:</p>
+  <ul>
+    <li><strong>Terminal 1:</strong> All International departures and arrivals.</li>
+    <li><strong>Terminal 2:</strong> All Domestic departures and arrivals across Thailand.</li>
+  </ul>
+
+  <h3>Free Shuttle Bus to Suvarnabhumi (BKK)</h3>
+  <p>Airports of Thailand (AOT) runs a <strong>free shuttle bus</strong> for passengers connecting between DMK and BKK:</p>
+  <TransferFacts transfer={shuttle} />
+</section>

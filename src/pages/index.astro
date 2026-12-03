@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+import { SITE, airlinePath, airportPath, displayName, loadData, passengerAssignments, searchText, terminalById } from '../lib/data.ts';
+
+const data = await loadData();
+const mnl = data.airportById.get('mnl')!;
+const bkk = data.airportById.get('bkk')!;
+const dmk = data.airportById.get('dmk')!;
+
+// Compact global search index (all passenger rows at all airports).
+const index = data.airports.flatMap((airport) =>
+  passengerAssignments(data, airport).map(({ assignment, airline }) => ({
+    n: displayName(airline, assignment.flightType),
+    c: airline.iata ?? '',
+    h: airport.shortName,
+    t: terminalById(airport, assignment.terminal)?.name ?? assignment.terminal,
+    o: assignment.notes,
+    s: `${searchText(airline, assignment.flightType)} ${airport.shortName.toLowerCase()} ${airport.iata.toLowerCase()}`,
+    u: airportPath(airport),
+    a: airlinePath(airline),
+  }))
+);
+
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'WhichTerminal', url: `${SITE}/` },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'WhichTerminal', url: `${SITE}/`, logo: `${SITE}/assets/logo.png` },
+];
+---
+<BaseLayout
+  title="Southeast Asia Airport Terminal Finder"
+  description="Airline terminal listings, transfer logistics, and a self-transfer connection risk calculator for Manila NAIA and Bangkok Suvarnabhumi (BKK) / Don Mueang (DMK)."
+  path="/"
+  jsonLd={ld}
+>
+  <header class="hero-header hero-header--home">
+    <h1>Southeast Asia Airport Terminal Finder</h1>
+    <p class="hero-subtext">Airline terminal mappings, transfer logistics, and travel warnings for complex regional transit hubs.</p>
+
+    <section class="toolbar toolbar--hero">
+      <div class="search-field">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <label for="globalSearch" class="visually-hidden">Search airline or airport</label>
+        <input type="text" id="globalSearch" placeholder="Search airline or airport (e.g. Cebu Pacific, NAIA, AirAsia)..." autocomplete="off">
+      </div>
+    </section>
+    <div id="instantCard" class="instant-result-card instant-result-card--home" aria-live="polite"></div>
+  </header>
+
+  <Calculator
+    data={data}
+    variant="home"
+    intro="Select your connecting airlines and layover window to estimate your connection risk."
+    scopes={[
+      { id: 'mnl', label: '🇵🇭 Manila Ninoy Aquino (NAIA)', airports: ['mnl'] },
+      { id: 'bangkok', label: '🇹🇭 Bangkok Suvarnabhumi (BKK) and Bangkok Don Mueang (DMK)', airports: ['bkk', 'dmk'] },
+    ]}
+  />
+
+  <section>
+    <div class="section-title">
+      <h2 class="section-title-text">Airport Hub Directories</h2>
+      <span class="section-title-count">{data.airports.length} Hubs</span>
+    </div>
+
+    <div class="airline-list">
+      <div class="airline-card">
+        <div class="airline-card-top">
+          <span class="airline-name">🇵🇭 Manila Ninoy Aquino (NAIA)</span>
+          <span class="iata-code">{mnl.iata}</span>
+        </div>
+        <div class="hub-tags">
+          <span class="terminal-tag t1">{mnl.terminals.length} Terminals Active</span>
+          <span class="terminal-tag tag-board">Departures board (via Avionio)</span>
+        </div>
+        <p class="airline-notes">Departures board (via Avionio), airline terminal directory, and inter-terminal transfer logistics across physically separated runway zones.</p>
+        <div class="hub-card-actions">
+          <a href={airportPath(mnl)} class="card-btn">MNL Directory →</a>
+        </div>
+      </div>
+
+      <div class="airline-card">
+        <div class="airline-card-top">
+          <span class="airline-name">🇹🇭 Bangkok Hubs (BKK &amp; DMK)</span>
+          <span class="iata-code">{bkk.iata} / {dmk.iata}</span>
+        </div>
+        <div class="hub-tags">
+          <span class="terminal-tag t3">2 Airports Split</span>
+          <span class="terminal-tag tag-board">Departures boards (via Avionio)</span>
+        </div>
+        <p class="airline-notes">Departures boards (via Avionio) for Suvarnabhumi &amp; Don Mueang, full-service vs. LCC carrier splits, SAT-1 guides, and airport shuttle transfer timings.</p>
+        <div class="hub-card-actions hub-card-actions--split">
+          <a href={airportPath(bkk)} class="card-btn">BKK Guide →</a>
+          <a href={airportPath(dmk)} class="card-btn">DMK Guide →</a>
+        </div>
+      </div>
+      {/* Kuala Lumpur (KLIA 1 & 2) card: hidden until KUL has verified data and a hub page. */}
+    </div>
+  </section>
+
+  <section class="guide-box">
+    <h2>Why Terminal Verification Matters in SEA</h2>
+    <p>Unlike Western transit hubs with intra-terminal passenger movers, airports like Manila and Bangkok require exiting security and transferring across busy municipal roads.</p>
+    <ul>
+      <li><strong>Physical Isolation:</strong> Getting to the wrong terminal in Manila or Bangkok can delay you 45–60 minutes in ground traffic.</li>
+      <li><strong>Carrier Shifts:</strong> Budget airlines in Southeast Asia frequently shift terminals during schedule updates.</li>
+    </ul>
+  </section>
+
+  <script type="application/json" id="globalSearchIndex" set:html={JSON.stringify(index).replace(/</g, '\\u003c')} />
+  <script>
+    import '../scripts/global-search.ts';
+  </script>
+</BaseLayout>

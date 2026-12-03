@@ -1,6 +1,0 @@
-# Cloudflare Pages redirect rules. This file must be named exactly "_redirects"
-# (no extension) and sit in the build output directory (the repo root here).
-/mnl    /hubs/mnl/mnl    301
-/bkk    /hubs/bkk/bkk    301
-/dmk    /hubs/dmk/dmk    301
-/home   /                301
