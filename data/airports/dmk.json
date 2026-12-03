@@ -143,12 +143,14 @@
       "exceptions": [],
       "notes": "Boutique service to Koh Samui (USM).",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://www.bangkokair.com/flightdeals/view/samui-don-mueang",
+        "title": "Bangkok Airways",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-02",
+        "checkedBy": "site owner",
+        "note": "Samui–Don Mueang service."
       },
-      "status": "disputed"
+      "status": "confirmed"
     },
     {
       "airline": "thai-airasia",
@@ -175,12 +177,14 @@
       "exceptions": [],
       "notes": "Medium/long-haul budget (Japan, Korea, Australia).",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newsroom.airasia.com/news/thai-airasia-x-to-move-all-flight-operations-back-to-don-mueang-airport-from-1-october-2024",
+        "title": "AirAsia Newsroom",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-02",
+        "checkedBy": "site owner",
+        "note": "Thai AirAsia X moved all flight operations back to Don Mueang from 1 October 2024."
       },
-      "status": "disputed"
+      "status": "confirmed"
     },
     {
       "airline": "nok-air",

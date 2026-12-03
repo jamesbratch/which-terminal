@@ -20,9 +20,11 @@ const NNIC_URL = 'https://newnaia.com.ph/flights/airline-information';
 const AUTO_NOTE = 'Auto-appended from live official source.';
 const CHECKED = '2026-12-02';
 
-// Rows deliberately not migrated (decided by the site owner, 2026-12-02).
+// Rows deliberately not migrated / later removed (decided by the site owner).
+// check-migration.mjs uses this list so intentional removals aren't reported as missing.
 export const EXCLUDED = [
   { hub: 'mnl', code: '3K', reason: 'Jetstar Asia ceased operations on 31 July 2025 (https://www.jetstar.com/au/en/jetstar-asia-information)' },
+  { hub: 'bkk', code: 'XJ', reason: 'Thai AirAsia X moved all operations back to Don Mueang from 1 Oct 2024 (https://newsroom.airasia.com/news/thai-airasia-x-to-move-all-flight-operations-back-to-don-mueang-airport-from-1-october-2024); removed 2026-12-03' },
 ];
 // Values kept unchanged but flagged for the owner (docs/DATA-QUESTIONS.md).
 const DISPUTED = new Set(['bkk:XJ:any', 'dmk:XJ:any', 'bkk:BA:any', 'dmk:PG:domestic']);

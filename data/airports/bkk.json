@@ -36,7 +36,7 @@
         "role": "Remote Satellite Gates (S101–S128)",
         "transitLabel": "Transit Note",
         "transitTransfer": "bkk-main-sat1",
-        "highlight": "Used by select international carriers (e.g., Thai AirAsia X, Vietjet)."
+        "highlight": "Used by select international carriers (e.g., Emirates, Thai VietJet)."
       }
     }
   ],
@@ -234,22 +234,6 @@
       "status": "unverified"
     },
     {
-      "airline": "thai-airasia-x",
-      "flightType": "any",
-      "terminal": "SAT1",
-      "effectiveFrom": null,
-      "effectiveTo": null,
-      "exceptions": [],
-      "notes": "Intl budget long-haul (Check-in Main Terminal Row N).",
-      "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
-      },
-      "status": "disputed"
-    },
-    {
       "airline": "emirates",
       "flightType": "any",
       "terminal": "SAT1",
@@ -290,12 +274,14 @@
       "exceptions": [],
       "notes": "London Gatwick (Check-in Main Terminal).",
       "source": {
-        "url": "",
-        "kind": "",
+        "url": "https://mediacentre.britishairways.com/news/21082025/british-airways-2026-summer-schedule-takes-off-boosting-flights-to-destinations-including-bangkok-miami-and-jamaica",
+        "title": "British Airways Media Centre",
+        "kind": "airline-official",
         "checkedOn": null,
-        "checkedBy": null
+        "checkedBy": "site owner",
+        "note": "Confirms the London Gatwick–Bangkok route (year-round from summer 2026). Route source only: the SAT-1 terminal is unsourced, so checkedOn stays null and no \"Last checked\" line is shown."
       },
-      "status": "disputed"
+      "status": "unverified"
     },
     {
       "airline": "austrian-airlines",
@@ -1302,6 +1288,24 @@
         "kind": "",
         "checkedOn": null,
         "checkedBy": null
+      },
+      "status": "unverified"
+    },
+    {
+      "airline": "thai-airasia",
+      "flightType": "domestic",
+      "terminal": "MAIN",
+      "effectiveFrom": "2026-10-01",
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "Domestic flights to Chiang Mai, Phuket and Krabi (from 1 October 2026).",
+      "source": {
+        "url": "https://newsroom.airasia.com/news/airasia-ramps-up-domestic-flights-to-full-capacity-ahead-of-year-end-high-season",
+        "title": "AirAsia Newsroom",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-03",
+        "checkedBy": "editor",
+        "note": "Article dated 27 Aug 2026: Thai AirAsia flies BKK to Chiang Mai, Phuket and Krabi from 1 Oct 2026; Don Mueang stays its main base. The article does not name a terminal: Main Terminal is inferred (SAT-1 handles international flights only)."
       },
       "status": "unverified"
     }
