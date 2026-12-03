@@ -68,7 +68,20 @@
       "minMins": 15,
       "maxMins": 30,
       "planMins": 30,
-      "facts": [],
+      "facts": [
+        {
+          "label": "Free NNIC shuttle",
+          "text": "Runs 24 hours, about every 15–30 minutes depending on the time of day, linking Terminals 1, 2 and 3."
+        },
+        {
+          "label": "Who can ride",
+          "text": "Show a valid boarding pass or flight itinerary."
+        },
+        {
+          "label": "Terminal 1 ↔ Terminal 2",
+          "text": "A short ride (about 1 km); allow 15–30 minutes including waiting."
+        }
+      ],
       "sources": [
         {
           "url": "https://newsroom.airasia.com/stories/2026/3/28/airasia-philippines-is-all-set-for-its-international-operations-transfer-to-naia-t1-in-time-for-the-holy-week-travel-peak",
@@ -76,7 +89,7 @@
           "kind": "news",
           "checkedOn": "2026-12-02",
           "checkedBy": "site owner",
-          "note": "24/7 free NNIC shuttle linking T1/T2/T3."
+          "note": "24-hour free NNIC inter-terminal shuttle linking T1/T2/T3, approximately 15- to 30-minute intervals; passengers must present a valid boarding pass or flight itinerary (re-read 2026-12-03)."
         },
         {
           "url": "https://insiderph.com/airasia-completes-naia-terminal-1-shift-for-global-flights",
