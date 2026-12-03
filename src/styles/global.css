@@ -750,6 +750,7 @@ body.is-offline .offline-board-placeholder {
   .brand-logo { min-width: 0; flex-shrink: 1; }
   .logo-img { max-width: 100%; }
 }
+.header-nav { display: flex; gap: 6px; }
 .header-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-color); }
 .header-nav a:hover, .header-nav a:focus-visible { color: var(--accent-blue); border-color: var(--accent-blue); }
 .az-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }

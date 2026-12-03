@@ -1,4 +1,7 @@
 ---
+import { getPublishedGuides } from '../lib/guides.ts';
+// Guides link appears once at least one guide is published.
+const hasGuides = (await getPublishedGuides()).length > 0;
 ---
 <header class="site-header">
   <div class="header-container">
@@ -10,6 +13,7 @@
   <div class="header-actions">
     <nav class="header-nav" aria-label="Main">
       <a href="/airlines">Airlines</a>
+      {hasGuides && <a href="/guides">Guides</a>}
     </nav>
     <!-- Hidden until a service worker controls the page (src/scripts/pwa-status.ts) -->
     <div id="pwa-status-badge" class="offline-badge online" hidden>

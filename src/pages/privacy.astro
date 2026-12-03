@@ -1,34 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Placeholder from '../components/content/Placeholder.astro';
 ---
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy Policy for WhichTerminal.com. Learn how we handle user data and privacy."
+  description="How WhichTerminal.com handles data: Cloudflare hosting and cookieless analytics, the Avionio board, planned Google AdSense, affiliate links, and your rights under Jersey data protection law."
   path="/privacy"
   breadcrumbs={[{ name: 'Privacy Policy', path: '/privacy' }]}
 >
   <header class="hero-header">
     <h1>Privacy Policy</h1>
-    <p class="hero-subtext">Last updated: October 2026</p>
+    <p class="hero-subtext">Last updated: 3 December 2026</p>
   </header>
 
   <section class="guide-box">
-    <h2>1. Overview</h2>
-    <p>WhichTerminal.com values your privacy. We believe web utilities should respect user data and operate with maximum transparency.</p>
+    <h2>1. Who we are</h2>
+    <p>WhichTerminal.com is run by James Bratch, a sole trader based in Jersey, who is the data controller for this site. This policy is written under the Data Protection (Jersey) Law 2018.</p>
+    <p>Contact: <a href="mailto:contact@whichterminal.com">contact@whichterminal.com</a></p>
+    <Placeholder note="JAMES: add 'Registered with the Jersey Office of the Information Commissioner, registration number …' once confirmed." />
 
-    <h2>2. Data Collection</h2>
-    <p>We do not collect personal identification information, create user accounts, or track your personal search queries. All terminal lookups occur directly in your browser using local client-side code.</p>
+    <h2>2. In short</h2>
+    <ul>
+      <li>There are no accounts or sign-up forms, and we don't ask for your name or email to use the site.</li>
+      <li>Airline searches and calculator results are worked out in your browser and are not sent to us.</li>
+      <li>Our analytics are cookieless.</li>
+      <li>Advertising cookies will only be set for UK, EEA and Jersey visitors after you agree.</li>
+    </ul>
 
-    <h2>3. Analytics &amp; Performance</h2>
-    <p>We may use minimal, privacy-focused website analytics to monitor traffic volume and site performance. These statistics are aggregated and anonymized.</p>
+    <h2>3. What data is processed, and why</h2>
+    <h3>Hosting and security (Cloudflare)</h3>
+    <p>The site is hosted on Cloudflare. To deliver pages and protect the site from abuse, Cloudflare processes technical information about each request, such as your IP address, browser type and the page requested. Legal basis: our legitimate interests in running a secure website. See <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare's privacy policy</a>.</p>
 
-    <h2>4. Local Storage &amp; Service Workers</h2>
-    <p>WhichTerminal.com utilizes local browser storage and Service Workers to cache application assets (such as CSS and terminal databases) so the tool can function offline when you lack internet access at the airport.</p>
+    <h3>Analytics (Cloudflare Web Analytics)</h3>
+    <p>We use Cloudflare Web Analytics to count page views and measure site performance. It does not use cookies and does not collect personal data to track you across sites; we only see aggregated statistics. Legal basis: legitimate interests in understanding how the site is used.</p>
 
-    <h2>5. External Links</h2>
-    <p>Our website may contain links to third-party services (such as transport or travel providers). We are not responsible for the privacy practices or content of external sites.</p>
+    <h3>Emails you send us</h3>
+    <p>If you email us, we use your email address and message only to reply and, for mistake reports, to check and correct the site. Legal basis: legitimate interests (responding to you). Our address forwards through Cloudflare Email Routing to our inbox.</p>
+    <Placeholder note="JAMES: state how long you keep emails (e.g. 'We delete correspondence after 24 months unless we need it longer to deal with a query')." />
 
-    <h2>6. Contact Us</h2>
-    <p>If you have any questions regarding this privacy policy, you can reach us via our <a href="/contact">Contact Page</a>.</p>
+    <h3>Offline storage on your device</h3>
+    <p>To make pages work offline, your browser stores copies of pages and site files in its cache (via a service worker). This stays on your device and isn't sent to us. You can remove it by clearing your browser's site data.</p>
+
+    <h3>Departures board (Avionio)</h3>
+    <p>Our airport pages embed a departures board from avionio.com. When it loads, Avionio receives your IP address and browser information and may use cookies under its own privacy policy. We don't control this.</p>
+
+    <h2>4. Advertising (Google AdSense)</h2>
+    <p>We plan to show adverts from Google AdSense. When we do:</p>
+    <ul>
+      <li>Google and its partners may use cookies and advertising identifiers to show and measure adverts, including personalised adverts based on your visits to this and other websites. Google explains this in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use its services</a>.</li>
+      <li>You can opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google's Ad Settings</a>.</li>
+      <li>Visitors in the UK, the EEA and Jersey will be asked for consent through a cookie banner before any advertising cookies are set, and can change that choice at any time. Legal basis: consent.</li>
+    </ul>
+
+    <h2>5. Affiliate links</h2>
+    <p>Some links go to partners such as travel insurance, eSIM, transfer, lounge or hotel providers. If you click one, the partner may set cookies to record that you came from WhichTerminal, so that we can be paid a commission if you buy something. We don't receive your name or payment details from partners. The partner's own privacy policy applies on their site.</p>
+
+    <h2>6. Transfers outside Jersey</h2>
+    <p>Cloudflare and Google may process data outside Jersey. Jersey has an EU adequacy decision (the European Commission recognises it as providing an adequate level of data protection). Where data goes to other countries, these providers state that they use recognised safeguards.</p>
+
+    <h2>7. How long data is kept</h2>
+    <p>We don't hold a database of visitors. Cloudflare and Google keep technical and advertising data under their own retention policies. Emails are kept only as long as needed (see section 3).</p>
+
+    <h2>8. Your rights</h2>
+    <p>Under the Data Protection (Jersey) Law 2018 (and, depending on where you live, laws such as UK GDPR or EU GDPR), you can ask to:</p>
+    <ul>
+      <li>access the personal data we hold about you;</li>
+      <li>correct or delete it;</li>
+      <li>restrict or object to how we use it;</li>
+      <li>receive it in a portable format;</li>
+      <li>withdraw consent where we rely on consent (for example advertising cookies).</li>
+    </ul>
+    <p>Email <a href="mailto:contact@whichterminal.com">contact@whichterminal.com</a> and we'll respond within the time the law requires.</p>
+
+    <h2>9. Complaints</h2>
+    <p>If you're unhappy with how we've handled your data, please contact us first. You can also complain to the <a href="https://jerseyoic.org" rel="noopener" target="_blank">Jersey Office of the Information Commissioner (JOIC)</a>, or to the data protection authority in your own country, for example the <a href="https://ico.org.uk" rel="noopener" target="_blank">Information Commissioner's Office (ICO)</a> in the UK.</p>
+
+    <h2>10. Children</h2>
+    <p>The site is aimed at adult travellers and isn't directed at children.</p>
+
+    <h2>11. Changes to this policy</h2>
+    <p>We'll update this page when anything changes, for example when advertising starts. The date at the top shows the latest version.</p>
   </section>
 </BaseLayout>

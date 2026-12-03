@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Contact & Terminal Updates"
-  description="Report a terminal change or get in touch with the WhichTerminal.com team."
+  description="Report a terminal mistake or get in touch with WhichTerminal.com. What to include so we can check and fix it quickly."
   path="/contact"
   breadcrumbs={[{ name: 'Contact', path: '/contact' }]}
 >
@@ -16,11 +16,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>Get in Touch</h2>
     <p>We aim to keep terminal mappings accurate. If an airline has shifted terminals or if you notice an update before we do, please reach out so we can update the directory.</p>
 
-    <h3>Email Support</h3>
+    <h3>Email</h3>
     <p>For data updates, corrections, or general inquiries, email us directly at:</p>
     <p><a href="mailto:contact@whichterminal.com" class="contact-email">contact@whichterminal.com</a></p>
 
     <h3>Response Time</h3>
     <p>We aim to reply within a few days.</p>
+  </section>
+
+  <section class="guide-box" aria-labelledby="report-a-mistake">
+    <h2 id="report-a-mistake">Report a terminal mistake</h2>
+    <p>To help us check a report quickly, please include as much of this as you can:</p>
+    <ul>
+      <li><strong>Airline and flight number</strong> (the two-character airline code followed by the number, as shown on your booking).</li>
+      <li><strong>Airport</strong> (MNL, BKK or DMK) and the <strong>terminal</strong> (or SAT-1 / gate) you used or were told to use.</li>
+      <li><strong>Date of travel</strong>, or the date you saw the information.</li>
+      <li><strong>How you know</strong>: your boarding pass, airport signs, an airline email or a page on the airline or airport website (a link is ideal).</li>
+      <li>Optionally, a photo of a sign or a boarding pass with personal details covered.</li>
+    </ul>
+    <p>We check every report against an official source before changing the site, and update the "Last checked" date when we do.</p>
+    <p><a href="mailto:contact@whichterminal.com?subject=Terminal%20mistake%20report" class="contact-email">Email a mistake report →</a></p>
   </section>
 </BaseLayout>
