@@ -36,12 +36,13 @@ const description = `${airline.name}${iataLabel} terminals: ${summary}.`;
   description={description}
   path={path}
   noindex={!airline.indexable}
-  breadcrumbs={[{ name: airline.name, path }]}
+  breadcrumbs={[{ name: 'Airlines', path: '/airlines' }, { name: airline.name, path }]}
 >
   <header class="hero-header">
     <h1>{airline.name} Terminals</h1>
     <p class="hero-subtext">
       Which terminal {airline.name}{iataLabel} uses at the Southeast Asian airports covered by WhichTerminal.
+      <a href="/airlines" class="hero-link">All airlines A–Z</a>
     </p>
   </header>
 

@@ -7,9 +7,14 @@
       <img src="/assets/logo.png" alt="WhichTerminal Logo" class="logo-img" width="866" height="288" fetchpriority="high">
     </a>
   </div>
-  <!-- Hidden until a service worker controls the page (src/scripts/pwa-status.ts) -->
-  <div id="pwa-status-badge" class="offline-badge online" hidden>
-    <span class="status-dot"></span>
-    <span class="status-text">✓ Works Offline</span>
+  <div class="header-actions">
+    <nav class="header-nav" aria-label="Main">
+      <a href="/airlines">Airlines</a>
+    </nav>
+    <!-- Hidden until a service worker controls the page (src/scripts/pwa-status.ts) -->
+    <div id="pwa-status-badge" class="offline-badge online" hidden>
+      <span class="status-dot"></span>
+      <span class="status-text">✓ Works Offline</span>
+    </div>
   </div>
 </header>

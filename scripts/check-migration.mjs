@@ -59,7 +59,7 @@ for (const hub of ['mnl', 'bkk', 'dmk']) {
     const card = cards.find((c) => c.name === expectedName && c.terminal === terminal && c.iata === r.code);
     if (!card) { mismatches++; fail(`${hub}: no pre-rendered card for "${expectedName}" at ${terminal} in dist/${ap.slug}.html`); continue; }
     // The visible name must be in the HTML text too (not only in attributes).
-    if (!visibleText.includes(`>${airline.name}</a>`)) { mismatches++; fail(`${hub}: visible name "${airline.name}" missing`); continue; }
+    if (!visibleText.includes(`>${airline.name}<span class="link-cue" aria-hidden="true">›</span></a>`)) { mismatches++; fail(`${hub}: visible name "${airline.name}" missing`); continue; }
     if (flightType !== 'any' && card['flight-type'] !== flightType) { mismatches++; fail(`${hub}: "${expectedName}" card lacks data-flight-type=${flightType}`); continue; }
     rendered++;
   }

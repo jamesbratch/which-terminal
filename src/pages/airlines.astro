@@ -1,0 +1,66 @@
+---
+// /airlines — A–Z index of every passenger airline with its code, the airports/terminals it
+// uses and a link to its page. This page is indexable and in the sitemap; the individual
+// /airline/[slug] pages stay noindex until marked indexable in data/airlines.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { airlinePath, airlinesWithPages, flightTypeLabel, loadData, passengerAssignments, terminalById } from '../lib/data.ts';
+
+const data = await loadData();
+const airlines = airlinesWithPages(data).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+
+const rows = airlines.map((airline) => ({
+  airline,
+  uses: data.airports.flatMap((airport) =>
+    passengerAssignments(data, airport)
+      .filter((r) => r.airline.id === airline.id)
+      .map(({ assignment }) => {
+        const t = terminalById(airport, assignment.terminal)!;
+        return { airport, terminal: t, type: assignment.flightType };
+      })),
+}));
+
+const letterOf = (name: string) => (/^[0-9]/.test(name) ? '0–9' : name[0].toUpperCase());
+const letters = [...new Set(rows.map((r) => letterOf(r.airline.name)))];
+const anchor = (l: string) => `letter-${l === '0–9' ? '0-9' : l}`;
+const path = '/airlines';
+---
+<BaseLayout
+  title="Airlines A–Z: Terminals at Manila and Bangkok"
+  description={`All ${airlines.length} airlines in the WhichTerminal directory, A–Z, with their IATA codes and the terminals they use at Manila NAIA, Bangkok Suvarnabhumi and Don Mueang.`}
+  path={path}
+  breadcrumbs={[{ name: 'Airlines', path }]}
+>
+  <header class="hero-header">
+    <h1>Airlines A–Z</h1>
+    <p class="hero-subtext">Every airline in our directory ({airlines.length}), with its code and the terminals it uses at Manila NAIA, Bangkok Suvarnabhumi (BKK) and Don Mueang (DMK). Select an airline for its full terminal details.</p>
+  </header>
+
+  <nav class="az-nav" aria-label="Jump to letter">
+    {letters.map((l) => <a href={`#${anchor(l)}`}>{l}</a>)}
+  </nav>
+
+  {letters.map((l) => (
+    <section class="directory-section az-section" aria-labelledby={anchor(l)}>
+      <div class="section-title">
+        <h2 id={anchor(l)}>{l}</h2>
+      </div>
+      <div class="airline-list">
+        {rows.filter((r) => letterOf(r.airline.name) === l).map(({ airline, uses }) => (
+          <div class="airline-card">
+            <div class="airline-card-top">
+              <span class="airline-name"><a href={airlinePath(airline)}>{airline.name}<span class="link-cue" aria-hidden="true">›</span></a></span>
+              {airline.iata && <span class="iata-code">{airline.iata}</span>}
+            </div>
+            <div class="airline-tags">
+              {uses.map((u) => (
+                <span class={`terminal-tag ${u.terminal.tone}`}>
+                  {u.airport.iata} · {u.terminal.name}{u.type !== 'any' && ` (${flightTypeLabel(u.type)})`}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

@@ -26,9 +26,9 @@ const name = displayName(airline, assignment.flightType);
 >
   <div class="airline-card-top">
     {variant === 'directory' ? (
-      <span class="airline-name"><a href={airlinePath(airline)}>{airline.name}</a></span>
+      <span class="airline-name"><a href={airlinePath(airline)}>{airline.name}<span class="link-cue" aria-hidden="true">›</span></a></span>
     ) : (
-      <span class="airline-name"><a href={airportPath(airport)}>{airport.shortName} ({airport.iata})</a></span>
+      <span class="airline-name"><a href={airportPath(airport)}>{airport.shortName} ({airport.iata})<span class="link-cue" aria-hidden="true">›</span></a></span>
     )}
     {airline.iata && <span class="iata-code">{variant === 'directory' ? airline.iata : airport.iata}</span>}
   </div>
