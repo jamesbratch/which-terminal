@@ -1,0 +1,14 @@
+---
+// First-hand experience box. Content must come from docs/voice/experience-bank.md only, with the
+// year of the trip and (where the video is public) a link to it.
+//   <FromOurTrip year="2026" videoUrl="https://youtu.be/WUOegaC2oZw" videoTitle="Turkish Airlines Economy: London to Manila">…</FromOurTrip>
+interface Props { year?: string; videoUrl?: string; videoTitle?: string }
+const { year, videoUrl, videoTitle } = Astro.props;
+---
+<aside class="from-our-trip" aria-label={`From our trip${year ? ` (${year})` : ''}`}>
+  <p class="from-our-trip-title">🎥 From our trip{year && ` (${year})`}</p>
+  <div class="from-our-trip-body"><slot /></div>
+  {videoUrl && (
+    <p class="from-our-trip-video">Watch: <a href={videoUrl} rel="noopener" target="_blank">{videoTitle ?? 'the video on YouTube'}</a></p>
+  )}
+</aside>

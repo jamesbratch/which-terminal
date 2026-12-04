@@ -1,0 +1,21 @@
+---
+// Click-to-load YouTube embed. Until the reader presses play, nothing loads from YouTube: the
+// thumbnail is served from our own /assets/video/{id}.jpg. On click it swaps in an iframe from
+// youtube-nocookie.com (YouTube's privacy-enhanced mode). Keeps Lighthouse performance and
+// CLS unaffected (fixed 16:9 box, lazy image). Thumbnails must exist in public/assets/video/.
+//   <YouTubeLite id="WUOegaC2oZw" title="Turkish Airlines Economy: London to Manila" />
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<figure class="yt-lite" data-yt-id={id} data-yt-title={title}>
+  <button type="button" class="yt-lite-button" aria-label={`Play video: ${title}`}>
+    <img src={`/assets/video/${id}.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-lite-icon" aria-hidden="true">▶</span>
+  </button>
+  <figcaption>
+    <a href={`https://www.youtube.com/watch?v=${id}`} rel="noopener" target="_blank">{title}</a> (Searching Paradise on YouTube)
+  </figcaption>
+</figure>
+<script>
+  import '../../scripts/youtube-lite.ts';
+</script>
