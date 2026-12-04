@@ -4,7 +4,7 @@ description: "How to check whether your Bangkok flight leaves from Suvarnabhumi 
 slug: bkk-or-dmk
 airports: [bkk, dmk]
 published: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-04"
 draft: true
 sources:
   - title: "Suvarnabhumi Airport (Airports of Thailand)"
@@ -28,6 +28,8 @@ faqs:
     a: "A free AOT shuttle bus runs between the airports for passengers with an onward flight, taking about 45–60 minutes or more depending on traffic. If time is short, a taxi or ride-hailing app may be quicker. Contact your airline if you won't make check-in."
   - q: "Which Bangkok airport do low-cost airlines use?"
     a: "Many use Don Mueang, but not all, and some use both. Check the airport code for your specific flight rather than assuming by airline type."
+  - q: "Which terminal at Don Mueang is my flight from?"
+    a: "Terminal 1 handles international flights and Terminal 2 handles domestic flights. Airlines that fly both, such as Thai AirAsia, use both terminals, so check whether your flight is domestic or international."
 ---
 import Callout from '../../components/content/Callout.astro';
 import StepList from '../../components/content/StepList.astro';
@@ -35,26 +37,27 @@ import TransferTimeline from '../../components/content/TransferTimeline.astro';
 import AirlineGroups from '../../components/content/AirlineGroups.astro';
 import Placeholder from '../../components/content/Placeholder.astro';
 import ImageSlot from '../../components/content/ImageSlot.astro';
+import FromOurTrip from '../../components/content/FromOurTrip.astro';
 
-## Two airports, one city name
+## The short answer
+
+Look for the three-letter code on your booking. **BKK is Suvarnabhumi. DMK is Don Mueang.** Not "Bangkok", not the airline's name: the code.
 
 Bangkok has two international airports:
 
 - **Suvarnabhumi (BKK)**, where most of the airlines in our directory fly, including the full-service and long-haul carriers.
 - **Don Mueang (DMK)**, the main base for several low-cost airlines.
 
-Booking sites and airline apps often just say "Bangkok", so it's easy to book a flight from one and assume it leaves from the other. The free shuttle between them takes about 45–60 minutes or more depending on traffic, so going to the wrong one can cost you the flight.
+Booking sites and airline apps often just say "Bangkok", so it's easy to book a flight from one and turn up at the other. The free shuttle between them takes about 45–60 minutes or more, depending on traffic. Going to the wrong one can cost you the flight.
 
 ## How to check which airport your flight uses
-
-The reliable answer is the **three-letter airport code**:
 
 | Code | Airport |
 |---|---|
 | BKK | Suvarnabhumi |
 | DMK | Don Mueang |
 
-You'll find it on:
+You'll find the code on:
 
 <StepList label="Where to find the airport code" steps={[
   "your booking confirmation email, next to the departure time;",
@@ -66,26 +69,30 @@ You'll find it on:
 <ImageSlot alt="Boarding pass with the departure airport code highlighted, personal details covered" shot="Your own boarding pass with BKK or DMK circled and name and booking reference covered" />
 
 <Callout type="warning" title="Don't go by the city name">
-Search results, calendars and taxi drivers may just say "Bangkok". If your booking only shows the city, open the booking in the airline's app or website and look for BKK or DMK.
+Search results, calendars and taxi drivers may just say "Bangkok". If your booking only shows the city, open it in the airline's app or website and look for BKK or DMK.
 </Callout>
+
+The verdict: thirty seconds with the booking saves a very expensive morning.
 
 ## Which airlines use which airport
 
 Our [Suvarnabhumi](/bangkok-suvarnabhumi-airport) and [Don Mueang](/bangkok-don-mueang-airport) pages list every airline at each airport, with its terminal.
 
-The ones to watch are the airlines that fly from **both** airports, because for them the airline name tells you nothing about the airport:
+The ones to watch fly from **both** airports, because for them the airline name tells you nothing:
 
 <AirlineGroups compare={["bkk", "dmk"]} />
 
 A few examples from our sources:
 
 - **Thai AirAsia** is based at Don Mueang, but from 1 October 2026 it also flies domestic routes from Suvarnabhumi to Chiang Mai, Phuket and Krabi, according to AirAsia.
-- **Thai AirAsia X** moved all its flights back to Don Mueang from 1 October 2024, according to AirAsia. Information placing it at Suvarnabhumi predates that move.
+- **Thai AirAsia X** moved all its flights back to Don Mueang from 1 October 2024, according to AirAsia. Anything placing it at Suvarnabhumi predates that move.
 - **Bangkok Airways** flies from Suvarnabhumi, and also runs its Samui service from Don Mueang.
+
+If your airline is in that table, check the code every time. Last trip's airport tells you nothing about this one.
 
 ## Once you know the airport: which terminal?
 
-Knowing the airport is half the answer. Each airport also has more than one place your flight can leave from.
+Knowing the airport is half the answer. Each one has more than one place your flight can leave from.
 
 ### At Suvarnabhumi (BKK)
 
@@ -101,23 +108,23 @@ If your boarding pass shows an S-gate, give yourself that extra time between sec
 
 ### Codeshare flights
 
-If your booking shows one airline's flight number but says "operated by" another airline, look up the **operating** airline on our [airline list](/airlines) as well as the one you booked with, and confirm the airport and terminal with the airline before you travel.
+If your booking shows one airline's flight number but says "operated by" another, look up the **operating** airline on our [airline list](/airlines) as well as the one you booked with. Then confirm the airport and terminal with the airline before you travel.
 
 ## Common mistakes
 
-**Assuming by airline type.** "Low-cost means Don Mueang" isn't reliable: as the table above shows, several low-cost airlines also fly from Suvarnabhumi, and Thai AirAsia flies from both.
+**Assuming by airline type.** "Low-cost means Don Mueang" isn't reliable. As the table shows, several low-cost airlines also fly from Suvarnabhumi, and Thai AirAsia flies from both.
 
-**Two tickets, two airports.** If you've booked separate tickets, your arrival and departure may be at different airports. That's a self-transfer across Bangkok and needs hours, not minutes. See our [BKK to DMK self-transfer guide](/guides/bkk-dmk-self-transfer).
+**Two tickets, two airports.** If you've booked separate tickets, your arrival and departure may be at different airports. That's a self-transfer across Bangkok and it needs hours, not minutes. See our [BKK to DMK self-transfer guide](/guides/bkk-dmk-self-transfer).
 
 **Telling a taxi "the airport".** Name the airport ("Suvarnabhumi" or "Don Mueang") and show the code on your booking.
 
-**Checking an old booking.** Airlines sometimes move routes between airports. If you booked months ahead, re-check the airport code shortly before you travel.
+**Checking an old booking.** Airlines sometimes move routes between airports. If you booked months ahead, re-check the code shortly before you travel.
 
 <Placeholder note="JAMES: add a real BKK/DMK mix-up story (yours or a viewer's) and what it cost in time or money." />
 
 ## Before you leave for the airport
 
-A two-minute check on the day saves the most common Bangkok mistake:
+A two-minute check on the day avoids the most common Bangkok mistake:
 
 <StepList label="On the day" steps={[
   "Open the booking in the airline's app and read the departure airport code (BKK or DMK) again, even if you checked when you booked.",
@@ -128,7 +135,7 @@ A two-minute check on the day saves the most common Bangkok mistake:
 
 ## If you're at the wrong airport
 
-Don't panic, but act quickly:
+Don't panic, but move quickly:
 
 <StepList label="At the wrong airport" steps={[
   "Check the time until your airline's check-in deadline.",
@@ -140,3 +147,17 @@ Don't panic, but act quickly:
 <TransferTimeline transfer="bkk-dmk-shuttle" />
 
 The shuttle is meant for passengers with an onward flight from the other airport, so have your booking ready to show.
+
+### Getting a Grab out of Suvarnabhumi
+
+If you've landed at Suvarnabhumi and need to get to Don Mueang fast, a Grab is the obvious move. Know where to find the car before you book it.
+
+<FromOurTrip>
+
+When we flew Oman Air into Suvarnabhumi, we came out of arrivals on Level 2 and assumed we could order a Grab from there. We couldn't. We went back inside, down to the ground floor and out of door 4, where the cars were lined up. We wasted a few minutes working that out. On a Sunday evening it was absolutely manic: a 20-minute wait for the car.
+
+</FromOurTrip>
+
+<Placeholder note="JAMES: confirm the year of the Oman Air trip to Bangkok and add a working video link (https://youtu.be/mWnIlpsyJmI doesn't resolve), so this Grab experience can be dated and linked." />
+
+That was a trip into Bangkok rather than to Don Mueang, and pickup points can move, so follow the app's instructions on the day. The lesson stands, though: at a busy time, a car can take a while to reach you.

@@ -2,7 +2,14 @@
 // Suvarnabhumi guide prose (copied from the pre-Astro page). Numbers come from data/airports/bkk.json.
 import { transferById, type SiteData } from '../../lib/data.ts';
 import TransferFacts from '../TransferFacts.astro';
+import FromOurTrip from '../content/FromOurTrip.astro';
+import Placeholder from '../content/Placeholder.astro';
+import { includeDrafts } from '../../lib/drafts.mjs';
 interface Props { data: SiteData }
+// The BKK trip (Oman Air) has no confirmed year or working video link yet, and first-hand
+// experience must be dated and linked when published. Until James confirms both, the box is
+// shown in dev/preview only (with its JAMES placeholder), never in production.
+const showUndatedBkkTrip = includeDrafts(import.meta.env.DEV);
 const { data } = Astro.props;
 const apm = transferById(data, 'bkk-main-sat1')!;
 const shuttle = transferById(data, 'bkk-dmk-shuttle')!;
@@ -16,6 +23,15 @@ const shuttle = transferById(data, 'bkk-dmk-shuttle')!;
   <h3>Connecting to SAT-1</h3>
   <p>If your boarding pass indicates a <strong>S101–S128 gate</strong>, you must take the automated underground APM train from the Main Terminal (APM station on Level B2):</p>
   <TransferFacts transfer={apm} />
+
+  <h3>Arriving: Immigration &amp; Getting a Grab</h3>
+  <p>Arrival immigration, bags and customs are all in the Main Terminal. Queues vary a lot, so don't plan on a fast exit.</p>
+  {showUndatedBkkTrip && <FromOurTrip>
+    <p>On our Oman Air trip to Bangkok it took <strong>about an hour</strong> from leaving the plane to clearing immigration. The e-gates were open to British passport holders who'd entered Thailand before; first-timers queued at the manual desks. Our bags were already on the belt by the time we got through.</p>
+    <p>For a Grab, we found the cars weren't on the Level 2 arrivals floor: we went back inside, down to the ground floor and out of door 4, where they were lined up. We assumed we could book from anywhere and wasted a few minutes working that out. There are Grab desks, but I'd use the app (easier, and I didn't have any cash). On a Sunday evening it was absolutely manic: 20 minutes for a car, about an hour to get out of the airport and another hour into Bangkok. Landed about 5pm, hotel about 8pm.</p>
+  </FromOurTrip>}
+  <Placeholder note="JAMES: confirm the year of the Oman Air trip to Bangkok and add a working video link (https://youtu.be/mWnIlpsyJmI doesn't resolve), so this experience can be dated and linked. Until then this box is hidden in production (see showUndatedBkkTrip)." />
+  <p>Pickup points can move, so follow the Grab app's instructions on the day.</p>
 
   <h3>Inter-Airport Transfer to Don Mueang (BKK ↔ DMK)</h3>
   <p>If you need to connect to a low-cost or domestic flight operating out of Don Mueang Airport (DMK):</p>
