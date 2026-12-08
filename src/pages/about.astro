@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Placeholder from '../components/content/Placeholder.astro';
 ---
 <BaseLayout
   title="About"
@@ -13,19 +12,15 @@ import Placeholder from '../components/content/Placeholder.astro';
     <p class="hero-subtext">Terminal and self-transfer information for Manila NAIA, Bangkok Suvarnabhumi and Bangkok Don Mueang.</p>
   </header>
 
-  <section class="guide-box">
+  <section class="guide-box prose">
     <h2>Who runs WhichTerminal</h2>
     <p>
-      WhichTerminal is run by James Bratch, a travel creator based in Jersey. I make Southeast Asia travel videos on the
-      <a href="https://www.youtube.com/channel/UC7zq-PdWPe1M3VRcwhasBOw" rel="noopener" target="_blank">Searching Paradise YouTube channel</a>
-      and write at <a href="https://searchingparadise.com" rel="noopener" target="_blank">searchingparadise.com</a>.
+      WhichTerminal is run by James Bratch, a travel creator based in Jersey. I make Southeast Asia travel videos on the <a href="https://www.youtube.com/channel/UC7zq-PdWPe1M3VRcwhasBOw" rel="noopener" target="_blank">Searching Paradise YouTube channel</a> and write at <a href="https://searchingparadise.com" rel="noopener" target="_blank">searchingparadise.com</a>.
     </p>
     <p>
       I built this site after dealing with self-transfers myself: separate tickets, collecting bags, checking in again and
       working out which terminal (or which airport) the next flight leaves from.
     </p>
-    <Placeholder note="JAMES: add a sentence or two about the self-transfer that prompted the site (where, what went wrong or nearly went wrong)." />
-
     <h3>What the site covers</h3>
     <ul>
       <li>Which terminal each airline uses at <a href="/manila-naia-airport">Manila NAIA</a>, <a href="/bangkok-suvarnabhumi-airport">Bangkok Suvarnabhumi</a> and <a href="/bangkok-don-mueang-airport">Bangkok Don Mueang</a>, plus an <a href="/airlines">A–Z list of airlines</a>.</li>
