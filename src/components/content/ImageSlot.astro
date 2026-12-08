@@ -1,0 +1,15 @@
+---
+// Image placeholder: a dashed box with the intended alt text and the photo to take.
+// Visible in dev/preview builds only; renders NOTHING in production. No stock or AI images.
+import { includeDrafts } from '../../lib/drafts.mjs';
+interface Props { alt: string; shot: string }
+const { alt, shot } = Astro.props;
+const show = includeDrafts(import.meta.env.DEV);
+---
+{show && (
+  <figure class="image-slot">
+    <p><strong>Image slot (not shown in production)</strong></p>
+    <p><strong>Shot:</strong> {shot}</p>
+    <p><strong>Alt text:</strong> {alt}</p>
+  </figure>
+)}

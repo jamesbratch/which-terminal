@@ -1,0 +1,15 @@
+---
+// Author placeholder. Write the note as the `note` prop starting with "JAMES:" so it can be
+// found with a text search. Visible in dev/preview builds only; renders NOTHING in production.
+// npm run validate fails if a published (draft: false) guide still contains one.
+import { includeDrafts } from '../../lib/drafts.mjs';
+interface Props { note: string }
+const { note } = Astro.props;
+const show = includeDrafts(import.meta.env.DEV);
+---
+{show && (
+  <div class="placeholder-box" role="note">
+    <strong>Placeholder (not shown in production)</strong>
+    <p>{note}</p>
+  </div>
+)}

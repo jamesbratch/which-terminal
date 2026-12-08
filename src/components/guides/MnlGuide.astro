@@ -2,6 +2,8 @@
 // NAIA guide prose (copied from the pre-Astro page). Transfer numbers come from data/airports/mnl.json.
 import { transferById, type SiteData } from '../../lib/data.ts';
 import TransferFacts from '../TransferFacts.astro';
+import FromOurTrip from '../content/FromOurTrip.astro';
+import YouTubeLite from '../content/YouTubeLite.astro';
 interface Props { data: SiteData }
 const { data } = Astro.props;
 const t12 = transferById(data, 'mnl-t1-t2')!;
@@ -17,4 +19,30 @@ const t3 = transferById(data, 'mnl-t1-t2-to-t3')!;
   <p>Terminals 1, 2, and 3 are separated by active runway grounds, so every transfer between them is by road:</p>
   <TransferFacts transfer={t12} asSummary />
   <TransferFacts transfer={t3} asSummary />
+
+  <h3>Terminal 3 to Terminal 2 by Grab</h3>
+  <FromOurTrip year="2025" videoUrl="https://youtu.be/M1Z150Ie0Uw" videoTitle="Calaguas Islands - How to get there! | Complete Travel Guide">
+    <p>Staying at the Holiday Inn by Terminal 3, we needed Terminal 2 for a domestic flight to Naga. The skywalk only links to Terminal 3, so we took a Grab: only a short ride, about ₱300 (about £4), tipped through the app. With cabin bags only, there was no wait for bags at the other end. (Cebgo's Manila–Naga turboprop flights have since moved to Clark.)</p>
+  </FromOurTrip>
+
+  <h3>Arriving at Terminal 3</h3>
+  <p>Turkish Airlines, Emirates and Cebu Pacific all use Terminal 3. Immigration speed varies, but both our arrivals there, in 2025 and 2026, were quick.</p>
+  <FromOurTrip year="2026" videoUrl="https://youtu.be/WUOegaC2oZw" videoTitle="Turkish Airlines Economy: London to Manila - Is It Worth It?">
+    <p>Flying Turkish Airlines from Gatwick via Istanbul in 2026, we landed at Terminal 3 and the immigration moved fast. Bags were down in minutes. Door to door: left Gatwick at 5pm UK time, through baggage at 6:46am Manila time, 18 hours 46 minutes. A fair bloody slog.</p>
+  </FromOurTrip>
+  <FromOurTrip year="2025" videoUrl="https://youtu.be/qzWpfmGFKb4" videoTitle="London to Manila via Istanbul | My Experience in Turkish Airlines Economy Class">
+    <p>On the same route in 2025 we landed about 8pm. Sometimes it takes a while, but that time it was nice and smooth.</p>
+  </FromOurTrip>
+  <YouTubeLite id="WUOegaC2oZw" title="Turkish Airlines Economy: London to Manila - Is It Worth It?" />
+
+  <h3>Sleeping Next to Terminal 3</h3>
+  <FromOurTrip year="2025" videoUrl="https://youtu.be/qzWpfmGFKb4" videoTitle="London to Manila via Istanbul | My Experience in Turkish Airlines Economy Class">
+    <p>From Terminal 3 arrivals we found the lift, went up to the skywalk, crossed the road and took the lift down. Hotel vans wait there and drive you to the Holiday Inn. It cost us £60 a night (£40 with an IHG status discount).</p>
+  </FromOurTrip>
+
+  <h3>Departing from Terminal 3</h3>
+  <FromOurTrip year="2024" videoUrl="https://youtu.be/pzq0HVxUXgM" videoTitle="Flying Emirates MANILA to LONDON! Leaving The Philippines!!">
+    <p>Flying Emirates out of Terminal 3 in 2024, the check-in queue took <strong>about an hour and a half</strong>. Filipino passport holders in our group had to pay a travel tax of about ₱1,600 that wasn't in the ticket, and an eTravel form was needed on departure (only a couple of questions). Customs and immigration were quick after check-in, and we left from gate 111. Weekend traffic to the airport can be heavy: the day before, we sat almost at a standstill for about 10 minutes.</p>
+  </FromOurTrip>
+  <p>Travel tax and eTravel rules change, so check the official TIEZA and eTravel sites before you fly.</p>
 </section>

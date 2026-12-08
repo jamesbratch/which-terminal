@@ -113,11 +113,56 @@ for (const a of airlines) {
   }
 }
 
+// ---------- guides (src/content/guides/*.mdx) ----------
+// Text checks only (Astro validates the front matter schema at build time).
+const GUIDE_DIR = 'src/content/guides';
+const guideRows: { file: string; draft: boolean; placeholders: number; imageSlots: number; faqs: number; mdxProseWords: number }[] = [];
+const allTransferIds = new Set(airports.flatMap((ap) => ap.transfers.map((t) => t.id)));
+let guideFiles: string[] = [];
+try { guideFiles = readdirSync(GUIDE_DIR).filter((f) => f.endsWith('.mdx')).sort(); } catch { /* no guides yet */ }
+const guideSlugs = new Map<string, string>();
+for (const file of guideFiles) {
+  const src = readFileSync(`${GUIDE_DIR}/${file}`, 'utf8');
+  const fm = /^---\n([\s\S]*?)\n---/.exec(src)?.[1];
+  if (!fm) { errors.push(`guides/${file}: missing front matter`); continue; }
+  const body = src.slice(src.indexOf('---', 3) + 3);
+  const slug = /^slug:\s*["']?([\w-]+)/m.exec(fm)?.[1];
+  const draft = /^draft:\s*true\b/m.test(fm);
+  if (!slug) errors.push(`guides/${file}: no slug`);
+  else {
+    if (`${slug}.mdx` !== file) errors.push(`guides/${file}: slug "${slug}" does not match the file name`);
+    if (guideSlugs.has(slug)) errors.push(`guides/${file}: duplicate slug "${slug}" (also ${guideSlugs.get(slug)})`);
+    guideSlugs.set(slug, file);
+  }
+  for (const m of fm.matchAll(/^\s*url:\s*["']?([^"'\s]+)/gm)) {
+    if (!m[1].startsWith('https://')) errors.push(`guides/${file}: source URL is not https: ${m[1]}`);
+  }
+  for (const m of body.matchAll(/<TransferTimeline[^>]*\btransfer=["']([^"']+)["']/g)) {
+    if (!allTransferIds.has(m[1])) errors.push(`guides/${file}: TransferTimeline references unknown transfer "${m[1]}"`);
+  }
+  const placeholders = (body.match(/JAMES:/g) || []).length;
+  const imageSlots = (body.match(/<ImageSlot\b/g) || []).length;
+  if (!draft && (placeholders || imageSlots)) {
+    errors.push(`guides/${file}: published (draft: false) but still has ${placeholders} JAMES placeholder(s) and ${imageSlots} image slot(s)`);
+  }
+  const faqs = (fm.match(/^\s*-\s*q:/gm) || []).length;
+  // Rough MDX prose count (excludes text inside component props and data-rendered facts, so the
+  // rendered page is longer). Use the built HTML for an exact visible word count.
+  const prose = body.replace(/^import .*$/gm, '').replace(/<[^>]+>/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/[#*_`>|-]/g, ' ');
+  const words = (prose.match(/[A-Za-z0-9][\w'’.–-]*/g) || []).length;
+  if (faqs && (faqs < 3 || faqs > 6)) warnings.push(`guides/${file}: ${faqs} FAQs (aim for 3–6)`);
+  guideRows.push({ file, draft, placeholders, imageSlots, faqs, mdxProseWords: words });
+}
+
 // ---------- calculator self-tests (only if the data itself is valid) ----------
 if (!errors.length) errors.push(...runCalculatorSelfTests(airlines, airports));
 
 // ---------- report ----------
 for (const w of warnings) console.warn(`⚠️  ${w}`);
+if (guideRows.length) {
+  console.log('\nGuides');
+  console.table(guideRows);
+}
 if (errors.length) {
   for (const e of errors) console.error(`❌ ${e}`);
   console.error(`\nValidation FAILED: ${errors.length} error(s), ${warnings.length} warning(s).`);

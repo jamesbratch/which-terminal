@@ -5,7 +5,7 @@
   --border-color: #262e3e;
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-dim: #7a889d; /* was #64748b (4.0:1 on --bg-main); now ≥4.5:1 on main, card and input backgrounds */
   --accent-blue: #38bdf8;
   --accent-green: #34d399;
 }
@@ -742,14 +742,21 @@ body.is-offline .offline-board-placeholder {
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Header nav + A–Z index (new) */
-.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; position: relative; }
+/* The offline badge is taken out of the flow (it appears after first paint, once a service
+   worker controls the page), so showing it never moves the nav: CLS stays 0. */
+.header-actions .offline-badge { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; margin-right: 8px; }
 /* Narrow phones: logo + Airlines + the offline badge don't fit on one row, so let the
    right-hand group wrap instead of overflowing. */
 @media (max-width: 480px) {
   .site-header { gap: 8px; }
+  /* Narrow phones: badge shrinks to its status dot (text kept for screen readers). */
+  .header-actions .offline-badge { padding: 6px; }
+  .header-actions .offline-badge .status-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .brand-logo { min-width: 0; flex-shrink: 1; }
   .logo-img { max-width: 100%; }
 }
+.header-nav { display: flex; gap: 6px; }
 .header-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-color); }
 .header-nav a:hover, .header-nav a:focus-visible { color: var(--accent-blue); border-color: var(--accent-blue); }
 .az-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
@@ -758,3 +765,92 @@ body.is-offline .offline-board-placeholder {
 .az-section { scroll-margin-top: 110px; }
 .az-section .airline-list { margin-bottom: 20px; }
 .hero-link { color: var(--accent-blue); white-space: nowrap; }
+
+/* =====================================================================
+   Phase 3: guides, FAQ, callouts, placeholders (reuses existing tokens)
+   ===================================================================== */
+.airline-card-meta { font-size: 0.8rem; color: var(--text-muted); }
+.draft-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.draft-banner { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; border-radius: 8px; padding: 8px 12px; font-size: 0.85rem; margin-bottom: 16px; }
+
+.breadcrumb { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+.breadcrumb a { color: var(--text-muted); }
+.guide-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
+.guide-meta a { color: var(--accent-blue); }
+
+.guide-toc { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
+.guide-toc-title { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.guide-toc ol { padding-left: 18px; }
+.guide-toc li { font-size: 0.88rem; margin: 3px 0; }
+.guide-toc li.toc-sub { margin-left: 14px; list-style: circle; }
+.guide-toc a { color: var(--accent-blue); text-decoration: none; }
+.guide-toc a:hover { text-decoration: underline; }
+
+/* Prose rhythm: long-form text in a guide-box (trust pages and guide bodies).
+   Direct children only, so components nested in a guide keep their own spacing.
+   Vertical margins collapse, so the gap above a heading is its margin-top. */
+.prose > h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose > h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; }
+.prose > h3:first-child { margin-top: 0; }
+.prose > p, .prose > ul, .prose > ol { margin-top: 0; margin-bottom: 1rem; }
+.prose > ol { padding-left: 20px; }
+.prose > ul > li, .prose > ol > li { margin-bottom: 0.5rem; }
+.prose > ul > li:last-child, .prose > ol > li:last-child { margin-bottom: 0; }
+.prose > :last-child { margin-bottom: 0; }
+
+/* Guide body: readable long-form text inside the existing guide-box look */
+.guide-body h2 { scroll-margin-top: 110px; }
+.guide-body h3 { scroll-margin-top: 110px; }
+.guide-body ol li { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+.guide-body strong { color: var(--text-main); }
+.guide-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.85rem; }
+.guide-body th, .guide-body td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); vertical-align: top; }
+.guide-body th { color: var(--text-main); }
+
+.callout { border-radius: 10px; padding: 12px 14px; margin: 14px 0; border: 1px solid; }
+.callout--tip { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35); }
+.callout--warning { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.4); }
+.callout-title { font-weight: 700; color: var(--text-main) !important; margin-bottom: 4px; }
+.callout-body p:last-child { margin-bottom: 0; }
+
+.step-list { counter-reset: step; list-style: none; padding-left: 0 !important; margin: 10px 0 14px; }
+.step-list li { counter-increment: step; position: relative; padding-left: 36px; margin-bottom: 10px; }
+.step-list li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--accent-blue); font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; }
+
+.transfer-timeline { margin: 10px 0 16px; }
+.timeline-example { background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.timeline-example-title { margin-bottom: 4px; }
+.timeline-note { font-size: 0.78rem; margin-top: 4px; }
+
+.placeholder-box { background: rgba(250, 204, 21, 0.12); border: 2px dashed #facc15; border-radius: 10px; padding: 10px 14px; margin: 14px 0; color: #fde68a; font-size: 0.85rem; }
+.placeholder-box p { color: #fde68a !important; margin: 4px 0 0; }
+.image-slot { border: 2px dashed #64748b; border-radius: 10px; padding: 12px 14px; margin: 14px 0; color: var(--text-muted); font-size: 0.82rem; background: rgba(255, 255, 255, 0.02); }
+.image-slot p { margin: 2px 0; }
+
+.faq-section { margin-top: 24px; }
+.faq-section h2 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.faq-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 8px; }
+.faq-item summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 0.92rem; color: var(--text-main); }
+.faq-item summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.faq-item p { padding: 0 14px 12px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+
+.guide-sources ol, .guide-related ul { padding-left: 18px; margin-top: 8px; }
+.guide-sources a, .guide-related a { color: var(--accent-blue); }
+.guide-report { margin-top: 10px; }
+
+/* Phase 3: first-hand experience boxes + click-to-load YouTube */
+.from-our-trip { background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+.from-our-trip-title { font-weight: 700; color: var(--text-main) !important; margin-bottom: 4px; }
+.from-our-trip-body p { margin-bottom: 6px; }
+.from-our-trip-body p:last-child { margin-bottom: 0; }
+.from-our-trip-video { font-size: 0.8rem; margin-top: 6px; }
+.from-our-trip a { color: var(--accent-blue); }
+.yt-lite { margin: 14px 0; }
+.yt-lite-button, .yt-lite-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; overflow: hidden; background: #000; padding: 0; cursor: pointer; }
+.yt-lite-button img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.9; }
+.yt-lite-button:hover img, .yt-lite-button:focus-visible img { opacity: 1; }
+.yt-lite-button:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+.yt-lite-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px; background: rgba(220, 38, 38, 0.92); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.yt-lite figcaption { font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; }
+.yt-lite figcaption a { color: var(--accent-blue); }

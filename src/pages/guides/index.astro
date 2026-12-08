@@ -1,0 +1,38 @@
+---
+// /guides — lists the guides built in this environment. While no guide is published it is
+// noindex (and out of the sitemap, see astro.config.mjs) and shows a short holding message.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/content/GuideCard.astro';
+import { getGuides, getPublishedGuides } from '../../lib/guides.ts';
+
+const guides = await getGuides();
+const published = await getPublishedGuides();
+const path = '/guides';
+---
+<BaseLayout
+  title="Self-Transfer and Airport Guides"
+  description="Practical guides to self-transfers at Manila NAIA, Bangkok Suvarnabhumi and Don Mueang: shuttles, terminal changes, timings and what to do if things go wrong."
+  path={path}
+  noindex={published.length === 0}
+  breadcrumbs={[{ name: 'Guides', path }]}
+>
+  <header class="hero-header">
+    <h1>Guides</h1>
+    <p class="hero-subtext">Practical, sourced guides for self-transfers at Manila NAIA, Bangkok Suvarnabhumi (BKK) and Don Mueang (DMK).</p>
+  </header>
+
+  {guides.length ? (
+    <section class="directory-section">
+      <div class="airline-list">
+        {guides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </section>
+  ) : (
+    <section class="guide-box">
+      <h2>Guides are on the way</h2>
+      <p>We're writing guides to the BKK↔DMK transfer, NAIA terminal changes and planning a self-transfer. In the meantime, see the
+        <a href="/manila-naia-airport">Manila</a>, <a href="/bangkok-suvarnabhumi-airport">Suvarnabhumi</a> and
+        <a href="/bangkok-don-mueang-airport">Don Mueang</a> pages or the <a href="/tools/self-transfer-calculator">self-transfer calculator</a>.</p>
+    </section>
+  )}
+</BaseLayout>

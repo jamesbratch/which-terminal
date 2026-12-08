@@ -149,17 +149,6 @@
     "indexable": false
   },
   {
-    "id": "airswift",
-    "name": "AirSWIFT",
-    "iata": "T6",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
     "id": "all-nippon-airways",
     "name": "All Nippon Airways (ANA)",
     "iata": "NH",
@@ -262,17 +251,6 @@
     "id": "cathay-pacific",
     "name": "Cathay Pacific",
     "iata": "CX",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
-    "id": "cebgo",
-    "name": "CebGo",
-    "iata": "DG",
     "icao": null,
     "type": "passenger",
     "website": null,
@@ -693,17 +671,6 @@
     "indexable": false
   },
   {
-    "id": "pal-express",
-    "name": "PAL Express",
-    "iata": "2P",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
     "id": "peach-aviation",
     "name": "Peach Aviation",
     "iata": "MM",
@@ -722,7 +689,7 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": ["PAL Express"],
     "indexable": false
   },
   {
@@ -857,17 +824,6 @@
     "aliases": [
       "Starlux Airlines"
     ],
-    "indexable": false
-  },
-  {
-    "id": "sunlight-air",
-    "name": "Sunlight Air",
-    "iata": "2R",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
     "indexable": false
   },
   {

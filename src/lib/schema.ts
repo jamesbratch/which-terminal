@@ -163,6 +163,20 @@ export const airportSchema = z
   })
   .strict();
 
+export const guideSchema = z
+  .object({
+    title: z.string().min(1),
+    description: z.string().min(50).max(170),
+    slug: z.string().regex(SLUG), // must match the file name (checked by npm run validate)
+    airports: z.array(z.enum(['mnl', 'bkk', 'dmk'])).min(1),
+    published: z.string().regex(ISO_DATE),
+    updated: z.string().regex(ISO_DATE),
+    sources: z.array(z.object({ title: z.string(), url: z.string().regex(/^https:\/\//) }).strict()).min(1),
+    draft: z.boolean(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() }).strict()).default([]),
+  })
+  .strict();
+
 export type Source = z.infer<typeof sourceSchema>;
 export type Airline = z.infer<typeof airlineSchema>;
 export type Airport = z.infer<typeof airportSchema>;
@@ -170,3 +184,4 @@ export type Assignment = z.infer<typeof assignmentSchema>;
 export type Transfer = z.infer<typeof transferSchema>;
 export type Terminal = z.infer<typeof terminalSchema>;
 export type FlightType = z.infer<typeof flightTypeSchema>;
+export type Guide = z.infer<typeof guideSchema>;

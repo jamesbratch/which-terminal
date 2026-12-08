@@ -1,0 +1,47 @@
+---
+// Transfer facts + an optional worked example, both read from data/airports/*.json and run
+// through src/lib/calculator.ts, so guides show exactly what the airport pages and the
+// calculator show. If the data changes, the guide changes with it.
+//
+// MDX usage:
+//   <TransferTimeline transfer="bkk-dmk-shuttle" />
+//   <TransferTimeline transfer="bkk-dmk-shuttle" example={{ inbound: { airport: 'bkk', airline: 'thai-airways', type: 'international' },
+//     outbound: { airport: 'dmk', airline: 'thai-airasia', type: 'domestic' }, checkedBags: true, layoverMins: 240,
+//     label: 'International arrival at BKK with bags, domestic Thai AirAsia flight from DMK' }} />
+import { loadData, transferById } from '../../lib/data.ts';
+import { buildCalcData, calculate, type CalcInput } from '../../lib/calculator.ts';
+import TransferFacts from '../TransferFacts.astro';
+
+interface Example extends CalcInput { label: string }
+interface Props { transfer?: string; example?: Example; showFacts?: boolean }
+const { transfer, example, showFacts = true } = Astro.props;
+
+const data = await loadData();
+const tr = transfer ? transferById(data, transfer) : undefined;
+if (transfer && !tr) throw new Error(`TransferTimeline: unknown transfer "${transfer}"`);
+
+let result: ReturnType<typeof calculate> | null = null;
+if (example) {
+  result = calculate(buildCalcData(data.airlines, data.airports), example);
+  if (!result.ok) throw new Error(`TransferTimeline example "${example.label}": ${result.error}`);
+}
+const hours = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim() : `${m} min`);
+---
+<div class="transfer-timeline">
+  {tr && showFacts && <TransferFacts transfer={tr} />}
+  {result && result.ok && example && (
+    <div class="timeline-example">
+      <p class="timeline-example-title"><strong>Worked example:</strong> {example.label}</p>
+      <ol class="calc-timeline">
+        {result.steps.map((s) => (
+          <li><span>{s.label}{s.detail && <span class="calc-step-detail">{s.detail}</span>}</span><span>{s.mins} min</span></li>
+        ))}
+        <li><span>Minimum layover needed (estimate)</span><span>{hours(result.requiredMins)}</span></li>
+      </ol>
+      <p class="timeline-note">
+        Same model as our <a href="/tools/self-transfer-calculator">self-transfer calculator</a>, using its default times
+        (estimates). Add your own buffer for delays.
+      </p>
+    </div>
+  )}
+</div>

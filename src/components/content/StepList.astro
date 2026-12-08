@@ -1,0 +1,8 @@
+---
+// Numbered steps. Usage in MDX: <StepList steps={["First…", "Then…"]} /> (plain text items).
+interface Props { steps: string[]; label?: string }
+const { steps, label } = Astro.props;
+---
+<ol class="step-list" aria-label={label}>
+  {steps.map((s) => <li>{s}</li>)}
+</ol>

@@ -3,25 +3,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="About"
-  description="Learn about WhichTerminal.com — a fast airport terminal lookup utility for travelers in Southeast Asia."
+  description="Who runs WhichTerminal, how our terminal and transfer information is collected and checked, how to report a mistake, and how the site is funded."
   path="/about"
   breadcrumbs={[{ name: 'About', path: '/about' }]}
 >
   <header class="hero-header">
-    <h1>About WhichTerminal.com</h1>
-    <p class="hero-subtext">A high-speed, mobile-first utility built to eliminate airport connection anxiety.</p>
+    <h1>About WhichTerminal</h1>
+    <p class="hero-subtext">Terminal and self-transfer information for Manila NAIA, Bangkok Suvarnabhumi and Bangkok Don Mueang.</p>
   </header>
 
-  <section class="guide-box">
-    <h2>Our Mission</h2>
-    <p>Airport terminal reassignments happen frequently, often leaving travelers scrambling to figure out where their flight departs from. Most airport websites are slow, ad-heavy, and difficult to navigate on weak cellular connections.</p>
-    <p><strong>WhichTerminal.com</strong> was created to solve one problem instantly: show travelers which terminal their airline uses, in under a second, with no bloat and offline access to pages you have already visited.</p>
-
-    <h3>Key Features</h3>
+  <section class="guide-box prose">
+    <h2>Who runs WhichTerminal</h2>
+    <p>
+      WhichTerminal is run by James Bratch, a travel creator based in Jersey. I make Southeast Asia travel videos on the <a href="https://www.youtube.com/channel/UC7zq-PdWPe1M3VRcwhasBOw" rel="noopener" target="_blank">Searching Paradise YouTube channel</a> and write at <a href="https://searchingparadise.com" rel="noopener" target="_blank">searchingparadise.com</a>.
+    </p>
+    <p>
+      I built this site after dealing with self-transfers myself: separate tickets, collecting bags, checking in again and
+      working out which terminal (or which airport) the next flight leaves from.
+    </p>
+    <h3>What the site covers</h3>
     <ul>
-      <li><strong>Instant Search:</strong> Find your terminal by typing an airline name or two-letter IATA code (e.g., <code>PR</code>, <code>5J</code>, <code>Z2</code>, <code>QR</code>).</li>
-      <li><strong>Offline Capable:</strong> Built as a Progressive Web App (PWA) so it works even when airport cell reception drops.</li>
-      <li><strong>Corrections Welcome:</strong> If an airline has moved terminals, let us know via the <a href="/contact">Contact page</a> and we will update the directory.</li>
+      <li>Which terminal each airline uses at <a href="/manila-naia-airport">Manila NAIA</a>, <a href="/bangkok-suvarnabhumi-airport">Bangkok Suvarnabhumi</a> and <a href="/bangkok-don-mueang-airport">Bangkok Don Mueang</a>, plus an <a href="/airlines">A–Z list of airlines</a>.</li>
+      <li>How to get between terminals, and between Suvarnabhumi and Don Mueang.</li>
+      <li>A <a href="/tools/self-transfer-calculator">self-transfer calculator</a> that estimates how much time a connection needs.</li>
+      <li>A departures board for each airport, provided by Avionio.</li>
     </ul>
+
+    <h3>How we collect and check information</h3>
+    <ul>
+      <li><strong>Official sources first:</strong> the airport operators (New NAIA Infra Corp for Manila, Airports of Thailand for Suvarnabhumi and Don Mueang), then airline websites and airline press releases.</li>
+      <li><strong>A weekly automated check for Manila:</strong> every week a script compares our Manila airline list with the official list published by New NAIA Infra Corp. Any difference is reviewed before the site changes.</li>
+      <li><strong>"Last checked" dates:</strong> where we have a source and the date we checked it, the page shows "Last checked [date] · Source". If there's no date, we haven't been able to confirm that entry against an official source yet.</li>
+      <li><strong>Estimates are labelled:</strong> some figures, such as taxi times across Manila or our recommended connection times, are our own estimates and say so.</li>
+    </ul>
+    <p>Terminals and procedures change, sometimes at short notice. Always confirm with your airline before you travel.</p>
+
+    <h3 id="report">Spotted a mistake?</h3>
+    <p>Please <a href="/contact#report-a-mistake">tell us</a>. We check every report against an official source before changing the site.</p>
+
+    <h3>How the site is funded</h3>
+    <p>
+      WhichTerminal is free to use. It's funded by advertising and affiliate links: if you buy something through some links on
+      the site (for example travel insurance, an eSIM or an airport transfer), we may earn a commission at no extra cost to you.
+      Advertisers and affiliate partners have no say over our terminal information or what we recommend, and affiliate links
+      are labelled. See our <a href="/privacy">privacy policy</a> and <a href="/terms">terms</a> for details.
+    </p>
   </section>
 </BaseLayout>

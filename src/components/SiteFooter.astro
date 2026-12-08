@@ -1,6 +1,9 @@
 ---
+import { getPublishedGuides } from '../lib/guides.ts';
 interface Props { note?: string }
 const { note } = Astro.props;
+// Guides link appears once at least one guide is published.
+const hasGuides = (await getPublishedGuides()).length > 0;
 ---
 <footer class="site-footer">
   <p>&copy; 2026 WhichTerminal.com.{note && ` ${note}`}</p>
@@ -12,9 +15,13 @@ const { note } = Astro.props;
   </div>
   <div class="footer-links">
     <a href="/airlines">Airlines</a>
+    {hasGuides && <a href="/guides">Guides</a>}
     <a href="/tools/self-transfer-calculator">Calculator</a>
     <a href="/about">About</a>
-    <a href="/privacy">Privacy</a>
+  </div>
+  <div class="footer-links">
     <a href="/contact">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
   </div>
 </footer>

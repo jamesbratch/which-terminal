@@ -3,32 +3,39 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy Policy for WhichTerminal.com. Learn how we handle user data and privacy."
+  description="How WhichTerminal.com handles data: Cloudflare hosting and cookieless analytics, the Avionio departures board, YouTube videos, Google AdSense and affiliate links."
   path="/privacy"
   breadcrumbs={[{ name: 'Privacy Policy', path: '/privacy' }]}
 >
   <header class="hero-header">
     <h1>Privacy Policy</h1>
-    <p class="hero-subtext">Last updated: October 2026</p>
+    <p class="hero-subtext">Last updated: 8 December 2026</p>
   </header>
 
-  <section class="guide-box">
-    <h2>1. Overview</h2>
-    <p>WhichTerminal.com values your privacy. We believe web utilities should respect user data and operate with maximum transparency.</p>
+  <section class="guide-box prose">
+    <p>WhichTerminal is a free information site run by James Bratch. We keep things simple: there are no accounts, sign-ups or forms, and we don't ask you for personal information.</p>
 
-    <h2>2. Data Collection</h2>
-    <p>We do not collect personal identification information, create user accounts, or track your personal search queries. All terminal lookups occur directly in your browser using local client-side code.</p>
+    <h2>Information collected when you visit</h2>
+    <p>Like most websites, some information is processed automatically when you visit:</p>
+    <ul>
+      <li><strong>Hosting and analytics.</strong> The site is hosted by Cloudflare, which processes technical data such as IP addresses to deliver and protect the site. We use Cloudflare Web Analytics to see anonymous, aggregated visitor statistics. It doesn't use cookies or track you across sites.</li>
+      <li><strong>Departures board.</strong> Departures boards are provided by Avionio and load from their website under their own privacy policy.</li>
+      <li><strong>Videos.</strong> Embedded YouTube videos only load from YouTube when you press play. YouTube's privacy policy then applies.</li>
+    </ul>
 
-    <h2>3. Analytics &amp; Performance</h2>
-    <p>We may use minimal, privacy-focused website analytics to monitor traffic volume and site performance. These statistics are aggregated and anonymized.</p>
+    <h2>Advertising</h2>
+    <p>We use (or plan to use) Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this and other sites. You can learn how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">https://policies.google.com/technologies/partner-sites</a> and opt out of personalised advertising at <a href="https://adssettings.google.com" rel="noopener" target="_blank">https://adssettings.google.com</a>. Visitors in the UK and EEA will be asked for consent before any advertising cookies are used.</p>
 
-    <h2>4. Local Storage &amp; Service Workers</h2>
-    <p>WhichTerminal.com utilizes local browser storage and Service Workers to cache application assets (such as CSS and terminal databases) so the tool can function offline when you lack internet access at the airport.</p>
+    <h2>Affiliate links</h2>
+    <p>Some links are affiliate links. If you click one and book or buy something, we may earn a small commission at no extra cost to you. The partner may set a cookie to track the referral.</p>
 
-    <h2>5. External Links</h2>
-    <p>Our website may contain links to third-party services (such as transport or travel providers). We are not responsible for the privacy practices or content of external sites.</p>
+    <h2>Emails</h2>
+    <p>If you email us, we only use your message and email address to reply to you.</p>
 
-    <h2>6. Contact Us</h2>
-    <p>If you have any questions regarding this privacy policy, you can reach us via our <a href="/contact">Contact Page</a>.</p>
+    <h2>Questions</h2>
+    <p>For any questions about this policy or your data, email <a href="mailto:contact@whichterminal.com">contact@whichterminal.com</a>. You can also contact your local data protection authority.</p>
+
+    <h2>Changes</h2>
+    <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
   </section>
 </BaseLayout>

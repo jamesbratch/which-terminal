@@ -1,0 +1,16 @@
+---
+import type { GuideEntry } from '../../lib/guides.ts';
+import { guidePath } from '../../lib/guides.ts';
+import { formatDate } from '../../lib/data.ts';
+interface Props { guide: GuideEntry }
+const { guide } = Astro.props;
+const g = guide.data;
+---
+<div class="airline-card guide-card">
+  <div class="airline-card-top">
+    <span class="airline-name"><a href={guidePath(guide)}>{g.title}<span class="link-cue" aria-hidden="true">›</span></a></span>
+    {g.draft && <span class="draft-tag">Draft</span>}
+  </div>
+  <p class="airline-notes">{g.description}</p>
+  <p class="airline-card-meta">Updated {formatDate(g.updated)} · {g.airports.map((a) => a.toUpperCase()).join(', ')}</p>
+</div>
