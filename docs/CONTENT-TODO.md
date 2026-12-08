@@ -2,20 +2,22 @@
 
 On 8 December 2026 every `JAMES:` placeholder and `<ImageSlot>` was removed from the site so the pages read as finished text. This file lists what each one asked for, so it can be added after the next trip. The `Placeholder` and `ImageSlot` components still exist if you want to put a marker back while drafting.
 
-Every guide is still `draft: true`. `npm run validate` refuses to publish a guide that contains a `JAMES:` note or an `<ImageSlot>`, but it doesn't check for anything listed here.
+All five guides are published (`draft: false`). `npm run validate` refuses to publish a guide that contains a `JAMES:` note or an `<ImageSlot>`, but it doesn't check for anything listed here.
 
 ## Recurring: the Oman Air trip to Bangkok
 
-Several pages use the Oman Air trip into Suvarnabhumi (about an hour from the plane through immigration; the Grab pickup at the ground floor, door 4; Sunday evening, landed about 5pm and reached the hotel about 8pm). The trip has **no confirmed year and no working video link** (`https://youtu.be/mWnIlpsyJmI` doesn't resolve). Once you have both, add `year` and `videoUrl`/`videoTitle` to each `<FromOurTrip>` box and a link where the text mentions the trip:
+Several pages use the Oman Air trip into Suvarnabhumi (Heathrow–Muscat–Bangkok): about an hour from the plane through immigration; the Grab pickup at the ground floor, door 4; Sunday evening, landed about 5pm and reached the hotel about 8pm. The trip has **no confirmed year and no working video link** (`https://youtu.be/mWnIlpsyJmI` doesn't resolve).
+
+Since 8 December 2026 these boxes and mentions are shown in production without a year or link, worded as "on one of our trips into Bangkok" (the airline isn't named). Once you have both, add `year` and `videoUrl`/`videoTitle` to each `<FromOurTrip>` box, link the text mentions, and name the trip again if you want to:
 
 | File | Section | Where it's used |
 |---|---|---|
-| `src/components/guides/BkkGuide.astro` (Suvarnabhumi airport page) | Arriving: Immigration & Getting a Grab | `<FromOurTrip>` box. **Hidden in production** (`showUndatedBkkTrip`) until it's dated and linked; shown only in dev and preview. |
+| `src/components/guides/BkkGuide.astro` (Suvarnabhumi airport page) | Arriving: Immigration & Getting a Grab | `<FromOurTrip>` box (immigration and Grab) |
 | `src/content/guides/bkk-dmk-self-transfer.mdx` | Getting through Suvarnabhumi arrivals | `<FromOurTrip>` box (immigration time) |
-| `src/content/guides/bkk-dmk-self-transfer.mdx` | Grab and taxis | `<FromOurTrip>` box (Grab from BKK into Bangkok) |
+| `src/content/guides/bkk-dmk-self-transfer.mdx` | Grab and taxis | `<FromOurTrip>` box (Grab from BKK into Bangkok, "on that same trip") |
 | `src/content/guides/bkk-or-dmk.mdx` | If you're at the wrong airport → Getting a Grab out of Suvarnabhumi | `<FromOurTrip>` box (Grab pickup) |
-| `src/content/guides/self-transfer-checklist.mdx` | Before you book → Allow for the queues, not just the transfer | Text mention: "on our Oman Air trip to Bangkok it took about an hour" |
-| `src/content/guides/missed-self-transfer-connection.mdx` | What you might be able to claim → If you missed it for another reason | Text mention: "On our Oman Air trip to Bangkok it took about an hour" |
+| `src/content/guides/self-transfer-checklist.mdx` | Before you book → Allow for the queues, not just the transfer | Text mention: "on one of our trips into Bangkok it took about an hour" |
+| `src/content/guides/missed-self-transfer-connection.mdx` | What you might be able to claim → If you missed it for another reason | Text mention: "On one of our trips into Bangkok it took about an hour" |
 
 ## Experiences to add
 
