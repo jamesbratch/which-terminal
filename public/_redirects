@@ -20,6 +20,14 @@
 /privacy.html          /privacy                        301
 # @astrojs/sitemap writes sitemap-index.xml; keep the old sitemap URL working
 /sitemap.xml           /sitemap-index.xml              301
-# CebGo (DG) removed: its turboprop flights left NAIA for Clark on 29 March 2026
+# Turboprop airlines removed from NAIA: a DOTr Manila Slot Coordination Committee resolution moved
+# turboprop operations to Clark (CRK) from 29 March 2026.
+# CebGo (DG) and AirSWIFT (T6): https://help.cebupacificair.com/article/transfer-of-cebgo-dg-and-air-swift-t-220100
+#   (also https://philstarlife.com/news-and-views/747953-cebgo-airswift-flights-moving-to-clark-in-march)
+# Sunlight Air (2R): https://www.sunlightair.ph/announcements/sunlight-air-moves-manila-operations-to-clark
 /airline/cebgo         /airline/cebu-pacific           301
 /airline/cebgo.html    /airline/cebu-pacific           301
+/airline/airswift           /airlines                  301
+/airline/airswift.html      /airlines                  301
+/airline/sunlight-air       /airlines                  301
+/airline/sunlight-air.html  /airlines                  301

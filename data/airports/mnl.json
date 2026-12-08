@@ -272,38 +272,6 @@
       "status": "unverified"
     },
     {
-      "airline": "airswift",
-      "flightType": "any",
-      "terminal": "T2",
-      "effectiveFrom": null,
-      "effectiveTo": null,
-      "exceptions": [],
-      "notes": "El Nido resort connections.",
-      "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
-      },
-      "status": "unverified"
-    },
-    {
-      "airline": "sunlight-air",
-      "flightType": "any",
-      "terminal": "T2",
-      "effectiveFrom": null,
-      "effectiveTo": null,
-      "exceptions": [],
-      "notes": "Boutique island flights.",
-      "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
-      },
-      "status": "unverified"
-    },
-    {
       "airline": "air-china",
       "flightType": "any",
       "terminal": "T3",

@@ -149,17 +149,6 @@
     "indexable": false
   },
   {
-    "id": "airswift",
-    "name": "AirSWIFT",
-    "iata": "T6",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
     "id": "all-nippon-airways",
     "name": "All Nippon Airways (ANA)",
     "iata": "NH",
@@ -846,17 +835,6 @@
     "aliases": [
       "Starlux Airlines"
     ],
-    "indexable": false
-  },
-  {
-    "id": "sunlight-air",
-    "name": "Sunlight Air",
-    "iata": "2R",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
     "indexable": false
   },
   {
