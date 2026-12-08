@@ -786,13 +786,23 @@ body.is-offline .offline-board-placeholder {
 .guide-toc a { color: var(--accent-blue); text-decoration: none; }
 .guide-toc a:hover { text-decoration: underline; }
 
+/* Prose rhythm: long-form text in a guide-box (trust pages and guide bodies).
+   Direct children only, so components nested in a guide keep their own spacing.
+   Vertical margins collapse, so the gap above a heading is its margin-top. */
+.prose > h2 { margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose > h2:first-child { margin-top: 0; }
+.prose > h3 { margin-top: 1.25rem; margin-bottom: 0.25rem; }
+.prose > h3:first-child { margin-top: 0; }
+.prose > p, .prose > ul, .prose > ol { margin-top: 0; margin-bottom: 1rem; }
+.prose > ol { padding-left: 20px; }
+.prose > ul > li, .prose > ol > li { margin-bottom: 0.5rem; }
+.prose > ul > li:last-child, .prose > ol > li:last-child { margin-bottom: 0; }
+.prose > :last-child { margin-bottom: 0; }
+
 /* Guide body: readable long-form text inside the existing guide-box look */
-.guide-body h2 { font-size: 1.1rem; font-weight: 700; color: #fff; margin: 24px 0 8px; scroll-margin-top: 110px; }
-.guide-body h2:first-child { margin-top: 0; }
+.guide-body h2 { scroll-margin-top: 110px; }
 .guide-body h3 { scroll-margin-top: 110px; }
-.guide-body p { margin-bottom: 10px; }
-.guide-body ol { padding-left: 20px; margin-top: 8px; }
-.guide-body ol li, .guide-body ul li { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 6px; }
+.guide-body ol li { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
 .guide-body strong { color: var(--text-main); }
 .guide-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.85rem; }
 .guide-body th, .guide-body td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); vertical-align: top; }
