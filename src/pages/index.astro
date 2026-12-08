@@ -24,7 +24,15 @@ const index = data.airports.flatMap((airport) =>
 
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'WhichTerminal', url: `${SITE}/` },
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'WhichTerminal', url: `${SITE}/`, logo: `${SITE}/assets/logo.png` },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'WhichTerminal',
+    url: `${SITE}/`,
+    logo: `${SITE}/assets/logo.png`,
+    founder: { '@type': 'Person', name: 'James Bratch', url: `${SITE}/about` },
+    sameAs: ['https://www.youtube.com/channel/UC7zq-PdWPe1M3VRcwhasBOw', 'https://searchingparadise.com'],
+  },
 ];
 ---
 <BaseLayout

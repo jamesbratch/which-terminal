@@ -1,0 +1,18 @@
+---
+// Visible FAQ (works without JS via <details>). FAQPage JSON-LD is emitted by the page layout
+// from the same items, so the markup always matches what's visible.
+export interface FaqItem { q: string; a: string }
+interface Props { items: FaqItem[]; heading?: string; id?: string }
+const { items, heading = 'Frequently asked questions', id = 'faq' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq-section" aria-labelledby={`${id}-h`}>
+    <h2 id={`${id}-h`}>{heading}</h2>
+    {items.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+)}

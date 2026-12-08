@@ -1,0 +1,9 @@
+---
+interface Props { type?: 'tip' | 'warning'; title?: string }
+const { type = 'tip', title } = Astro.props;
+const label = title ?? (type === 'warning' ? 'Watch out' : 'Tip');
+---
+<aside class={`callout callout--${type}`} role="note">
+  <p class="callout-title">{type === 'warning' ? '⚠️' : '💡'} {label}</p>
+  <div class="callout-body"><slot /></div>
+</aside>

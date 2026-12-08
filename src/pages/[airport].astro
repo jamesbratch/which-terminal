@@ -9,7 +9,11 @@ import AirlineDirectory from '../components/AirlineDirectory.astro';
 import MnlGuide from '../components/guides/MnlGuide.astro';
 import BkkGuide from '../components/guides/BkkGuide.astro';
 import DmkGuide from '../components/guides/DmkGuide.astro';
+import FAQ from '../components/content/FAQ.astro';
+import GuideCard from '../components/content/GuideCard.astro';
 import { AIRPORT_COPY } from '../lib/airport-copy.ts';
+import { airportFaqs, faqJsonLd } from '../lib/airport-faqs.ts';
+import { guidesForAirport } from '../lib/guides.ts';
 import { absolute, airportPath, loadData } from '../lib/data.ts';
 import type { Airport } from '../lib/schema.ts';
 
@@ -24,6 +28,8 @@ const copy = AIRPORT_COPY[airport.id];
 const path = airportPath(airport);
 const calcAirports = copy.calcAirports.map((id) => data.airportById.get(id)!).filter(Boolean);
 const Guide = { mnl: MnlGuide, bkk: BkkGuide, dmk: DmkGuide }[airport.id];
+const faqs = airportFaqs(data, airport);
+const guides = await guidesForAirport(airport.id); // published only in production
 
 const airportLd = {
   '@context': 'https://schema.org',
@@ -39,7 +45,7 @@ const airportLd = {
   description={copy.description}
   path={path}
   breadcrumbs={[{ name: airport.shortName, path }]}
-  jsonLd={[airportLd]}
+  jsonLd={faqs.length ? [airportLd, faqJsonLd(faqs)] : [airportLd]}
   footerNote={copy.footerNote}
 >
   <header class="hero-header">
@@ -55,5 +61,12 @@ const airportLd = {
   <Calculator data={data} airports={calcAirports} intro={copy.calcIntro} />
   <DeparturesBoard airport={airport} boardName={copy.boardName} />
   <AirlineDirectory airport={airport} data={data} pillLabels={copy.pillLabels} />
+  {guides.length > 0 && (
+    <section class="directory-section" aria-labelledby="airport-guides-h">
+      <div class="section-title"><h2 id="airport-guides-h">Guides for this airport</h2></div>
+      <div class="airline-list">{guides.map((g) => <GuideCard guide={g} />)}</div>
+    </section>
+  )}
   <Guide data={data} />
+  <FAQ items={faqs} heading={`${airport.shortName}: frequently asked questions`} />
 </BaseLayout>
