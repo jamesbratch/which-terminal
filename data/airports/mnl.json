@@ -272,22 +272,6 @@
       "status": "unverified"
     },
     {
-      "airline": "cebgo",
-      "flightType": "any",
-      "terminal": "T2",
-      "effectiveFrom": null,
-      "effectiveTo": null,
-      "exceptions": [],
-      "notes": "Regional domestic turboprop flights.",
-      "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
-      },
-      "status": "unverified"
-    },
-    {
       "airline": "airswift",
       "flightType": "any",
       "terminal": "T2",

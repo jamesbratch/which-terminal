@@ -270,17 +270,6 @@
     "indexable": false
   },
   {
-    "id": "cebgo",
-    "name": "CebGo",
-    "iata": "DG",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
     "id": "cebu-pacific",
     "name": "Cebu Pacific",
     "iata": "5J",

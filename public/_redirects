@@ -20,3 +20,6 @@
 /privacy.html          /privacy                        301
 # @astrojs/sitemap writes sitemap-index.xml; keep the old sitemap URL working
 /sitemap.xml           /sitemap-index.xml              301
+# CebGo (DG) removed: its turboprop flights left NAIA for Clark on 29 March 2026
+/airline/cebgo         /airline/cebu-pacific           301
+/airline/cebgo.html    /airline/cebu-pacific           301
