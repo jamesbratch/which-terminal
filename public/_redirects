@@ -31,3 +31,6 @@
 /airline/airswift.html      /airlines                  301
 /airline/sunlight-air       /airlines                  301
 /airline/sunlight-air.html  /airlines                  301
+# PAL Express (2P) merged into Philippine Airlines: its domestic flights use PR flight numbers
+/airline/pal-express        /airline/philippine-airlines   301
+/airline/pal-express.html   /airline/philippine-airlines   301

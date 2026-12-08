@@ -671,17 +671,6 @@
     "indexable": false
   },
   {
-    "id": "pal-express",
-    "name": "PAL Express",
-    "iata": "2P",
-    "icao": null,
-    "type": "passenger",
-    "website": null,
-    "checkInCloseMins": null,
-    "aliases": [],
-    "indexable": false
-  },
-  {
     "id": "peach-aviation",
     "name": "Peach Aviation",
     "iata": "MM",
@@ -700,7 +689,7 @@
     "type": "passenger",
     "website": null,
     "checkInCloseMins": null,
-    "aliases": [],
+    "aliases": ["PAL Express"],
     "indexable": false
   },
   {

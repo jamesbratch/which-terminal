@@ -182,28 +182,14 @@
       "effectiveFrom": null,
       "effectiveTo": null,
       "exceptions": [],
-      "notes": "Domestic mainline routes.",
+      "notes": "Domestic mainline routes. Some domestic flights are operated by PAL Express under PR flight numbers.",
       "source": {
-        "url": "",
-        "kind": "",
+        "url": "https://ch-aviation.com/news/26753-pal-express-flights-to-use-philippine-airlines-flight-numbers",
+        "title": "ch-aviation: PAL Express flights to use Philippine Airlines flight numbers",
+        "kind": "news",
         "checkedOn": null,
-        "checkedBy": null
-      },
-      "status": "unverified"
-    },
-    {
-      "airline": "pal-express",
-      "flightType": "domestic",
-      "terminal": "T2",
-      "effectiveFrom": null,
-      "effectiveTo": null,
-      "exceptions": [],
-      "notes": "PAL domestic feeder flights.",
-      "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "checkedBy": null,
+        "note": "Older reports. Also: https://www.ch-aviation.com/news/35275-pal-express-to-end-international-operations-next-month (PAL Express to end international operations). PAL Express 2P row merged into this one on 2026-12-08."
       },
       "status": "unverified"
     },

@@ -35,9 +35,9 @@ const CASES: Case[] = [
     required: 15 + 10 + 60, risk: 'high',
   },
   {
-    name: 'PAL Express has no international row at MNL → explicit error',
-    input: { inbound: { airport: 'mnl', airline: 'pal-express', type: 'international' }, outbound: { airport: 'mnl', airline: 'cebu-pacific', type: 'domestic' }, layoverMins: 200, checkedBags: false },
-    error: /no international terminal recorded for PAL Express/,
+    name: 'Thai AirAsia has no international row at BKK → explicit error',
+    input: { inbound: { airport: 'bkk', airline: 'thai-airasia', type: 'international' }, outbound: { airport: 'bkk', airline: 'thai-airways', type: 'domestic' }, layoverMins: 200, checkedBags: false },
+    error: /no international terminal recorded for Thai AirAsia/,
   },
 ];
 
