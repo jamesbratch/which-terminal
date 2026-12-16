@@ -1,12 +1,19 @@
 ---
 title: "Suvarnabhumi to Don Mueang: how to self-transfer between Bangkok's airports"
-description: "How to get between Bangkok Suvarnabhumi (BKK) and Don Mueang (DMK) on separate tickets: the free AOT shuttle, Grab or taxi, step-by-step routes and how long to allow."
+seoTitle: "Suvarnabhumi to Don Mueang Transfer Guide"
+description: "How to get between Bangkok Suvarnabhumi (BKK) and Don Mueang (DMK) on separate tickets: the free AOT shuttle, Grab or taxi, and how long to allow."
 slug: bkk-dmk-self-transfer
 airports: [bkk, dmk]
 published: "2026-12-03"
-updated: "2026-12-08"
+updated: "2026-12-15"
 draft: false
 sources:
+  - title: "AirAsia: How to transfer between Don Mueang (DMK) and Suvarnabhumi (BKK) (24 Sep 2026)"
+    url: "https://www.airasia.com/blog/thailand/bangkok/dmk-to-bkk-airport-transfer/"
+  - title: "Suvarnabhumi Airport (AOT): Transportation (BKK–DMK shuttle)"
+    url: "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK"
+  - title: "Don Mueang Airport (AOT): Airport Shuttle Bus DMK–BKK"
+    url: "https://donmueang.airportthai.co.th/service/transportation/detail/1093"
   - title: "Thailand.go.th: free shuttle between Suvarnabhumi and Don Mueang"
     url: "https://www.thailand.go.th/issue-focus-detail/001_01_090"
   - title: "Don Mueang Airport (AOT): How to get to Don Mueang Airport"
@@ -17,13 +24,13 @@ sources:
     url: "https://newsroom.airasia.com/news/airasia-ramps-up-domestic-flights-to-full-capacity-ahead-of-year-end-high-season"
 faqs:
   - q: "Is the shuttle between Suvarnabhumi and Don Mueang free?"
-    a: "Yes. Airports of Thailand runs a free shuttle bus between the two airports. You must show a boarding pass or ticket for an onward flight from the other airport within 24 hours."
+    a: "Yes. Airports of Thailand runs a free shuttle bus between the two airports. It's only for passengers transferring between them: show your flight ticket or proof of onward travel, plus your passport or national ID card."
   - q: "How long does the shuttle take?"
-    a: "About 45–60 minutes or more, depending on Bangkok traffic. Buses run about every 30 minutes, so allow time for waiting as well."
+    a: "About 45–60 minutes in good traffic and 90–120 minutes at rush hour or in heavy rain, according to AirAsia. The Thai government's page says 1–2 hours. Buses run every 30 minutes, so allow time for waiting as well."
   - q: "Where do I catch the shuttle?"
-    a: "At Suvarnabhumi, Main Terminal, Level 2, Gate 3. At Don Mueang, Terminal 1 (International), Level 1, Gate 6."
+    a: "At Suvarnabhumi, Main Terminal, Level 2, Gate 3. At Don Mueang, Terminal 1, Level 1, Gate 3, or Terminal 2, Level 1, Gate 14."
   - q: "How much time should I allow for a BKK to DMK self-transfer?"
-    a: "With checked bags, we recommend at least 3.5–4 hours between landing and your next departure. That's our estimate, not an official figure. Allow more in the evening rush or on a public holiday."
+    a: "With checked bags, we recommend 5–6 hours between landing and your next departure, or at least 6 hours if your second flight is international. That's planning guidance based on AirAsia's own advice, not an official airport figure or a guaranteed connection time. Allow more in the evening rush or on a public holiday."
   - q: "What if my connection is outside the shuttle's hours?"
     a: "The shuttle runs from 05:00 to 24:00. Outside those hours you'll need a taxi or a ride-hailing app such as Grab, and you should allow extra time for traffic."
 ---
@@ -34,7 +41,7 @@ import FromOurTrip from '../../components/content/FromOurTrip.astro';
 
 ## The short answer
 
-Landing at Suvarnabhumi and flying out of Don Mueang on a separate ticket? It works, but only if you leave enough time. **With checked bags, allow at least 3.5–4 hours** between landing and your next departure. That's our estimate, not an official figure.
+Landing at Suvarnabhumi and flying out of Don Mueang on a separate ticket? It works, but only if you leave enough time. **With checked bags, allow 5–6 hours** between landing and your next departure, or at least 6 hours if your second flight is international. That's in line with AirAsia's own advice, not an official airport figure.
 
 Suvarnabhumi (BKK) is where most of the airlines in our directory fly, including the long-haul carriers. Don Mueang (DMK) is the main base for several low-cost airlines. There's no airside link, so you go through immigration, collect your bags, cross Bangkok and check in again. Neither airline is responsible for getting you to the second flight.
 
@@ -96,27 +103,29 @@ Pickup points can move, so check the app on the day. The lesson: at a busy time,
 
 ### Worked example: BKK to DMK
 
-<TransferTimeline transfer="bkk-dmk-shuttle" showFacts={false} example={{ label: "International arrival at BKK on Thai Airways with checked bags, then a domestic Thai AirAsia flight from Don Mueang", inbound: { airport: "bkk", airline: "thai-airways", type: "international" }, outbound: { airport: "dmk", airline: "thai-airasia", type: "domestic" }, checkedBags: true, layoverMins: 240 }} />
+<TransferTimeline transfer="bkk-dmk-shuttle" showFacts={false} example={{ label: "International arrival at BKK on Thai Airways with checked bags, then a domestic Thai AirAsia flight from Don Mueang", inbound: { airport: "bkk", airline: "thai-airways", type: "international" }, outbound: { airport: "dmk", airline: "thai-airasia", type: "domestic" }, checkedBags: true, layoverMins: 330 }} />
 
 ## Step by step: Don Mueang (DMK) to Suvarnabhumi (BKK)
 
 <StepList label="DMK to BKK" steps={[
-  "Leave the aircraft. If you arrive on a domestic flight at Terminal 2, walk through to Terminal 1, which is connected by an indoor walkway.",
+  "Leave the aircraft. Domestic flights use Terminal 2 and international flights use Terminal 1; the shuttle stops at both.",
   "If you arrive on an international flight, go through immigration and collect any bags in Terminal 1.",
-  "Go to Terminal 1 (International), Level 1, Gate 6 for the shuttle to Suvarnabhumi.",
+  "Go to the shuttle stop for Suvarnabhumi: Terminal 1, Level 1, Gate 3, or Terminal 2, Level 1, Gate 14.",
   "Show your onward boarding pass or ticket and board.",
   "At Suvarnabhumi, go to the Main Terminal departures level and check in. If your gate is at SAT-1, you still check in at the Main Terminal."
 ]} />
 
 ### Worked example: DMK to BKK
 
-<TransferTimeline transfer="bkk-dmk-shuttle" showFacts={false} example={{ label: "International arrival at DMK on Thai AirAsia with checked bags, then an international Thai Airways flight from Suvarnabhumi", inbound: { airport: "dmk", airline: "thai-airasia", type: "international" }, outbound: { airport: "bkk", airline: "thai-airways", type: "international" }, checkedBags: true, layoverMins: 240 }} />
+<TransferTimeline transfer="bkk-dmk-shuttle" showFacts={false} example={{ label: "International arrival at DMK on Thai AirAsia with checked bags, then an international Thai Airways flight from Suvarnabhumi", inbound: { airport: "dmk", airline: "thai-airasia", type: "international" }, outbound: { airport: "bkk", airline: "thai-airways", type: "international" }, checkedBags: true, layoverMins: 360 }} />
 
 ## How much time to allow
 
-The worked examples use typical times for each step, with the shuttle at the top of its range plus waiting. They don't include a delay to your first flight, and their immigration time is quicker than our own hour at Suvarnabhumi.
+The worked examples use typical times for each step, with the shuttle at the top of its range (2 hours) plus up to 30 minutes' wait for a bus. They don't include a delay to your first flight, and their immigration time is quicker than our own hour at Suvarnabhumi.
 
-So with checked bags, allow at least 3.5–4 hours, and more in the evening rush, on a public holiday, or late enough that the shuttle may have stopped. Try your own airlines in the [self-transfer calculator](/tools/self-transfer-calculator).
+So with checked bags, allow 5–6 hours (at least 6 if your second flight is international), and more in the evening rush, on a public holiday, or late enough that the shuttle may have stopped. Try your own airlines in the [self-transfer calculator](/tools/self-transfer-calculator).
+
+This is planning guidance based on [AirAsia's advice](https://www.airasia.com/blog/thailand/bangkok/dmk-to-bkk-airport-transfer/), not a guaranteed connection time. The time has to cover going through immigration if your first flight is international, collecting your bags, crossing Bangkok, checking in before your second airline's deadline, and going through security (and passport control if your second flight is international).
 
 ## Entry requirements for the transfer
 

@@ -6,8 +6,12 @@ const hasGuides = (await getPublishedGuides()).length > 0;
 <header class="site-header">
   <div class="header-container">
     <a href="/" class="brand-logo">
-      <!-- width/height are the image's real 866×288 ratio (CSS renders it 80px tall) so no layout shift -->
-      <img src="/assets/logo.png" alt="WhichTerminal Logo" class="logo-img" width="866" height="288" fetchpriority="high">
+      <!-- 722×240 = 3× the 80px display height. width/height keep the aspect ratio so there's no
+           layout shift. WebP (19 KB) first, PNG fallback. -->
+      <picture>
+        <source srcset="/assets/logo.webp" type="image/webp">
+        <img src="/assets/logo.png" alt="WhichTerminal home" class="logo-img" width="722" height="240" fetchpriority="high">
+      </picture>
     </a>
   </div>
   <div class="header-actions">
@@ -15,7 +19,8 @@ const hasGuides = (await getPublishedGuides()).length > 0;
          BEFORE the nav so the nav buttons don't move when it appears (no layout shift). -->
     <div id="pwa-status-badge" class="offline-badge online" hidden>
       <span class="status-dot"></span>
-      <span class="status-text">✓ Works Offline</span>
+      <span class="status-icon" aria-hidden="true">✓</span>
+      <span class="status-text">Works Offline</span>
     </div>
     <nav class="header-nav" aria-label="Main">
       <a href="/airlines">Airlines</a>

@@ -71,3 +71,27 @@ if (list) {
     apply();
   }
 }
+
+// Scroll cue for the filter pills: on narrow screens the row scrolls sideways, so fade the edge
+// that has more pills beyond it (classes only; the CSS mask does the drawing). Browsers don't
+// reliably scroll this row when a pill gets keyboard focus, so we do it on focusin, keeping the
+// pill clear of the faded edges (the fade covers about the outer 18% of the row).
+const pillRow = document.querySelector<HTMLElement>('.filter-scroll');
+if (pillRow) {
+  const updateCue = () => {
+    const max = pillRow.scrollWidth - pillRow.clientWidth;
+    pillRow.classList.toggle('more-right', pillRow.scrollLeft < max - 2);
+    pillRow.classList.toggle('more-left', pillRow.scrollLeft > 2);
+  };
+  pillRow.addEventListener('scroll', updateCue, { passive: true });
+  window.addEventListener('resize', updateCue);
+  pillRow.addEventListener('focusin', (e) => {
+    const pill = e.target as HTMLElement;
+    const row = pillRow.getBoundingClientRect();
+    const box = pill.getBoundingClientRect();
+    const edge = row.width * 0.18;
+    if (box.right > row.right - edge) pillRow.scrollLeft += box.right - (row.right - edge);
+    else if (box.left < row.left + edge) pillRow.scrollLeft -= row.left + edge - box.left;
+  });
+  updateCue();
+}

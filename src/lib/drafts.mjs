@@ -25,6 +25,8 @@ export function guideFrontMatter(dir = new URL('../content/guides/', import.meta
       file: f,
       slug: /^slug:\s*["']?([\w-]+)/m.exec(fm)?.[1] ?? f.replace(/\.mdx$/, ''),
       draft: /^draft:\s*true\b/m.test(fm),
+      // The guide's own "updated" date (YYYY-MM-DD), used as the sitemap <lastmod>.
+      updated: /^updated:\s*["']?(\d{4}-\d{2}-\d{2})/m.exec(fm)?.[1] ?? null,
     };
   });
 }

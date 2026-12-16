@@ -4,6 +4,6 @@ const { type = 'tip', title } = Astro.props;
 const label = title ?? (type === 'warning' ? 'Watch out' : 'Tip');
 ---
 <aside class={`callout callout--${type}`} role="note">
-  <p class="callout-title">{type === 'warning' ? '⚠️' : '💡'} {label}</p>
+  <p class="callout-title"><span aria-hidden="true">{type === 'warning' ? '⚠️' : '💡'} </span>{label}</p>
   <div class="callout-body"><slot /></div>
 </aside>

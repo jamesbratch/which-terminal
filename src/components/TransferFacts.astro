@@ -20,7 +20,7 @@ const latest = shown.map((s) => s.checkedOn!).sort().at(-1);
   <p class="transfer-sources">
     Last checked {formatDate(latest!)} · Sources:{' '}
     {shown.map((s, i) => (
-      <>{i > 0 && ', '}<a href={s.url} rel="noopener nofollow" target="_blank">{s.title ?? new URL(s.url).hostname}</a></>
+      <>{i > 0 && ', '}<a href={s.url} rel="noopener" target="_blank">{s.title ?? new URL(s.url).hostname}</a></>
     ))}
   </p>
 )}

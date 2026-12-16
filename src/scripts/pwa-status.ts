@@ -15,6 +15,7 @@ function updateStatus() {
   const badge = document.getElementById('pwa-status-badge');
   if (!badge) return;
   const text = badge.querySelector('.status-text');
+  const icon = badge.querySelector('.status-icon');
   const controlled = 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
   if (!controlled) {
     badge.hidden = true;
@@ -23,7 +24,8 @@ function updateStatus() {
   badge.hidden = false;
   badge.classList.toggle('is-offline', !navigator.onLine);
   badge.classList.toggle('online', navigator.onLine);
-  if (text) text.textContent = navigator.onLine ? '✓ Works Offline' : '⚡ Offline Mode Active';
+  if (text) text.textContent = navigator.onLine ? 'Works Offline' : 'Offline Mode Active';
+  if (icon) icon.textContent = navigator.onLine ? '✓' : '⚡';
 }
 
 updateStatus();

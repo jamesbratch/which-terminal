@@ -1,4 +1,5 @@
 ---
+import { splitEmoji } from '../lib/emoji.ts';
 // /manila-naia-airport, /bangkok-suvarnabhumi-airport, /bangkok-don-mueang-airport
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AirportSearch from '../components/AirportSearch.astro';
@@ -48,11 +49,15 @@ const airportLd = {
   jsonLd={faqs.length ? [airportLd, faqJsonLd(faqs)] : [airportLd]}
   footerNote={copy.footerNote}
 >
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">{airport.shortName}</span>
+  </nav>
+
   <header class="hero-header">
     <h1>{copy.h1}</h1>
     <p class="hero-subtext">{copy.subtext}</p>
     <div class="hero-feature-tags">
-      {copy.featureTags.map((t) => <span>{t}</span>)}
+      {copy.featureTags.map(splitEmoji).map(({ icon, text }) => <span>{icon && <span aria-hidden="true">{icon} </span>}{text}</span>)}
     </div>
   </header>
 

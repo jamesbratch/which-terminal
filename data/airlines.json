@@ -690,6 +690,7 @@
     "website": null,
     "checkInCloseMins": null,
     "aliases": ["PAL Express"],
+    "mergedIata": ["2P"],
     "indexable": false
   },
   {

@@ -12,8 +12,15 @@
 /hubs/dmk/dmk.html     /bangkok-don-mueang-airport     301
 /dmk                   /bangkok-don-mueang-airport     301
 /dmk.html              /bangkok-don-mueang-airport     301
+# Short routes from the October 2026 site (it served /mnl/, /bkk/, /dmk/ and /home/ with a
+# trailing slash, and briefly had mnl.html at the root). Recovered from git history.
+/mnl/                  /manila-naia-airport            301
+/mnl.html              /manila-naia-airport            301
+/bkk/                  /bangkok-suvarnabhumi-airport   301
+/dmk/                  /bangkok-don-mueang-airport     301
 # Home and content pages
 /home                  /                               301
+/home/                 /                               301
 /index.html            /                               301
 /about.html            /about                          301
 /contact.html          /contact                        301

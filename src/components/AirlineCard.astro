@@ -14,6 +14,13 @@ interface Props {
 const { airline, airport, assignment, variant } = Astro.props;
 const terminal = terminalById(airport, assignment.terminal)!;
 const name = displayName(airline, assignment.flightType);
+// Verification label (airport directories only), taken strictly from the row's `status`,
+// never from whether it has a source. The legend in AirlineDirectory.astro explains the terms.
+const verify = {
+  confirmed: { icon: '✓', text: 'Confirmed' },
+  unverified: { icon: '○', text: 'Not yet verified' },
+  disputed: { icon: '!', text: 'Conflicting reports' },
+}[assignment.status];
 ---
 <div
   class="airline-card"
@@ -39,10 +46,13 @@ const name = displayName(airline, assignment.flightType);
     {assignment.flightType !== 'any' && (
       <span class="flight-type-tag">{flightTypeLabel(assignment.flightType)}</span>
     )}
+    {variant === 'directory' && (
+      <span class={`verify-label is-${assignment.status}`}><span class="verify-icon" aria-hidden="true">{verify.icon}</span>{verify.text}</span>
+    )}
   </div>
   {assignment.notes && <p class="airline-notes">{assignment.notes}</p>}
   {assignment.status === 'disputed' && (
     <p class="airline-disputed">Terminal for this airline may vary — confirm with the airline before travel.</p>
   )}
-  <SourceLine source={assignment.source} />
+  <SourceLine source={assignment.source} status={assignment.status} />
 </div>

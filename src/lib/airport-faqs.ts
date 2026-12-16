@@ -45,7 +45,7 @@ export function airportFaqs(data: SiteData, airport: Airport): FaqItem[] {
       { q: 'Which terminal does AirAsia use at NAIA?', a: `${terminalsFor(data, airport, 'airasia-philippines')} ${terminalsFor(data, airport, 'airasia-malaysia')}` },
       {
         q: 'Is there a free shuttle between NAIA terminals?',
-        a: `Yes. The free NNIC inter-terminal shuttle ${sentence(fact(shuttle, 'Free NNIC shuttle')).replace(/^Runs/, 'runs')} You need to ${sentence(fact(shuttle, 'Who can ride')).replace(/^Show/, 'show')} Between Terminal 1 and Terminal 2, ${fact(shuttle, 'Terminal 1 ↔ Terminal 2').replace(/^A short ride/, 'it is a short ride')}`,
+        a: `Yes. The free NNIC inter-terminal shuttle ${sentence(fact(shuttle, 'Free NNIC shuttle')).replace(/^Runs/, 'runs')} You need to ${sentence(fact(shuttle, 'Who can ride')).replace(/^Show/, 'show')} How often it runs: ${fact(shuttle, 'How often').replace(/^Not confirmed/, 'not confirmed')} Between Terminal 1 and Terminal 2, ${fact(shuttle, 'Terminal 1 ↔ Terminal 2').replace(/^A short ride/, 'it is a short ride')}`,
       },
       {
         q: 'How long does it take to get from Terminal 1 or 2 to Terminal 3?',
@@ -67,7 +67,7 @@ export function airportFaqs(data: SiteData, airport: Airport): FaqItem[] {
       },
       {
         q: 'How long should I allow for a self-transfer between BKK and DMK?',
-        a: `${shuttle?.advice ? `${shuttle.advice.label}: ${shuttle.advice.text}` : ''} The shuttle journey alone takes ${fact(shuttle, 'Journey Time').replace(/^About/, 'about')} This is our recommendation, not an official figure.`,
+        a: `${shuttle?.advice ? `${shuttle.advice.label}: ${shuttle.advice.text}` : ''} The shuttle journey alone takes ${fact(shuttle, 'Journey Time').replace(/^About/, 'about')} This is our recommendation, in line with AirAsia's own advice; it is not an official airport figure.`,
       },
     ];
   }
@@ -79,7 +79,7 @@ export function airportFaqs(data: SiteData, airport: Airport): FaqItem[] {
   const bkk = data.airportById.get('bkk')!;
   return [
     { q: 'Which terminal at Don Mueang is for international flights?', a: `${t1.name} handles international departures and arrivals; ${t2.name} handles domestic flights.` },
-    { q: 'How do I get between Terminal 1 and Terminal 2?', a: `On foot. ${sentence((t1.summary.transitText ?? '').replace(/^Directly connected to T2/, 'Terminal 1 is directly connected to Terminal 2'))} Allow about ${walk?.minMins}–${walk?.maxMins} minutes for the walk (our estimate).` },
+    { q: 'How do I get between Terminal 1 and Terminal 2?', a: `Walk, or take the free AOT shuttle. Allow about ${walk?.minMins}–${walk?.maxMins} minutes for the walk (our estimate; no official walking time is published). The shuttle ${sentence(fact(walk, 'Free AOT shuttle')).replace(/^(\d)/, 'runs $1')}` },
     { q: 'Where does the free shuttle to Suvarnabhumi leave from?', a: `${fact(shuttle, 'DMK → BKK Pick-up').replace(/^Don Mueang /, 'From ')} It ${fact(shuttle, 'Free AOT Shuttle Bus').replace(/^Runs/, 'runs')} ${fact(shuttle, 'Who Can Ride')}` },
     { q: 'Does Thai AirAsia fly from Don Mueang or Suvarnabhumi?', a: `Both. ${terminalsFor(data, airport, 'thai-airasia')} ${terminalsFor(data, bkk, 'thai-airasia')} Check the airport code on your booking: DMK or BKK.` },
     { q: 'Which terminal does Thai AirAsia X use?', a: terminalsFor(data, airport, 'thai-airasia-x') },

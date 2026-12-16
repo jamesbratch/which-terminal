@@ -1,20 +1,65 @@
 ---
-// Don Mueang guide prose (copied from the pre-Astro page). The shuttle facts are shared with
-// the BKK page (transfer "bkk-dmk-shuttle" in data/airports/bkk.json).
+// Don Mueang guide prose (copied from the pre-Astro page, expanded in Phase 4 from AOT's own pages).
+// The shuttle facts are shared with the BKK page (transfer "bkk-dmk-shuttle" in data/airports/bkk.json);
+// the T1↔T2 facts come from "dmk-t1-t2" in data/airports/dmk.json.
 import { transferById, type SiteData } from '../../lib/data.ts';
 import TransferFacts from '../TransferFacts.astro';
 interface Props { data: SiteData }
 const { data } = Astro.props;
 const shuttle = transferById(data, 'bkk-dmk-shuttle')!;
+const t1t2 = transferById(data, 'dmk-t1-t2')!;
+// Official AOT pages for the prose below (checked 2026-12-15; the guide pages show no date).
+const AOT_ARRIVAL = 'https://donmueang.airportthai.co.th/service/airport-guide/detail/ArrivalProcedure_DMK';
+const AOT_DEPARTURE = 'https://donmueang.airportthai.co.th/service/airport-guide/detail/DepartureProcedure_DMK';
+const AOT_TRANSFER = 'https://donmueang.airportthai.co.th/service/airport-guide/detail/Transfer_Procedure_DMK';
+const AOT_BUS = 'https://donmueang.airportthai.co.th/service/transportation/detail/205';
+const AOT_GRAB = 'https://donmueang.airportthai.co.th/service/transportation/detail/835';
+const AOT_TRANSPORT = 'https://donmueang.airportthai.co.th/service/transportation';
+const AOT_TAXI = 'https://donmueang.airportthai.co.th/service/transportation/detail/211';
+const AIRASIA_DMK = 'https://www.airasia.com/blog/thailand/bangkok/don-mueang-airport-dmk-transport-guide/';
 ---
 <section class="guide-box">
   <h2>DMK Airport &amp; Transfer Logistics</h2>
 
   <h3>Terminal Structure</h3>
-  <p>Don Mueang uses two physically connected passenger terminals within walking distance inside the same building:</p>
+  <p>Don Mueang has two passenger terminals:</p>
   <ul>
     <li><strong>Terminal 1:</strong> All International departures and arrivals.</li>
     <li><strong>Terminal 2:</strong> All Domestic departures and arrivals across Thailand.</li>
+  </ul>
+
+  <h3>Getting Between Terminal 1 and Terminal 2</h3>
+  <p>You can walk between the terminals, or take AOT's free shuttle:</p>
+  <TransferFacts transfer={t1t2} />
+
+  <h3>Arriving at Don Mueang</h3>
+  <p>AOT's <a href={AOT_ARRIVAL} rel="noopener" target="_blank">arrival procedure</a>, in order:</p>
+  <ul>
+    <li><strong>International arrivals:</strong> health and quarantine checkpoint, passport control, baggage claim (carousels 1–6), plant, animal and food and drug checkpoints, then customs (red or green channel).</li>
+    <li><strong>Domestic arrivals:</strong> straight to baggage claim (carousels 9–15).</li>
+  </ul>
+
+  <h3>Departing from Don Mueang</h3>
+  <p>AOT's <a href={AOT_DEPARTURE} rel="noopener" target="_blank">departure procedure</a>: check in (counter, self check-in kiosk or online), then passport control for international flights, then security screening. AOT advises being at the boarding gate at least 45 minutes before the scheduled departure time.</p>
+
+  <h3>Connecting Flights at Don Mueang</h3>
+  <p>AOT publishes a <a href={AOT_TRANSFER} rel="noopener" target="_blank">transfer procedure</a> for connecting passengers. For every route you get off on Level 2, follow the transfer signs, show your travel documents at your airline's transfer counter, have your bags X-rayed, then go up to Level 3 for departures:</p>
+  <ul>
+    <li><strong>Domestic → international:</strong> follow the "C.I.Q Passengers" signs, then "All Gates" and "Departure Gates 1-6, 12-15, 21-26" to the international departure area.</li>
+    <li><strong>Domestic → domestic:</strong> follow the "Transfer to Domestic" signs. AOT notes that <strong>Thai Lion Air passengers must exit the terminal and go through the departure process again</strong>, as there's no airline staff at the transfer point.</li>
+    <li><strong>International → international:</strong> follow the "Transfer to International" signs, then "All Gates".</li>
+    <li><strong>International → domestic:</strong> follow the "Transfer to Domestic" signs, then "All Gates" to the domestic departure area.</li>
+  </ul>
+  <p>AOT's transfer page doesn't say where passport control or customs fit into the international-to-domestic route, so ask your airline what to expect. If your flights are on separate tickets, check with your airlines whether you can use the transfer counter at all.</p>
+
+  <h3>Getting Into Bangkok</h3>
+  <p>From AOT's <a href={AOT_TRANSPORT} rel="noopener" target="_blank">transport pages</a>:</p>
+  <ul>
+    <li><strong>BMTA airport buses (<a href={AOT_BUS} rel="noopener" target="_blank">details</a>):</strong> A1 to Mo Chit 2 (05:45–24:00, every 15 minutes) and A2 to Victory Monument (06:00–23:00, every 15 minutes), THB 30; A3 to Lumpini Park and A4 to Sanam Luang (06:00–23:00, every 30 minutes), THB 50. Pick-up is in front of Terminal 1, Level 1, Gate 6, or in front of the Service Hall building.</li>
+    <li><strong>Grab (<a href={AOT_GRAB} rel="noopener" target="_blank">details</a>):</strong> the service counter is at Terminal 2, Level 1, Gate 14. Fares are set in the app.</li>
+    <li><strong>Metered taxis (<a href={AOT_TAXI} rel="noopener" target="_blank">details</a>):</strong> 24 hours, from Terminal 1, Level 1, Gate 8, or Terminal 2 next to Gate 15 (under the multi-storey car park). A THB 50 airport surcharge is added to the meter, and you pay any expressway tolls.</li>
+    <li><strong>Red Line train:</strong> AOT lists the Red Line suburban train among its transport options, and <a href={AIRASIA_DMK} rel="noopener" target="_blank">AirAsia's transport guide</a> (August 2026) says to follow the airport signs for the pedestrian bridge to Don Mueang railway station, about 8–10 minutes on foot from Terminal 1. That walking time is AirAsia's figure; we haven't found it on an official airport or rail page.</li>
+    <li><strong>Also listed by AOT:</strong> limousines and car rental.</li>
   </ul>
 
   <h3>Free Shuttle Bus to Suvarnabhumi (BKK)</h3>

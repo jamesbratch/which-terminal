@@ -1,7 +1,7 @@
 // scripts/calculator-selftest.ts — table-driven checks of src/lib/calculator.ts against the
 // real data. Run as part of `npm run validate`. Expected totals are derived by hand from the
 // documented defaults (deplane 15, immigration 45, bags 30, same-terminal 10, check-in 45/60)
-// and the transfer planMins; if you change those values, update the expectations here.
+// and the transfer planMins + waitMins; if you change those values, update the expectations here.
 import { buildCalcData, calculate } from '../src/lib/calculator.ts';
 import type { CalcInput, Risk } from '../src/lib/calculator.ts';
 import type { Airline, Airport } from '../src/lib/schema.ts';
@@ -17,7 +17,12 @@ const CASES: Case[] = [
   {
     name: 'BKK Thai Airways intl (MAIN) → DMK Thai AirAsia domestic (T2), bags, 3h: not feasible',
     input: { inbound: { airport: 'bkk', airline: 'thai-airways', type: 'international' }, outbound: { airport: 'dmk', airline: 'thai-airasia', type: 'domestic' }, layoverMins: 180, checkedBags: true },
-    required: 15 + 45 + 30 + (90 + 5) + 45, risk: 'not-feasible', advice: true,
+    required: 15 + 45 + 30 + (120 + 30) + 45, risk: 'not-feasible', advice: true,
+  },
+  {
+    name: 'MNL PAL intl (T1) → PAL domestic (T2), bags, 4h: shuttle ride + waiting allowance',
+    input: { inbound: { airport: 'mnl', airline: 'philippine-airlines', type: 'international' }, outbound: { airport: 'mnl', airline: 'philippine-airlines', type: 'domestic' }, layoverMins: 240, checkedBags: true },
+    required: 15 + 45 + 30 + (30 + 60) + 45, risk: 'high',
   },
   {
     name: 'DMK Nok Air domestic (T2) → Nok Air intl (T1), no bags, 2h',

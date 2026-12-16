@@ -34,6 +34,16 @@ for (const a of airlines) {
   }
 }
 for (const [id, n] of seenIds) if (n > 1) errors.push(`duplicate airline id "${id}" (${n}×)`);
+// Merged codes (e.g. 2P → philippine-airlines) must not come back as separate airlines, and
+// each merged code belongs to one airline only.
+const mergedOwner = new Map<string, string>();
+for (const a of airlines) {
+  for (const code of a.mergedIata ?? []) {
+    if (mergedOwner.has(code)) errors.push(`merged IATA code ${code} is listed on both ${mergedOwner.get(code)} and ${a.id}`);
+    else mergedOwner.set(code, a.id);
+    if (seenIata.has(code)) errors.push(`IATA code ${code} is merged into ${a.id} but airline "${seenIata.get(code)}" still uses it`);
+  }
+}
 const airlineById = new Map(airlines.map((a) => [a.id, a]));
 
 // ---------- airports ----------

@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Calculator from '../components/Calculator.astro';
+import GuideCard from '../components/content/GuideCard.astro';
+import { getPublishedGuides } from '../lib/guides.ts';
 import { SITE, airlinePath, airportPath, displayName, loadData, passengerAssignments, searchText, terminalById } from '../lib/data.ts';
 
 const data = await loadData();
 const mnl = data.airportById.get('mnl')!;
 const bkk = data.airportById.get('bkk')!;
 const dmk = data.airportById.get('dmk')!;
+// Published guides only (the section is hidden if there are none), most recently updated first.
+const guides = (await getPublishedGuides()).sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.data.title.localeCompare(b.data.title));
 
 // Compact global search index (all passenger rows at all airports).
 const index = data.airports.flatMap((airport) =>
@@ -36,14 +40,14 @@ const ld = [
 ];
 ---
 <BaseLayout
-  title="Southeast Asia Airport Terminal Finder"
-  description="Airline terminal listings, transfer logistics, and a self-transfer connection risk calculator for Manila NAIA and Bangkok Suvarnabhumi (BKK) / Don Mueang (DMK)."
+  title="Manila & Bangkok Airport Terminal Finder"
+  description="Which terminal your airline uses at Manila NAIA, Bangkok Suvarnabhumi and Don Mueang, how to change terminals or airports, and how much time to allow."
   path="/"
   jsonLd={ld}
 >
   <header class="hero-header hero-header--home">
-    <h1>Southeast Asia Airport Terminal Finder</h1>
-    <p class="hero-subtext">Airline terminal mappings, transfer logistics, and travel warnings for complex regional transit hubs.</p>
+    <h1>Find your airport terminal and plan your connection with confidence</h1>
+    <p class="hero-subtext">Terminal guides for Manila NAIA, Bangkok Suvarnabhumi and Bangkok Don Mueang: which terminal your airline uses, how to change terminals or airports, and how much time to allow.</p>
 
     <section class="toolbar toolbar--hero">
       <div class="search-field">
@@ -53,7 +57,49 @@ const ld = [
       </div>
     </section>
     <div id="instantCard" class="instant-result-card instant-result-card--home" aria-live="polite"></div>
+    <p class="hero-subtext hero-browse">Or browse <a href="/airlines" class="hero-link">all airlines A–Z</a></p>
   </header>
+
+  <section>
+    <div class="section-title">
+      <h2 class="section-title-text">Airport guides</h2>
+      <span class="section-title-count">{data.airports.length} airports</span>
+    </div>
+
+    <div class="airline-list">
+      <div class="airline-card">
+        <div class="airline-card-top">
+          <span class="airline-name"><span aria-hidden="true">🇵🇭 </span>Manila Ninoy Aquino (NAIA)</span>
+          <span class="iata-code">{mnl.iata}</span>
+        </div>
+        <div class="hub-tags">
+          <span class="terminal-tag t1">{mnl.terminals.length} terminals</span>
+          <span class="terminal-tag tag-board">Departures board (via Avionio)</span>
+        </div>
+        <p class="airline-notes">Terminals 1, 2 and 3, which airline uses each, and the free shuttle between them.</p>
+        <div class="hub-card-actions">
+          <a href={airportPath(mnl)} class="card-btn">Manila NAIA guide →</a>
+        </div>
+      </div>
+
+      <div class="airline-card">
+        <div class="airline-card-top">
+          <span class="airline-name"><span aria-hidden="true">🇹🇭 </span>Bangkok Suvarnabhumi &amp; Don Mueang</span>
+          <span class="iata-code">{bkk.iata} / {dmk.iata}</span>
+        </div>
+        <div class="hub-tags">
+          <span class="terminal-tag t3">2 airports</span>
+          <span class="terminal-tag tag-board">Departures boards (via Avionio)</span>
+        </div>
+        <p class="airline-notes">Two separate airports: which airlines use each, Suvarnabhumi's SAT-1 gates, and the free shuttle between Suvarnabhumi and Don Mueang.</p>
+        <div class="hub-card-actions hub-card-actions--split">
+          <a href={airportPath(bkk)} class="card-btn">Suvarnabhumi (BKK) →</a>
+          <a href={airportPath(dmk)} class="card-btn">Don Mueang (DMK) →</a>
+        </div>
+      </div>
+      {/* Kuala Lumpur (KLIA 1 & 2) card: hidden until KUL has verified data and a hub page. */}
+    </div>
+  </section>
 
   <Calculator
     data={data}
@@ -65,55 +111,31 @@ const ld = [
     ]}
   />
 
-  <section>
-    <div class="section-title">
-      <h2 class="section-title-text">Airport Hub Directories</h2>
-      <span class="section-title-count">{data.airports.length} Hubs</span>
-    </div>
-
-    <div class="airline-list">
-      <div class="airline-card">
-        <div class="airline-card-top">
-          <span class="airline-name">🇵🇭 Manila Ninoy Aquino (NAIA)</span>
-          <span class="iata-code">{mnl.iata}</span>
-        </div>
-        <div class="hub-tags">
-          <span class="terminal-tag t1">{mnl.terminals.length} Terminals Active</span>
-          <span class="terminal-tag tag-board">Departures board (via Avionio)</span>
-        </div>
-        <p class="airline-notes">Departures board (via Avionio), airline terminal directory, and inter-terminal transfer logistics across physically separated runway zones.</p>
-        <div class="hub-card-actions">
-          <a href={airportPath(mnl)} class="card-btn">MNL Directory →</a>
-        </div>
-      </div>
-
-      <div class="airline-card">
-        <div class="airline-card-top">
-          <span class="airline-name">🇹🇭 Bangkok Hubs (BKK &amp; DMK)</span>
-          <span class="iata-code">{bkk.iata} / {dmk.iata}</span>
-        </div>
-        <div class="hub-tags">
-          <span class="terminal-tag t3">2 Airports Split</span>
-          <span class="terminal-tag tag-board">Departures boards (via Avionio)</span>
-        </div>
-        <p class="airline-notes">Departures boards (via Avionio) for Suvarnabhumi &amp; Don Mueang, full-service vs. LCC carrier splits, SAT-1 guides, and airport shuttle transfer timings.</p>
-        <div class="hub-card-actions hub-card-actions--split">
-          <a href={airportPath(bkk)} class="card-btn">BKK Guide →</a>
-          <a href={airportPath(dmk)} class="card-btn">DMK Guide →</a>
-        </div>
-      </div>
-      {/* Kuala Lumpur (KLIA 1 & 2) card: hidden until KUL has verified data and a hub page. */}
-    </div>
-  </section>
-
+  {/* Every statement here is already sourced elsewhere on the site (airport data, the NAIA guide
+      and the self-transfer checklist). No universal minimum connection time is given on purpose. */}
   <section class="guide-box">
-    <h2>Why Terminal Verification Matters in SEA</h2>
-    <p>Unlike Western transit hubs with intra-terminal passenger movers, airports like Manila and Bangkok require exiting security and transferring across busy municipal roads.</p>
+    <h2>How airport connections work</h2>
+    <p>How much time you need depends on your airlines, whether both flights are on one ticket, whether you have checked bags and whether you go through immigration. No single minimum time fits every connection.</p>
     <ul>
-      <li><strong>Physical Isolation:</strong> Getting to the wrong terminal in Manila or Bangkok can delay you 45–60 minutes in ground traffic.</li>
-      <li><strong>Carrier Shifts:</strong> Budget airlines in Southeast Asia frequently shift terminals during schedule updates.</li>
+      <li><strong>One ticket or separate tickets:</strong> on separate tickets (a self-transfer), expect to collect your bags, go through immigration if you arrived on an international flight, and check in again. If both flights are on one booking, ask your airline how the connection works. <a href="/guides/self-transfer-checklist">Self-transfer checklist</a></li>
+      <li><strong>Changing terminal in Manila:</strong> NAIA Terminals 1, 2 and 3 are separate buildings, so you move between them by road, on the free NNIC inter-terminal shuttle or by Grab or taxi. <a href="/guides/naia-terminal-transfers">Changing terminals at NAIA</a></li>
+      <li><strong>SAT-1 at Suvarnabhumi:</strong> every flight checks in at the Main Terminal. Flights from S-gates (S101–S128) leave from the SAT-1 Concourse, which you reach by train after security. <a href={airportPath(bkk)}>Suvarnabhumi guide</a></li>
+      <li><strong>Don Mueang:</strong> Terminal 1 handles international flights and Terminal 2 domestic flights. <a href={airportPath(dmk)}>Don Mueang guide</a></li>
+      <li><strong>Changing airport in Bangkok:</strong> Suvarnabhumi (BKK) and Don Mueang (DMK) are separate airports. Airports of Thailand runs a free shuttle bus between them for passengers with an onward flight from the other airport. <a href="/guides/bkk-dmk-self-transfer">Suvarnabhumi to Don Mueang transfer guide</a></li>
+      <li><strong>Terminals change:</strong> airlines sometimes move terminal. At NAIA, for example, AirAsia moved its international flights to Terminal 1 from 29 March 2026. Check the terminal on your booking or with your airline before you travel.</li>
     </ul>
+    <p>The <a href="/tools/self-transfer-calculator">self-transfer calculator</a> estimates the time a connection needs for your airlines. It's an estimate, not a guarantee.</p>
   </section>
+
+  {guides.length > 0 && (
+    <section>
+      <div class="section-title">
+        <h2 class="section-title-text">Transfer guides</h2>
+        <span class="section-title-count">{guides.length} guides</span>
+      </div>
+      <div class="airline-list">{guides.map((g) => <GuideCard guide={g} />)}</div>
+    </section>
+  )}
 
   <script type="application/json" id="globalSearchIndex" set:html={JSON.stringify(index).replace(/</g, '\\u003c')} />
   <script>

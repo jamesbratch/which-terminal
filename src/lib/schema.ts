@@ -55,6 +55,10 @@ export const airlineSchema = z
       .strict()
       .nullable(),
     aliases: z.array(z.string()),
+    // IATA codes of airlines merged into this one (e.g. PAL Express "2P" → Philippine Airlines).
+    // The weekly NAIA audit treats live-list entries with these codes as this airline, so it never
+    // re-adds them as separate airlines. validate-data fails if any airline still uses one.
+    mergedIata: z.array(z.string().regex(/^[A-Z0-9]{2}$/)).optional(),
     // Optional airline group (e.g. "AirAsia"): calculator dropdowns keep a family together.
     family: z.string().optional(),
     // Airline pages are noindex (and out of the sitemap) unless this is true.
@@ -94,7 +98,11 @@ export const transferSchema = z
     summary: z.string(), // one-sentence human text shown on cards/guides
     minMins: z.number().int().nonnegative().optional(),
     maxMins: z.number().int().nonnegative().optional(),
-    planMins: z.number().int().positive(), // value the calculator uses (upper end of the range)
+    planMins: z.number().int().positive(), // value the calculator uses for the journey itself (upper end of the range)
+    // Planning allowance for waiting for a scheduled/shuttle vehicle, kept separate from the journey
+    // time so pages and the calculator can show both. waitNote says where the figure comes from.
+    waitMins: z.number().int().nonnegative().optional(),
+    waitNote: z.string().optional(),
     facts: z.array(z.object({ label: z.string(), text: z.string() }).strict()).default([]),
     advice: z
       .object({ label: z.string(), text: z.string(), source: sourceSchema })
@@ -166,7 +174,10 @@ export const airportSchema = z
 export const guideSchema = z
   .object({
     title: z.string().min(1),
-    description: z.string().min(50).max(170),
+    // Optional shorter <title> for search results (the H1 keeps `title`). Max 44 characters so the
+    // full "{seoTitle} — WhichTerminal" stays within about 60 characters.
+    seoTitle: z.string().min(1).max(44).optional(),
+    description: z.string().min(50).max(160),
     slug: z.string().regex(SLUG), // must match the file name (checked by npm run validate)
     airports: z.array(z.enum(['mnl', 'bkk', 'dmk'])).min(1),
     published: z.string().regex(ISO_DATE),

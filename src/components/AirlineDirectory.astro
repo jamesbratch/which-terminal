@@ -8,6 +8,9 @@ import AirlineCard from './AirlineCard.astro';
 interface Props { airport: Airport; data: SiteData; pillLabels?: Record<string, string> }
 const { airport, data, pillLabels = {} } = Astro.props;
 const rows = passengerAssignments(data, airport);
+// Verification summary, counted from each row's `status` (the same value the card labels use).
+const confirmedCount = rows.filter(({ assignment }) => assignment.status === 'confirmed').length;
+const hasDisputed = rows.some(({ assignment }) => assignment.status === 'disputed');
 ---
 <section class="directory-section">
   <div class="directory-header">
@@ -20,6 +23,15 @@ const rows = passengerAssignments(data, airport);
       {airport.terminals.map((t) => (
         <button type="button" class="filter-pill" data-filter={t.id} data-filter-name={t.name} aria-pressed="false">{pillLabels[t.id] ?? t.name}</button>
       ))}
+    </div>
+    <div class="directory-verify">
+      <p class="verify-count">{confirmedCount} of {rows.length} airline listings confirmed</p>
+      <p class="verify-key">
+        <span class="verify-label is-confirmed"><span class="verify-icon" aria-hidden="true">✓</span>Confirmed</span>: the source shown supports this airline's terminal. It isn't a guarantee that every flight uses that terminal.{' '}
+        <span class="verify-label is-unverified"><span class="verify-icon" aria-hidden="true">○</span>Not yet verified</span>: we haven't confirmed this listing yet; any source shown covers only part of it.{' '}
+        {hasDisputed && (<><span class="verify-label is-disputed"><span class="verify-icon" aria-hidden="true">!</span>Conflicting reports</span>: sources disagree.{' '}</>)}
+        Always check with your airline before you travel.
+      </p>
     </div>
   </div>
   <div id="airlineList" class="airline-list">

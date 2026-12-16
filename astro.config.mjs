@@ -18,6 +18,9 @@ const airlines = JSON.parse(readFileSync(new URL('./data/airlines.json', import.
 const guides = guideFrontMatter(new URL('./src/content/guides/', import.meta.url));
 const draftGuidePaths = new Set(guides.filter((g) => g.draft).map((g) => `/guides/${g.slug}`));
 const hasPublishedGuides = guides.some((g) => !g.draft);
+// <lastmod> only where a real content date is tracked: each guide's front-matter "updated" date.
+// Other pages get none (a build date would be inaccurate, and Google ignores unreliable lastmod).
+const guideUpdated = new Map(guides.filter((g) => g.updated).map((g) => [`/guides/${g.slug}`, g.updated]));
 const indexableAirlinePaths = new Set(
   airlines.filter((a) => a.indexable && a.type === 'passenger').map((a) => `/airline/${a.id}`)
 );
@@ -37,7 +40,7 @@ function serviceWorker() {
         }
         const cacheName = `wt-${sha.slice(0, 8)}-${Date.now().toString(36)}`;
         const hashed = readdirSync(join(out, '_astro')).filter((f) => /\.(css|js)$/.test(f)).sort().map((f) => `/_astro/${f}`);
-        const precache = ['/', '/site.webmanifest', '/assets/logo.png', '/assets/favicon.png', ...hashed];
+        const precache = ['/', '/site.webmanifest', '/assets/logo.webp', '/assets/logo.png', '/assets/favicon.png', ...hashed];
         const template = readFileSync(new URL('./src/sw/sw-template.js', import.meta.url), 'utf8');
         const sw = template
           .replace("'__CACHE_NAME__'", JSON.stringify(cacheName))
@@ -67,6 +70,11 @@ export default defineConfig({
         if (path === '/guides') return hasPublishedGuides;
         if (draftGuidePaths.has(path)) return false;
         return true;
+      },
+      serialize: (item) => {
+        const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
+        const updated = guideUpdated.get(path);
+        return updated ? { ...item, lastmod: updated } : item;
       },
     }),
   ],

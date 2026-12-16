@@ -18,8 +18,8 @@ export interface AirportCopy {
 
 export const AIRPORT_COPY: Record<'mnl' | 'bkk' | 'dmk', AirportCopy> = {
   mnl: {
-    title: 'Manila NAIA Terminal Guide & Airline Directory',
-    description: 'Instant airline terminal mappings for Manila Ninoy Aquino International Airport (NAIA). Check PAL, Cebu Pacific, AirAsia, and international terminals.',
+    title: 'Manila NAIA (MNL) Terminal Guide',
+    description: 'Which terminal your airline uses at Manila NAIA, how to get between Terminals 1, 2 and 3, and how to plan a connection, including on separate tickets.',
     h1: 'Manila NAIA Terminal Guide',
     subtext: 'Terminal directory, departures board (via Avionio), and inter-terminal connection tools for Ninoy Aquino International Airport (MNL).',
     featureTags: ['🔍 Airline Lookup', '⚡ Self-Transfer Calculator', '📡 Departures board (via Avionio)', '🚌 Transit Logistics'],
@@ -30,8 +30,8 @@ export const AIRPORT_COPY: Record<'mnl' | 'bkk' | 'dmk', AirportCopy> = {
     footerNote: 'Terminal data sourced from New NAIA Infra Corp (NNIC).',
   },
   bkk: {
-    title: 'Bangkok Suvarnabhumi Airport (BKK) Terminal Finder',
-    description: 'Terminal and concourse guide for Bangkok Suvarnabhumi Airport (BKK). Check Main Terminal vs SAT-1 Satellite Terminal gate mappings instantly.',
+    title: 'Bangkok Suvarnabhumi (BKK) Terminal Guide',
+    description: "Which airlines use Suvarnabhumi's Main Terminal and SAT-1, how to reach the SAT-1 gates, and how to transfer to Don Mueang on the free shuttle.",
     h1: 'Bangkok Suvarnabhumi Terminal Guide',
     subtext: 'Terminal directory, departures board (via Avionio), and APM satellite connection tools for Suvarnabhumi Airport (BKK).',
     featureTags: ['🔍 Airline Lookup', '⚡ Self-Transfer Calculator', '📡 Departures board (via Avionio)', '🚆 APM Train Transit'],
@@ -41,11 +41,11 @@ export const AIRPORT_COPY: Record<'mnl' | 'bkk' | 'dmk', AirportCopy> = {
     boardName: 'Bangkok Suvarnabhumi',
   },
   dmk: {
-    title: 'Don Mueang Airport (DMK) Terminal Finder',
-    description: 'Terminal directory for Bangkok Don Mueang Airport (DMK). Find AirAsia, Nok Air, Thai Lion Air, and regional budget carrier terminals instantly.',
+    title: 'Bangkok Don Mueang (DMK) Terminal Guide',
+    description: "Don Mueang's international Terminal 1 and domestic Terminal 2: which airlines use each, moving between them, and the free shuttle to Suvarnabhumi.",
     h1: 'Bangkok Don Mueang Terminal Guide',
     subtext: 'Terminal directory, departures board (via Avionio), and inter-terminal connection tools for Don Mueang Airport (DMK).',
-    featureTags: ['🔍 Airline Lookup', '⚡ Self-Transfer Calculator', '📡 Departures board (via Avionio)', '🚶 T1 ↔ T2 Walkway'],
+    featureTags: ['🔍 Airline Lookup', '⚡ Self-Transfer Calculator', '📡 Departures board (via Avionio)', '🚶 T1 ↔ T2 Walk & Shuttle'],
     searchPlaceholder: 'Search airline or flight code (e.g. AirAsia, FD, Nok Air)...',
     calcIntro: 'Select your connecting airlines (at Don Mueang or Suvarnabhumi) and layover window to estimate your connection risk.',
     calcAirports: ['dmk', 'bkk'],

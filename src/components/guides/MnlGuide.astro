@@ -8,16 +8,41 @@ interface Props { data: SiteData }
 const { data } = Astro.props;
 const t12 = transferById(data, 'mnl-t1-t2')!;
 const t3 = transferById(data, 'mnl-t1-t2-to-t3')!;
+// Official sources for the prose below (all checked 2026-12-15; see docs/DATA-QUESTIONS.md).
+const NNIC_AIRLINES = 'https://newnaia.com.ph/flights/airline-information';
+const NNIC_T4 = 'https://newnaia.com.ph/about-us/news/naias-oldest-terminal-to-undergo-safety-upgrades-renovation';
+const CEB_CLARK = 'https://help.cebupacificair.com/article/transfer-of-cebgo-dg-and-air-swift-t-220100';
+const SUNLIGHT_CLARK = 'https://www.sunlightair.ph/announcements/sunlight-air-moves-manila-operations-to-clark';
+const NNIC_FAQ = 'https://newnaia.com.ph/passenger-guide#faqs';
+const PAL_GUIDE = 'https://www.philippineairlines.com/content/dam/palportal/migration/files/beforeyoufly/attheairport/connectingflights/transfer-guide_as-of-19aug24.pdf';
+const AIRASIA_NEWS = 'https://newsroom.airasia.com/stories/2026/3/28/airasia-philippines-is-all-set-for-its-international-operations-transfer-to-naia-t1-in-time-for-the-holy-week-travel-peak';
 ---
 <section class="guide-box">
   <h2>NAIA Transfer Logistics</h2>
 
-  <h3>PAL &amp; AirAsia Terminal Split</h3>
-  <p>International flights for both Philippine Airlines and AirAsia depart from <strong>Terminal 1</strong>. All domestic flights for both carriers depart from <strong>Terminal 2</strong>.</p>
+  <h3>Terminals in Use (and the Former Terminal 4)</h3>
+  <p>NAIA has three passenger terminals in use: <strong>Terminals 1, 2 and 3</strong>. The airport operator's <a href={NNIC_AIRLINES} rel="noopener" target="_blank">airline list</a> (checked 15 December 2026) places every airline in one of those three.</p>
+  <p><strong>Terminal 4 is not an active passenger terminal.</strong> NNIC <a href={NNIC_T4} rel="noopener" target="_blank">closed it for renovation on 6 November 2024</a>, and its airlines (AirSWIFT, Sunlight Air and Cebgo) moved to Terminal 2 at the time. Those turboprop flights have since left NAIA for Clark International Airport, from 29 March 2026 (<a href={CEB_CLARK} rel="noopener" target="_blank">Cebu Pacific</a>, <a href={SUNLIGHT_CLARK} rel="noopener" target="_blank">Sunlight Air</a>). No airline in our directory uses Terminal 4. If an old booking, website or map mentions it, check your terminal with your airline.</p>
 
-  <h3>Inter-Terminal Transit Times</h3>
-  <p>Terminals 1, 2, and 3 are separated by active runway grounds, so every transfer between them is by road:</p>
-  <TransferFacts transfer={t12} asSummary />
+  <h3>PAL &amp; AirAsia Terminal Split</h3>
+  <p>Philippine Airlines and AirAsia Philippines both split their flights between two terminals:</p>
+  <ul>
+    <li><strong>Terminal 1:</strong> international flights for both airlines. AirAsia moved its international flights here from Terminal 3 on 29 March 2026.</li>
+    <li><strong>Terminal 2:</strong> domestic flights for both airlines.</li>
+  </ul>
+  <p class="transfer-sources">Sources: <a href={PAL_GUIDE} rel="noopener" target="_blank">PAL NAIA Transfer Guide (19 August 2024)</a>, <a href={AIRASIA_NEWS} rel="noopener" target="_blank">AirAsia Newsroom (28 March 2026)</a>. Checked 15 December 2026.</p>
+
+  <h3>PAL International ↔ Domestic on One Booking</h3>
+  <p>PAL's own <a href={PAL_GUIDE} rel="noopener" target="_blank">NAIA transfer guide</a> (version 7, dated 19 August 2024, the latest we found) sets out these steps for PAL-to-PAL connections:</p>
+  <ul>
+    <li><strong>Terminal 1 international → Terminal 2 domestic:</strong> complete eTravel before arrival, go through immigration, collect your bags, clear customs, drop your bags at PAL's Domestic Transfer Desk, then take the PAL bus from outside Terminal 1 baggage claim to Terminal 2 and go through security there.</li>
+    <li><strong>Terminal 2 domestic → Terminal 1 international:</strong> go through security screening at Terminal 2, wait in the transfer holding area for the PAL bus to Terminal 1 (Gate 4, North Wing), then go through immigration and security at Terminal 1.</li>
+  </ul>
+  <p>The guide has extra steps for flights to Australia, the US and Canada, and tells you to use the transfer desk if you have no onward boarding pass or have missed your connection. NNIC's FAQ also tells PAL connecting passengers to <a href={NNIC_FAQ} rel="noopener" target="_blank">check with PAL about its shuttle bus</a>. Procedures change, so confirm with PAL before you fly. These steps don't apply to separate tickets or other airlines; we haven't found an official AirAsia transfer procedure.</p>
+
+  <h3>Getting Between Terminals</h3>
+  <p>Terminals 1, 2, and 3 are separated by active runway grounds, so every transfer between them is by road. The free NNIC inter-terminal shuttle is for passengers with connecting flights:</p>
+  <TransferFacts transfer={t12} />
   <TransferFacts transfer={t3} asSummary />
 
   <h3>Terminal 3 to Terminal 2 by Grab</h3>

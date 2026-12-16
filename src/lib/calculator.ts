@@ -27,7 +27,7 @@ export interface CalcData {
   airlines: Record<string, { name: string; iata: string | null; checkInClose?: Partial<Record<TripType, number>> }>;
   /** [airportId, airlineId, flightType, terminalId] */
   assignments: [string, string, FlightType, string][];
-  transfers: { id: string; label: string; summary: string; planMins: number; between: [string, string][]; advice?: string }[];
+  transfers: { id: string; label: string; summary: string; planMins: number; waitMins?: number; waitNote?: string; between: [string, string][]; advice?: string }[];
 }
 
 export interface CalcInput {
@@ -37,7 +37,7 @@ export interface CalcInput {
   checkedBags: boolean;
 }
 
-export interface Step { key: 'deplane' | 'immigration' | 'baggage' | 'transfer' | 'checkin'; label: string; mins: number; detail?: string }
+export interface Step { key: 'deplane' | 'immigration' | 'baggage' | 'transfer' | 'wait' | 'checkin'; label: string; mins: number; detail?: string }
 
 export type Risk = 'not-feasible' | 'high' | 'moderate' | 'low';
 
@@ -83,6 +83,7 @@ export function buildCalcData(airlines: Airline[], airports: Airport[]): CalcDat
       if (!pairs.length) continue;
       data.transfers.push({
         id: tr.id, label: tr.label, summary: tr.summary, planMins: tr.planMins, between: pairs,
+        ...(tr.waitMins ? { waitMins: tr.waitMins, ...(tr.waitNote ? { waitNote: tr.waitNote } : {}) } : {}),
         ...(tr.advice ? { advice: `${tr.advice.label}: ${tr.advice.text}` } : {}),
       });
     }
@@ -115,7 +116,7 @@ export function transferPath(data: CalcData, from: string, to: string): { mins: 
     open.delete(node);
     if (node === to) break;
     for (const e of edges.get(node) ?? []) {
-      const nd = best + e.tr.planMins;
+      const nd = best + e.tr.planMins + (e.tr.waitMins ?? 0);
       if (nd < (dist.get(e.to) ?? Infinity)) { dist.set(e.to, nd); prev.set(e.to, { node, tr: e.tr }); open.add(e.to); }
     }
   }
@@ -164,7 +165,13 @@ export function calculate(data: CalcData, input: CalcInput): CalcResult {
   } else {
     const path = transferPath(data, fromRef, toRef);
     if (!path) return { ok: false, error: `We have no transfer route recorded from ${inAp.iata} ${inName} to ${outAp.iata} ${outName}.` };
-    steps.push({ key: 'transfer', label: `Transfer ${where(inAp, inName)} → ${where(outAp, outName)}`, mins: path.mins, detail: path.legs.map((l) => l.label).join(' + ') });
+    // Journey time and waiting allowance are separate steps, so the result shows both.
+    const waitMins = path.legs.reduce((n, l) => n + (l.waitMins ?? 0), 0);
+    steps.push({ key: 'transfer', label: `Transfer ${where(inAp, inName)} → ${where(outAp, outName)}`, mins: path.mins - waitMins, detail: path.legs.map((l) => l.label).join(' + ') });
+    if (waitMins > 0) {
+      const notes = path.legs.filter((l) => l.waitMins && l.waitNote).map((l) => l.waitNote!);
+      steps.push({ key: 'wait', label: 'Waiting for the shuttle (planning allowance)', mins: waitMins, ...(notes.length ? { detail: notes.join(' ') } : {}) });
+    }
   }
 
   const close = outAl.checkInClose?.[input.outbound.type] ?? outAp.defaults.checkInClose[input.outbound.type];

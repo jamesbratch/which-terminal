@@ -15,8 +15,10 @@ interface Props {
   scopes?: CalcScope[];
   intro: string;
   variant?: 'home' | 'default';
+  /** Section heading. The tool page passes its own, so it doesn't repeat the page's H1. */
+  heading?: string;
 }
-const { data, scopes, intro, variant = 'default' } = Astro.props;
+const { data, scopes, intro, variant = 'default', heading = 'Self-Transfer Risk Calculator' } = Astro.props;
 const scopeAirportIds = scopes ? [...new Set(scopes.flatMap((s) => s.airports))] : (Astro.props.airports ?? []).map((a) => a.id);
 const airports = data.airports.filter((a) => scopeAirportIds.includes(a.id));
 const calcData = buildCalcData(data.airlines, airports);
@@ -43,14 +45,14 @@ const visibleGroups = groups.filter((g) => initialAirports.includes(g.id));
 ---
 <section class:list={['calculator-container', { 'calculator-container--home': variant === 'home' }]} aria-labelledby={`${uid}-h`}>
   <div class="calc-intro">
-    <h2 id={`${uid}-h`}>⚡ Self-Transfer Risk Calculator</h2>
+    <h2 id={`${uid}-h`}><span aria-hidden="true">⚡ </span>{heading}</h2>
     <p>{intro}</p>
   </div>
 
   <form class="calc-form" data-calculator data-calc-json={`${uid}-data`} data-scopes={scopes ? JSON.stringify(scopes) : undefined} novalidate>
     {scopes && (
       <div>
-        <label class="calc-label" for={`${uid}-scope`}>AIRPORT HUB</label>
+        <label class="calc-label" for={`${uid}-scope`}>Airport hub</label>
         <select class="calc-input" id={`${uid}-scope`} data-role="scope">
           {scopes.map((s) => <option value={s.id}>{s.label}</option>)}
         </select>
@@ -60,7 +62,7 @@ const visibleGroups = groups.filter((g) => initialAirports.includes(g.id));
     {(['in', 'out'] as const).map((dir) => (
       <div class="calc-grid-2">
         <div>
-          <label class="calc-label" for={`${uid}-${dir}-airline`}>{dir === 'in' ? 'INCOMING AIRLINE' : 'OUTGOING AIRLINE'}</label>
+          <label class="calc-label" for={`${uid}-${dir}-airline`}>{dir === 'in' ? 'Incoming airline' : 'Outgoing airline'}</label>
           <select class="calc-input" id={`${uid}-${dir}-airline`} data-role={`${dir}-airline`} required>
             <option value="">-- Select airline --</option>
             {visibleGroups.length > 1
@@ -69,7 +71,7 @@ const visibleGroups = groups.filter((g) => initialAirports.includes(g.id));
           </select>
         </div>
         <div>
-          <label class="calc-label" for={`${uid}-${dir}-type`}>{dir === 'in' ? 'INCOMING FLIGHT' : 'OUTGOING FLIGHT'}</label>
+          <label class="calc-label" for={`${uid}-${dir}-type`}>{dir === 'in' ? 'Incoming flight' : 'Outgoing flight'}</label>
           <select class="calc-input" id={`${uid}-${dir}-type`} data-role={`${dir}-type`}>
             <option value="international">International</option>
             <option value="domestic">Domestic</option>
@@ -80,11 +82,11 @@ const visibleGroups = groups.filter((g) => initialAirports.includes(g.id));
 
     <div class="calc-grid-2">
       <div>
-        <label class="calc-label" for={`${uid}-hours`}>LAYOVER HOURS</label>
+        <label class="calc-label" for={`${uid}-hours`}>Layover hours</label>
         <input class="calc-input" type="number" id={`${uid}-hours`} data-role="hours" min="0" max="48" value="2" inputmode="numeric">
       </div>
       <div>
-        <label class="calc-label" for={`${uid}-mins`}>MINUTES</label>
+        <label class="calc-label" for={`${uid}-mins`}>Minutes</label>
         <input class="calc-input" type="number" id={`${uid}-mins`} data-role="mins" min="0" max="59" value="30" inputmode="numeric">
       </div>
     </div>

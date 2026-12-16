@@ -20,7 +20,7 @@
         "tagTone": "info",
         "role": "International Departures & Arrivals",
         "transitLabel": "Transit Note",
-        "transitText": "Directly connected to T2 via an internal covered walkway.",
+        "transitText": "A short walk to T2 (our estimate: 3–5 minutes). AOT also runs a free shuttle between Gate 3 (T1) and Gate 14 (T2).",
         "highlight": "Main hub for AirAsia Int'l, Thai Lion Air Int'l & regional LCCs."
       }
     },
@@ -50,11 +50,20 @@
       ],
       "mode": "walk",
       "label": "Terminal 1 ↔ Terminal 2",
-      "summary": "3–5 min indoor walk from T1.",
+      "summary": "3–5 min walk from T1 (our estimate). AOT also runs a free shuttle between the terminals, 06:00–22:00, every 20 minutes.",
       "minMins": 3,
       "maxMins": 5,
       "planMins": 5,
-      "facts": [],
+      "facts": [
+        {
+          "label": "Walking",
+          "text": "About 3–5 minutes (our estimate; no official walking time is published)."
+        },
+        {
+          "label": "Free AOT shuttle",
+          "text": "06:00–22:00, every 20 minutes (every 15 minutes at 07:15–07:45 and 17:00–17:45). Stops at Gate 3 (Terminal 1, Level 1) and Gate 14 (Terminal 2, Level 1)."
+        }
+      ],
       "sources": [
         {
           "url": "",
@@ -62,6 +71,14 @@
           "checkedOn": null,
           "checkedBy": null,
           "note": "Editorial estimate (kept as-is by the site owner, 2026-12-02); no source recorded."
+        },
+        {
+          "url": "https://donmueang.airportthai.co.th/service/transportation/detail/1092",
+          "title": "Don Mueang Airport (AOT): Airport Shuttle Bus (DMK)",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "\"Transfer service within Don Mueang Airport from 06.00 – 22.00 hrs. every 20 minutes. Peak hours are 07.15-07.45 hrs. and 17.00-17.45 hrs. every 15 minutes.\" Stops Gate 3 (T1 Floor 1) and Gate 14 (T2 Floor 1). Supports the shuttle only, not the walking time."
         }
       ],
       "status": "unverified"
@@ -95,12 +112,14 @@
       "exceptions": [],
       "notes": "Main domestic low-cost hub across Thailand.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://www.airasia.com/blog/thailand/bangkok/don-mueang-airport-guide/",
+        "title": "AirAsia: Don Mueang airport guide",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AirAsia's DMK guide (updated 4 Aug 2026) lists Thai AirAsia at Terminal 1 for international routes and Terminal 2 for flights within Thailand. Matches AOT (https://donmueang.airportthai.co.th/about-us): AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights."
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "nok-air",
@@ -111,10 +130,12 @@
       "exceptions": [],
       "notes": "Domestic routes across Thailand.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 2."
       },
       "status": "unverified"
     },
@@ -127,10 +148,12 @@
       "exceptions": [],
       "notes": "Domestic mainline routes.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 2."
       },
       "status": "unverified"
     },
@@ -161,12 +184,14 @@
       "exceptions": [],
       "notes": "Regional international routes.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://www.airasia.com/blog/thailand/bangkok/don-mueang-airport-guide/",
+        "title": "AirAsia: Don Mueang airport guide",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AirAsia's DMK guide (updated 4 Aug 2026) lists Thai AirAsia at Terminal 1 for international routes and Terminal 2 for flights within Thailand. Matches AOT (https://donmueang.airportthai.co.th/about-us): AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights."
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "thai-airasia-x",
@@ -195,10 +220,12 @@
       "exceptions": [],
       "notes": "Regional international flights (China, India).",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -211,10 +238,12 @@
       "exceptions": [],
       "notes": "International Asian destinations.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 1."
       },
       "status": "unverified"
     },
@@ -227,10 +256,12 @@
       "exceptions": [],
       "notes": "Kuala Lumpur & Penang.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -261,10 +292,12 @@
       "exceptions": [],
       "notes": "Jakarta Soekarno-Hatta & Bali.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -277,10 +310,12 @@
       "exceptions": [],
       "notes": "Kuala Lumpur hub.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -293,10 +328,12 @@
       "exceptions": [],
       "notes": "Jakarta Soekarno-Hatta.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -309,10 +346,12 @@
       "exceptions": [],
       "notes": "Manila, Cebu, and Davao connections.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 1."
       },
       "status": "unverified"
     },
@@ -325,10 +364,12 @@
       "exceptions": [],
       "notes": "Dubai international connections.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 1."
       },
       "status": "unverified"
     },
@@ -341,10 +382,12 @@
       "exceptions": [],
       "notes": "Indonesia low-cost.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 1."
       },
       "status": "unverified"
     },
@@ -357,10 +400,12 @@
       "exceptions": [],
       "notes": "Yangon & Mandalay.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang. AirAsia's DMK guide (updated 4 Aug 2026) also lists this airline at Terminal 1."
       },
       "status": "unverified"
     },
@@ -373,10 +418,12 @@
       "exceptions": [],
       "notes": "Shanghai, Xiamen & Xi'an.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -389,10 +436,12 @@
       "exceptions": [],
       "notes": "Guangzhou low-cost routes.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     },
@@ -405,10 +454,12 @@
       "exceptions": [],
       "notes": "Macau direct flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://donmueang.airportthai.co.th/about-us",
+        "title": "Don Mueang Airport (AOT): About Us",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "AOT says Terminal 1 is used for international flights and Terminal 2 for domestic flights. This confirms which terminal this flight type uses; it does not confirm that the airline currently flies to Don Mueang."
       },
       "status": "unverified"
     }

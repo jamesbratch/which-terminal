@@ -1,12 +1,15 @@
 ---
 // "Last checked {date} · Source" — rendered ONLY when the source has both a URL and a date.
-import type { Source } from '../lib/schema.ts';
+// Only a "confirmed" row says "Last checked". Any other status means the source supports only
+// part of the row (e.g. the route but not the terminal), so the wording says so.
+import type { Source, Assignment } from '../lib/schema.ts';
 import { formatDate, isShownSource } from '../lib/data.ts';
-interface Props { source: Source }
-const { source } = Astro.props;
+interface Props { source: Source; status?: Assignment['status'] }
+const { source, status = 'confirmed' } = Astro.props;
+const lead = status === 'confirmed' ? 'Last checked' : 'Partial source, checked';
 ---
 {isShownSource(source) && (
   <p class="airline-source">
-    Last checked {formatDate(source.checkedOn!)} · <a href={source.url} rel="noopener nofollow" target="_blank">Source</a>
+    {lead} {formatDate(source.checkedOn!)} · <a href={source.url} rel="noopener" target="_blank">Source</a>
   </p>
 )}

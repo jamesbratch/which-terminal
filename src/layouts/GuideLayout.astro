@@ -35,7 +35,7 @@ const faqLd = guide.faqs.length
   : null;
 ---
 <BaseLayout
-  title={guide.title}
+  title={guide.seoTitle ?? guide.title}
   description={guide.description}
   path={path}
   noindex={guide.draft}
@@ -76,7 +76,7 @@ const faqLd = guide.faqs.length
   <section class="guide-box guide-sources" aria-labelledby="sources-h">
     <h2 id="sources-h">Sources</h2>
     <ol>
-      {guide.sources.map((s) => <li><a href={s.url} rel="noopener nofollow" target="_blank">{s.title}</a></li>)}
+      {guide.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}
     </ol>
     <p>Terminal and transfer figures shown in the boxes above come from our airport data, which lists its own sources and check dates on each airport page.</p>
   </section>

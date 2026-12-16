@@ -9,7 +9,7 @@ const t = (id: string) => transferById(data, id)!;
 const path = '/tools/self-transfer-calculator';
 ---
 <BaseLayout
-  title="Self-Transfer Risk Calculator for Manila and Bangkok"
+  title="Self-Transfer Risk Calculator: MNL and BKK"
   description="Estimate whether a self-transfer connection works at Manila NAIA, Bangkok Suvarnabhumi or Don Mueang, including BKK↔DMK, with a step-by-step timeline."
   path={path}
   breadcrumbs={[{ name: 'Self-Transfer Risk Calculator', path }]}
@@ -22,6 +22,7 @@ const path = '/tools/self-transfer-calculator';
   <Calculator
     data={data}
     variant="home"
+    heading="Estimate your connection"
     intro="Choose the airport hub, your two airlines and flight types, and your layover window."
     scopes={[
       { id: 'mnl', label: '🇵🇭 Manila Ninoy Aquino (NAIA)', airports: ['mnl'] },
@@ -36,7 +37,8 @@ const path = '/tools/self-transfer-calculator';
       <li><strong>Deplane:</strong> {d.deplaneMins} minutes ({d.deplaneNote?.replace(/\.$/, '').toLowerCase()}).</li>
       <li><strong>Arrival immigration:</strong> {d.arrivalImmigrationMins} minutes, only if your incoming flight is international.</li>
       <li><strong>Baggage reclaim:</strong> {d.baggageMins} minutes, only if you have checked bags.</li>
-      <li><strong>Transfer:</strong> {d.sameTerminalTransferMins} minutes within one terminal; otherwise the upper end of each route's range, e.g. {t('mnl-t1-t2').planMins} min for NAIA T1↔T2, {t('mnl-t1-t2-to-t3').planMins} min for T1/T2↔T3, {t('bkk-main-sat1').planMins} min for Suvarnabhumi's SAT-1 and {t('bkk-dmk-shuttle').planMins} min for the BKK↔DMK shuttle (trip plus waiting).</li>
+      <li><strong>Transfer:</strong> {d.sameTerminalTransferMins} minutes within one terminal; otherwise the upper end of each route's range, e.g. {t('mnl-t1-t2').planMins} min for NAIA T1↔T2, {t('mnl-t1-t2-to-t3').planMins} min for T1/T2↔T3, {t('bkk-main-sat1').planMins} min for Suvarnabhumi's SAT-1 and {t('bkk-dmk-shuttle').planMins} min for the BKK↔DMK shuttle journey.</li>
+      <li><strong>Waiting for a shuttle:</strong> added as its own step: {t('mnl-t1-t2').waitMins} min for the NAIA inter-terminal shuttle (its frequency isn't confirmed, so we plan for the longest reported gap) and {t('bkk-dmk-shuttle').waitMins} min for the BKK↔DMK shuttle (AOT says every 30 minutes). Neither publishes a timetable, so these are planning allowances, not timetables.</li>
       <li><strong>Check-in close:</strong> {d.checkInClose.domestic} minutes before domestic and {d.checkInClose.international} minutes before international departures, unless we have a published deadline for that airline.</li>
     </ul>
     <p>What's left is your buffer. Under 20 minutes is high risk, 20–49 minutes moderate, 50+ minutes low; if the buffer is negative the connection is not feasible. Security and emigration happen after check-in, so they're covered by the check-in deadline.</p>

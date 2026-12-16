@@ -1,6 +1,7 @@
 ---
 import type { Airport } from '../lib/schema.ts';
 import { transferById, type SiteData } from '../lib/data.ts';
+import { splitEmoji } from '../lib/emoji.ts';
 interface Props { airport: Airport; data: SiteData }
 const { airport, data } = Astro.props;
 ---
@@ -16,7 +17,7 @@ const { airport, data } = Astro.props;
         <div class="terminal-card">
           <div class="card-header">
             <h3>{t.name}</h3>
-            <span class={`card-tag ${s.tagTone}`}>{s.tag}</span>
+            <span class={`card-tag ${s.tagTone}`}>{(({ icon, text }) => <>{icon && <span aria-hidden="true">{icon} </span>}{text}</>)(splitEmoji(s.tag))}</span>
           </div>
           <p class="card-role"><strong>Primary Role:</strong> {s.role}</p>
           <p class="card-transit"><strong>{s.transitLabel}:</strong> {transit}</p>

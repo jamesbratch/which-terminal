@@ -20,7 +20,7 @@
         "tagTone": "info",
         "role": "Check-in, Arrivals & Full-Service",
         "transitLabel": "Transit Note",
-        "transitText": "All bag drops, customs, and immigration take place here.",
+        "transitText": "Check-in, bag drop, arrival immigration, baggage claim and customs are all here.",
         "highlight": "Check-in hall for all departures regardless of final gate assignment."
       }
     },
@@ -51,32 +51,52 @@
       ],
       "mode": "apm",
       "label": "Main Terminal ↔ SAT-1",
-      "summary": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128).",
+      "summary": "The APM train takes about three minutes including the wait at the station (AOT). Our planning estimate is about 20 minutes in total from the Main Terminal to the SAT-1 gates (S101–S128), to cover walking and gate access; AOT does not publish a total.",
       "planMins": 20,
       "facts": [
         {
           "label": "APM Train",
-          "text": "About 2 minutes on the APM train; allow about 20 minutes in total from the Main Terminal to SAT-1 gates (S101–S128)."
+          "text": "Runs from Level B2 of the Main Terminal to SAT-1. AOT says the trip takes about three minutes, including the wait at the station."
+        },
+        {
+          "label": "Allow in total (our estimate)",
+          "text": "About 20 minutes from the Main Terminal to the SAT-1 gates (S101–S128), after security and passport control. This is a WhichTerminal planning estimate for walking to the station and up to your gate, not an official AOT figure."
         }
       ],
       "sources": [
+        {
+          "url": "https://suvarnabhumi.airportthai.co.th/service/way-to-airport/detail/suvarnabhumi_airport_SAT-1",
+          "title": "Suvarnabhumi Airport (AOT): SAT-1",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "Page dated December 12, 2023: \"The total travel time, including the waiting time at the station, is about three minutes.\" APM station on B2."
+        },
+        {
+          "url": "https://suvarnabhumi.airportthai.co.th/service/airport-guide",
+          "title": "Suvarnabhumi Airport (AOT): Passenger Guide",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "Departure and transfer procedures to/from SAT-1 (APM from Level B2; SAT-1 gates on Level 3). No date on the page."
+        },
         {
           "url": "https://suvarnabhumi.airportthai.co.th/",
           "title": "Suvarnabhumi Airport (AOT)",
           "kind": "airport-official",
           "checkedOn": "2026-12-02",
           "checkedBy": "site owner",
-          "note": "APM ride about 2 min, 24/7, every ~3 min; APM station on Level B2."
+          "note": "APM ride about 2 min, 24/7, every ~3 min; APM station on Level B2. Superseded 2026-12-15: the dated AOT SAT-1 page says about three minutes including the wait."
         },
         {
           "url": "",
-          "kind": "airport-official",
+          "kind": "editorial",
           "checkedOn": "2026-12-02",
           "checkedBy": "site owner",
-          "note": "AOT guidance: allow about 20 min from the Main Terminal to SAT-1 gates."
+          "note": "WhichTerminal planning estimate (20 min Main Terminal → SAT-1 gates). Previously recorded as \"AOT guidance\" with no URL; no AOT page giving this figure was found on 2026-12-15."
         }
       ],
-      "status": "confirmed"
+      "status": "unverified"
     },
     {
       "id": "bkk-dmk-shuttle",
@@ -84,55 +104,78 @@
         [
           "BKK:MAIN",
           "DMK:T1"
+        ],
+        [
+          "BKK:MAIN",
+          "DMK:T2"
         ]
       ],
       "mode": "aot-shuttle",
       "label": "Suvarnabhumi (BKK) ↔ Don Mueang (DMK)",
-      "summary": "Free AOT shuttle bus, 05:00–24:00, about every 30 minutes; about 45–60+ minutes depending on traffic.",
+      "summary": "Free AOT shuttle bus, 05:00–24:00, every 30 minutes. The trip takes about 45–60 minutes in good traffic and up to 2 hours at busy times.",
       "minMins": 45,
-      "maxMins": 90,
-      "planMins": 90,
+      "maxMins": 120,
+      "planMins": 120,
+      "waitMins": 30,
+      "waitNote": "AOT says buses leave every 30 minutes; no timetable is published.",
       "facts": [
         {
           "label": "Free AOT Shuttle Bus",
-          "text": "Runs 05:00–24:00, about every 30 minutes."
+          "text": "Runs 05:00–24:00, every 30 minutes, free of charge (AOT). One AOT page also shows a 10 pm closing time, so if you land late, check with the shuttle counter."
         },
         {
           "label": "Who Can Ride",
-          "text": "You must show a boarding pass or ticket for an onward flight from the other airport (within 24 hours)."
+          "text": "It is only for passengers transferring between the two airports. Show your flight ticket or proof of onward travel, and your passport or national ID card."
         },
         {
           "label": "BKK → DMK Pick-up",
-          "text": "Suvarnabhumi Main Terminal, Level 2, Gate 3."
+          "text": "Suvarnabhumi Main Terminal, Level 2, Gate 3 (inner curb)."
         },
         {
           "label": "DMK → BKK Pick-up",
-          "text": "Don Mueang Terminal 1 (International), Level 1, Gate 6."
+          "text": "Don Mueang Terminal 1, Level 1, Gate 3, or Terminal 2, Level 1, Gate 14."
         },
         {
           "label": "Journey Time",
-          "text": "About 45–60+ minutes depending on traffic."
+          "text": "About 45–60 minutes in good traffic and 90–120 minutes at rush hour or in heavy rain (AirAsia, September 2026). The Thai government’s page (2023) says 1–2 hours."
         }
       ],
       "advice": {
         "label": "Our recommendation for BKK↔DMK with checked bags",
-        "text": "allow at least 3.5–4 hours.",
+        "text": "allow 5–6 hours, or at least 6 hours if your second flight is international.",
         "source": {
-          "url": "",
-          "kind": "editorial",
-          "checkedOn": null,
-          "checkedBy": null,
-          "note": "Editorial estimate: deplane + immigration + bags + shuttle wait (up to 30 min) + 45–60+ min trip + check-in close."
+          "url": "https://www.airasia.com/blog/thailand/bangkok/dmk-to-bkk-airport-transfer/",
+          "title": "AirAsia: How to transfer between DMK and BKK (24 Sep 2026)",
+          "kind": "airline-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "AirAsia: \"A 5-hour buffer is smart; 6 hours is safer\" (international arrival to domestic, separate airports); \"Six hours is the accepted minimum\" (international to international). Our calculator's typical times add up to 4 h 45 min (domestic onward) to 5 h (international onward) before any delay. Replaces the earlier editorial 3.5–4 h, which assumed a 45–60 min trip."
         }
       },
       "sources": [
         {
-          "url": "https://www.thailand.go.th/issue-focus-detail/001_01_090",
-          "title": "Thailand.go.th",
+          "url": "https://suvarnabhumi.airportthai.co.th/service/airport-guide/detail/Transportation_BKK",
+          "title": "Suvarnabhumi Airport (AOT): Transportation",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "Section 13: boarding Level 2, Gate 3 (inner curb); exclusively for passengers transferring between BKK and DMK; 05:00–24:00; every 30 minutes; free; documents: flight ticket or proof of onward travel, passport or national ID card. No date on the page."
+        },
+        {
+          "url": "https://donmueang.airportthai.co.th/service/transportation/detail/1093",
+          "title": "Don Mueang Airport (AOT): Shuttle Bus DMK–BKK",
+          "kind": "airport-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "Stops: Gate 3 (Terminal 1, Floor 1, Arrival) and Gate 14 (Terminal 2, Floor 1, Arrival); \"from 05.00 – 24.00 hrs. every 30 minutes\". (The page's opening-hours widget says \"closes 10.00 PM\", which conflicts with its own text.)"
+        },
+        {
+          "url": "https://thailand.go.th/issue-focus-detail/001_01_090?hl=en",
+          "title": "Thailand.go.th (Government Public Relations Department)",
           "kind": "government",
-          "checkedOn": "2026-12-02",
-          "checkedBy": "site owner",
-          "note": "Free BKK↔DMK shuttle: hours, frequency, eligibility, pick-up points, journey time."
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "Published 2023-03-16, updated 2023-07-11 (read 2026-12-15 via thailand.go.th; www. did not resolve). Says: \"takes 1-2 hours\", \"1 bus per hour\", pick-up DMK T1 1st Floor Gate 6 and BKK 2nd Floor Gate 3, 5:00 a.m.–midnight; passengers \"on transit or transfer flights\" must show boarding pass and passport or ID card. No \"within 24 hours\" condition. Frequency and DMK gate are superseded by AOT's current pages (every 30 min; Gate 3/14)."
         },
         {
           "url": "https://donmueang.airportthai.co.th/service/way-to-airport/detail/95",
@@ -140,7 +183,15 @@
           "kind": "airport-official",
           "checkedOn": "2026-12-02",
           "checkedBy": "site owner",
-          "note": "Free BKK↔DMK shuttle details."
+          "note": "Free BKK↔DMK shuttle details. CONFLICT: this page (dated July 18, 2021) gives the DMK pick-up as International Terminal, 1st floor, Gate 6; AOT's newer shuttle page (checked 2026-12-15) gives Gate 3 (T1) and Gate 14 (T2). The site now follows the newer page."
+        },
+        {
+          "url": "https://www.airasia.com/blog/thailand/bangkok/dmk-to-bkk-airport-transfer/",
+          "title": "AirAsia: How to transfer between DMK and BKK (24 Sep 2026)",
+          "kind": "airline-official",
+          "checkedOn": "2026-12-15",
+          "checkedBy": "desk research",
+          "note": "\"Expect 45–60 minutes by road in good conditions. Bangkok's rush hour or a seasonal rainstorm can push this to 90–120 minutes.\""
         }
       ],
       "status": "confirmed"
@@ -206,10 +257,12 @@
       "exceptions": [],
       "notes": "Domestic flights depart from Main Terminal.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://th.vietjetair.com/page/airports-and-terminals",
+        "title": "Vietjet: Airports and Terminals",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "Vietjet lists its Suvarnabhumi terminals as \"Main Terminal, SAT 1\" (check-in in the Main Terminal). The page does not say which flights use SAT-1, so the domestic/international split stays unverified."
       },
       "status": "unverified"
     },
@@ -222,10 +275,12 @@
       "exceptions": [],
       "notes": "International departures at SAT-1 concourse.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://th.vietjetair.com/page/airports-and-terminals",
+        "title": "Vietjet: Airports and Terminals",
+        "kind": "airline-official",
+        "checkedOn": "2026-12-16",
+        "checkedBy": "editor",
+        "note": "Vietjet lists its Suvarnabhumi terminals as \"Main Terminal, SAT 1\" (check-in in the Main Terminal). The page does not say which flights use SAT-1, so the domestic/international split stays unverified."
       },
       "status": "unverified"
     },

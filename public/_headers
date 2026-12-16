@@ -6,3 +6,10 @@
 # The service worker must always be revalidated so a new deploy is picked up.
 /sw.js
   Cache-Control: no-cache
+
+# Keep the production site's Pages subdomain out of search results. A rule that starts with a
+# full URL matches only that host, so whichterminal.com is unaffected. Preview and per-deployment
+# URLs (<branch>.which-terminal.pages.dev, <hash>.which-terminal.pages.dev) already get
+# X-Robots-Tag: noindex from Cloudflare. Don't use robots.txt for this: it is served on every host.
+https://which-terminal.pages.dev/*
+  X-Robots-Tag: noindex

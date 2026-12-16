@@ -26,8 +26,13 @@ interface Props {
 const { title, description, path, noindex = false, breadcrumbs = [], jsonLd = [], footerNote, ogType = 'website', isErrorPage = false } = Astro.props;
 const fullTitle = `${title} — WhichTerminal`;
 const canonical = absolute(path);
+// One site-wide social preview card (public/assets/og-default.png, 1200×630: logo + tagline on the
+// site's dark card colours). Per-page images can replace it later.
+const ogImage = absolute('/assets/og-default.png');
+const OG_IMAGE_ALT = 'WhichTerminal: find your airport terminal and plan your connection with confidence. Manila NAIA, Bangkok Suvarnabhumi, Bangkok Don Mueang.';
 
-const breadcrumbLd = isErrorPage
+// No BreadcrumbList on the 404 page, or on the home page (a one-item "Home" trail says nothing).
+const breadcrumbLd = isErrorPage || breadcrumbs.length === 0
   ? null
   : {
       '@context': 'https://schema.org',
@@ -55,11 +60,18 @@ const breadcrumbLd = isErrorPage
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
   {!isErrorPage && <meta property="og:url" content={canonical}>}
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={OG_IMAGE_ALT}>
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={fullTitle}>
   <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <meta name="twitter:image:alt" content={OG_IMAGE_ALT}>
 
   <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0f172a">
 
@@ -67,9 +79,10 @@ const breadcrumbLd = isErrorPage
   {jsonLd.map((d) => <JsonLd data={d} />)}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <SiteHeader />
   <div class="page-wrapper">
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter note={footerNote} />

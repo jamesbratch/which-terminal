@@ -11,6 +11,9 @@
 //   checkedBy "auto-scrape", checkedOn = today, status "confirmed" (disputed rows keep their
 //   status). Stamps are refreshed only when older than STAMP_MAX_AGE_DAYS, to avoid a PR every week.
 // - Cargo filter: names that look like cargo/freighter operators are never auto-added.
+// - Merged airlines: live entries whose code is in an airline's `mergedIata` (e.g. PAL Express
+//   "2P" → philippine-airlines) count as that airline and are never added as separate airlines.
+// - Terminals: only terminals present in mnl.json (T1–T3) are ever assigned; Terminal 4 is closed.
 // - Nothing is ever removed: airlines missing from the live list are only reported.
 // BKK and DMK have no automated official source, so they are not audited.
 import fs from 'node:fs';
@@ -60,7 +63,23 @@ function findLive(index, airline) {
     const hit = index.byName.get(norm(n));
     if (hit) return hit;
   }
+  // Fall back to a merged airline's old code (e.g. PR listed only as "2P" on the live list).
+  for (const code of airline.mergedIata ?? []) {
+    if (index.byCode.has(code)) return index.byCode.get(code);
+  }
   return null;
+}
+
+/** Every live-list code that belongs to this airline: its own, plus merged codes and name aliases. */
+function liveCodesFor(index, airline) {
+  const codes = new Set();
+  if (airline.iata && index.byCode.has(airline.iata)) codes.add(airline.iata);
+  for (const code of airline.mergedIata ?? []) if (index.byCode.has(code)) codes.add(code);
+  for (const n of [airline.name, ...airline.aliases]) {
+    const hit = index.byName.get(norm(n));
+    if (hit) codes.add(hit.code.toUpperCase());
+  }
+  return codes;
 }
 
 async function runAudit() {
@@ -80,6 +99,10 @@ async function runAudit() {
   const airlines = readJson(AIRLINES_FILE);
   const airlineById = new Map(airlines.map((a) => [a.id, a]));
   const index = buildLiveIndex(live.airlines);
+  // Codes merged into another airline (e.g. 2P → philippine-airlines) are never added as airlines.
+  const mergedInto = new Map(airlines.flatMap((a) => (a.mergedIata ?? []).map((c) => [c, a.id])));
+  // Only terminals that exist in our data (T1–T3; Terminal 4 is closed) can ever be assigned.
+  const knownTerminals = new Set(airport.terminals.map((t) => t.id));
 
   const drift = [];
   const review = [];
@@ -102,7 +125,8 @@ async function runAudit() {
       continue;
     }
     matchedLive.add(hit.code.toUpperCase());
-    const liveIds = hit.terminals.map(liveToId).filter(Boolean);
+    for (const code of liveCodesFor(index, airline)) matchedLive.add(code);
+    const liveIds = hit.terminals.map(liveToId).filter((t) => t && knownTerminals.has(t));
 
     if (rows.length > 1 || hit.terminals.length > 1) {
       // Split domestic/international rows or an airline listed under several terminals:
@@ -133,9 +157,13 @@ async function runAudit() {
     }
   }
 
+  const merged = live.airlines
+    .filter((a) => mergedInto.has(a.code.toUpperCase()))
+    .map((a) => ({ airline: a.name, code: a.code, mergedInto: mergedInto.get(a.code.toUpperCase()) }));
   const missing = live.airlines
-    .filter((a) => a.terminals.length === 1 && !matchedLive.has(a.code.toUpperCase()))
-    .map((a) => ({ airline: a.name, code: a.code, officialTerminal: liveToId(a.terminals[0]), cargo: isCargoCarrier(a.name) ? 'yes (never auto-added)' : '' }));
+    .filter((a) => a.terminals.length === 1 && !matchedLive.has(a.code.toUpperCase()) && !mergedInto.has(a.code.toUpperCase()))
+    .map((a) => ({ airline: a.name, code: a.code, officialTerminal: liveToId(a.terminals[0]), cargo: isCargoCarrier(a.name) ? 'yes (never auto-added)' : '' }))
+    .map((m) => (knownTerminals.has(m.officialTerminal) ? m : { ...m, unknownTerminal: 'yes (never auto-added)' }));
 
   console.log('\n==================================================');
   console.log(`Total Mismatched Discrepancies: ${drift.length}`);
@@ -155,6 +183,10 @@ async function runAudit() {
   }
   if (drift.length) console.table(drift);
   if (missing.length) console.table(missing);
+  if (merged.length) {
+    console.log('ℹ️  Live entries under a merged code (counted as the airline they were merged into, never added):');
+    console.table(merged);
+  }
 
   if (!WRITE) {
     console.log('Dry run: nothing written. Re-run with --write to patch/stamp (add --add-missing to add new airlines).');
@@ -166,6 +198,10 @@ async function runAudit() {
     for (const m of missing) {
       if (m.cargo) {
         console.log(`⏭️  Skipped "${m.airline}" (${m.code}): looks like a cargo/freighter operator.`);
+        continue;
+      }
+      if (m.unknownTerminal) {
+        console.log(`⏭️  Skipped "${m.airline}" (${m.code}): terminal "${m.officialTerminal}" is not in ${AIRPORT_FILE}.`);
         continue;
       }
       let airline = airlines.find((a) => a.iata === m.code);

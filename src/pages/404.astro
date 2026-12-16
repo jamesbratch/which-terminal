@@ -1,6 +1,9 @@
 ---
 // Emitted as dist/404.html; Cloudflare Pages serves it (HTTP 404) for any unmatched URL.
+// Plain links only (no search script), so it stays light and works offline from the cache.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedGuides, guidePath } from '../lib/guides.ts';
+const guides = (await getPublishedGuides()).sort((a, b) => b.data.updated.localeCompare(a.data.updated) || a.data.title.localeCompare(b.data.title));
 ---
 <BaseLayout
   title="Page not found"
@@ -11,7 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <header class="hero-header">
     <h1>Page not found</h1>
-    <p class="hero-subtext">We couldn't find that page. It may have moved, or the link may be mistyped.</p>
+    <p class="hero-subtext">We couldn't find that page. It may have moved, or the link may be mistyped. WhichTerminal covers three airports: Manila NAIA, Bangkok Suvarnabhumi and Bangkok Don Mueang.</p>
   </header>
 
   <section class="guide-box">
@@ -20,8 +23,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><a href="/manila-naia-airport">Manila Ninoy Aquino (NAIA)</a></li>
       <li><a href="/bangkok-suvarnabhumi-airport">Bangkok Suvarnabhumi (BKK)</a></li>
       <li><a href="/bangkok-don-mueang-airport">Bangkok Don Mueang (DMK)</a></li>
+      <li><a href="/airlines">All airlines A–Z</a></li>
       <li><a href="/tools/self-transfer-calculator">Self-Transfer Risk Calculator</a></li>
     </ul>
     <p><a href="/">Back to the homepage →</a></p>
   </section>
+
+  {guides.length > 0 && (
+    <section class="guide-box">
+      <h2>Transfer guides</h2>
+      <ul>
+        {guides.map((g) => <li><a href={guidePath(g)}>{g.data.title}</a></li>)}
+      </ul>
+      <p><a href="/guides">All guides →</a></p>
+    </section>
+  )}
+
 </BaseLayout>
