@@ -48,10 +48,32 @@ const [ca, cb] = compare ? compare.map((id) => data.airportById.get(id)!) : [];
   </div>
 ))}
 {compare && (
+  <div class="table-scroll" data-label={`Airlines at ${ca!.shortName} and ${cb!.shortName} (scrolls sideways)`}>
   <table>
     <thead><tr><th>Airline</th><th>{ca!.shortName} ({ca!.iata})</th><th>{cb!.shortName} ({cb!.iata})</th></tr></thead>
     <tbody>
       {both.map((r) => <tr><td><a href={airlinePath(r.airline)}>{r.airline.name}</a></td><td>{r.a}</td><td>{r.b}</td></tr>)}
     </tbody>
   </table>
+  </div>
 )}
+
+<script>
+  // On narrow screens the comparison table scrolls sideways (see .table-scroll in global.css). Only
+  // while it actually needs to scroll, make the wrapper a labelled region keyboard users can Tab to
+  // and scroll with the arrow keys; otherwise (desktop, wider phones) it adds no Tab stop.
+  for (const el of document.querySelectorAll<HTMLElement>('.table-scroll[data-label]')) {
+    const update = () => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', el.dataset.label!);
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    };
+    new ResizeObserver(update).observe(el);
+  }
+</script>

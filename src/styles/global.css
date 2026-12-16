@@ -601,7 +601,13 @@ body.is-offline .offline-board-placeholder {
   align-items: flex-start;
   margin-bottom: 0.75rem;
   gap: 0.5rem;
+  /* When a card is too narrow for the title and the (nowrap) tag side by side, the tag drops
+     under the title instead of sticking out of the card (seen at ~575–602px on Suvarnabhumi). */
+  flex-wrap: wrap;
 }
+/* Zero basis: the tag only wraps when even the title's longest word won't fit beside it, so
+   wherever it used to fit the card looks exactly as before (title wraps, tag stays right). */
+.terminal-card .card-header h3 { flex: 1 1 0; }
 
 .terminal-card h3 {
   margin: 0;
@@ -782,14 +788,20 @@ body.is-offline .offline-board-placeholder {
 /* The offline badge is taken out of the flow (it appears after first paint, once a service
    worker controls the page), so showing it never moves the nav: CLS stays 0. */
 .header-actions .offline-badge { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); white-space: nowrap; margin-right: 8px; }
-/* Narrow phones: logo + Airlines + the offline badge don't fit on one row, so let the
-   right-hand group wrap instead of overflowing. */
-@media (max-width: 480px) {
-  .site-header { gap: 8px; }
-  /* Narrow phones: there's no room for the badge left of the nav (it covered the ".com" in the
-     logo), so it sits under the nav buttons instead, still inside the 80px header and still out
-     of the flow (no layout shift). Checked at 320, 375, 390 and 480px, online and offline. */
+/* Keep the nav off the right edge: without this the Guides button's border sat exactly on the
+   viewport edge (under an overlay scrollbar it looked cut off). 10px mirrors the logo's inset. */
+.site-header { padding-right: 10px; }
+/* Below 640px there's no room for the badge left of the nav (between 481 and ~560px it covered
+   the logo), so it sits under the nav buttons instead, still inside the 80px header and still out
+   of the flow (no layout shift). Checked at 320–639px, online and offline. */
+@media (max-width: 639px) {
   .header-actions .offline-badge { right: 4px; top: 100%; transform: none; margin: 2px 0 0; padding: 1px 8px; font-size: 0.7rem; line-height: 1.3; }
+}
+/* Narrow phones: logo + Airlines + Guides don't fit at full size, so let the logo shrink
+   instead of overflowing. */
+@media (max-width: 480px) {
+  /* A little less inset on phones so the logo keeps its size, but still a visible gap. */
+  .site-header { gap: 8px; padding-right: 6px; }
   .brand-logo { min-width: 0; flex-shrink: 1; }
   .logo-img { max-width: 100%; }
 }
@@ -836,6 +848,10 @@ body.is-offline .offline-board-placeholder {
 .prose > ul > li, .prose > ol > li { margin-bottom: 0.5rem; }
 .prose > ul > li:last-child, .prose > ol > li:last-child { margin-bottom: 0; }
 .prose > :last-child { margin-bottom: 0; }
+/* A long URL used as link text (e.g. the privacy page at 320px) may break inside the link rather than
+   run off narrow screens. break-word, not anywhere: it only steps in when nothing else on the line
+   can break, so wherever a link already fitted it wraps exactly as before. */
+.prose p a, .prose li a { overflow-wrap: break-word; }
 
 /* Guide body: readable long-form text inside the existing guide-box look */
 .guide-body h2 { scroll-margin-top: 110px; }
@@ -845,6 +861,15 @@ body.is-offline .offline-board-placeholder {
 .guide-body table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.85rem; }
 .guide-body th, .guide-body td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); vertical-align: top; }
 .guide-body th { color: var(--text-main); }
+/* Below 383px the three-column airline comparison (AirlineGroups compare) is wider than the guide
+   box, so it scrolls sideways inside its own box instead of spilling past it. Above that the
+   wrapper has no styles at all, so the table looks exactly as before. While it needs to scroll,
+   AirlineGroups.astro makes it focusable; the ring matches the filter pills. */
+@media (max-width: 382px) {
+  .guide-body .table-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 10px 0 14px; }
+  .guide-body .table-scroll > table { margin: 0; }
+}
+.guide-body .table-scroll:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
 
 .callout { border-radius: 10px; padding: 12px 14px; margin: 14px 0; border: 1px solid; }
 .callout--tip { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35); }
