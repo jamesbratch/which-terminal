@@ -234,12 +234,13 @@
       "exceptions": [],
       "notes": "Kuala Lumpur flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "cebu-pacific",
@@ -250,12 +251,13 @@
       "exceptions": [],
       "notes": "Mainline domestic and international.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-china",
@@ -266,12 +268,13 @@
       "exceptions": [],
       "notes": "Beijing flights (Moved to T3).",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "all-nippon-airways",
@@ -282,12 +285,13 @@
       "exceptions": [],
       "notes": "Tokyo Haneda & Narita.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "cathay-pacific",
@@ -298,12 +302,13 @@
       "exceptions": [],
       "notes": "Hong Kong flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "china-eastern-airlines",
@@ -314,12 +319,13 @@
       "exceptions": [],
       "notes": "Shanghai flights (Moved to T3).",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "china-southern-airlines",
@@ -330,12 +336,13 @@
       "exceptions": [],
       "notes": "Guangzhou flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "emirates",
@@ -346,12 +353,13 @@
       "exceptions": [],
       "notes": "Dubai long-haul.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "ethiopian-airlines",
@@ -362,12 +370,13 @@
       "exceptions": [],
       "notes": "Addis Ababa flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "etihad-airways",
@@ -378,12 +387,13 @@
       "exceptions": [],
       "notes": "Abu Dhabi flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "gulf-air",
@@ -394,12 +404,13 @@
       "exceptions": [],
       "notes": "Bahrain direct.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "hk-express",
@@ -410,12 +421,13 @@
       "exceptions": [],
       "notes": "Hong Kong budget regional.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "japan-airlines",
@@ -426,12 +438,13 @@
       "exceptions": [],
       "notes": "Tokyo Narita & Haneda.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "jeju-air",
@@ -442,12 +455,13 @@
       "exceptions": [],
       "notes": "Seoul Incheon & Busan.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "klm-royal-dutch-airlines",
@@ -458,12 +472,13 @@
       "exceptions": [],
       "notes": "Amsterdam long-haul.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "qantas",
@@ -474,12 +489,13 @@
       "exceptions": [],
       "notes": "Sydney direct.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "qatar-airways",
@@ -490,12 +506,13 @@
       "exceptions": [],
       "notes": "Doha long-haul.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "royal-brunei-airlines",
@@ -506,12 +523,13 @@
       "exceptions": [],
       "notes": "Bandar Seri Begawan.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "scoot",
@@ -522,12 +540,13 @@
       "exceptions": [],
       "notes": "Singapore low-cost.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "shenzhen-airlines",
@@ -538,12 +557,13 @@
       "exceptions": [],
       "notes": "Shenzhen direct.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "singapore-airlines",
@@ -554,12 +574,13 @@
       "exceptions": [],
       "notes": "Singapore hub flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "starlux-airlines",
@@ -570,12 +591,13 @@
       "exceptions": [],
       "notes": "Taipei premium service.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "thai-airways",
@@ -586,12 +608,13 @@
       "exceptions": [],
       "notes": "Bangkok Suvarnabhumi.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "turkish-airlines",
@@ -602,12 +625,13 @@
       "exceptions": [],
       "notes": "Istanbul long-haul.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "united-airlines",
@@ -618,12 +642,13 @@
       "exceptions": [],
       "notes": "Guam, Palau & San Francisco.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "vietnam-airlines",
@@ -634,12 +659,13 @@
       "exceptions": [],
       "notes": "Hanoi & Ho Chi Minh City.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-niugini",
@@ -650,12 +676,13 @@
       "exceptions": [],
       "notes": "Port Moresby flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "asiana-airlines",
@@ -666,12 +693,13 @@
       "exceptions": [],
       "notes": "Seoul Incheon.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "china-airlines",
@@ -682,12 +710,13 @@
       "exceptions": [],
       "notes": "Taipei Taoyuan.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "eva-air",
@@ -698,12 +727,13 @@
       "exceptions": [],
       "notes": "Taipei Taoyuan.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "korean-air",
@@ -714,12 +744,13 @@
       "exceptions": [],
       "notes": "Seoul Incheon.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "kuwait-airways",
@@ -730,12 +761,13 @@
       "exceptions": [],
       "notes": "Kuwait City flights.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "malaysia-airlines",
@@ -746,12 +778,13 @@
       "exceptions": [],
       "notes": "Kuala Lumpur.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "oman-air",
@@ -762,12 +795,13 @@
       "exceptions": [],
       "notes": "Muscat long-haul.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "saudia",
@@ -778,12 +812,13 @@
       "exceptions": [],
       "notes": "Jeddah & Riyadh.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "xiamenair",
@@ -794,12 +829,13 @@
       "exceptions": [],
       "notes": "Xiamen & Fuzhou.",
       "source": {
-        "url": "",
-        "kind": "",
-        "checkedOn": null,
-        "checkedBy": null
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-canada",
@@ -813,10 +849,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-changan",
@@ -830,10 +866,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-france",
@@ -847,10 +883,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-india",
@@ -864,10 +900,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "air-macau",
@@ -881,10 +917,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "bamboo-airlines",
@@ -898,10 +934,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "china-central-airlines",
@@ -915,10 +951,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "greater-bay-airline",
@@ -932,10 +968,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "jetstar-airways",
@@ -949,10 +985,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "jetstar-japan",
@@ -966,10 +1002,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "riyadh-air",
@@ -983,10 +1019,10 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
     },
     {
       "airline": "vietjet-air",
@@ -1000,10 +1036,27 @@
         "url": "https://newnaia.com.ph/flights/airline-information",
         "title": "New NAIA (NNIC) airline information",
         "kind": "airport-official",
-        "checkedOn": null,
+        "checkedOn": "2026-12-21",
         "checkedBy": "auto-scrape"
       },
-      "status": "unverified"
+      "status": "confirmed"
+    },
+    {
+      "airline": "pal-express",
+      "flightType": "any",
+      "terminal": "T2",
+      "effectiveFrom": null,
+      "effectiveTo": null,
+      "exceptions": [],
+      "notes": "",
+      "source": {
+        "url": "https://newnaia.com.ph/flights/airline-information",
+        "title": "New NAIA (NNIC) airline information",
+        "kind": "airport-official",
+        "checkedOn": "2026-12-21",
+        "checkedBy": "auto-scrape"
+      },
+      "status": "confirmed"
     }
   ],
   "faqs": [],
